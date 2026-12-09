@@ -37,9 +37,6 @@
   --mn-t4: #f58f73;
   --mn-t5: #0c0c0c;
   --mn-t6: #fff01f;
-  /* Chart sheets: a frame with pins at the corners. */
-  --mn-frame: #ff6b2c;
-  --mn-pin: #fff01f;
   /* Bloom: four band colours and the accent (ticks, squares, circles), per pair. */
   --mn-bl0: #7b1f24; --mn-bl1: #ff6b2c; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #cc84fc;
   font-family: "MN Archivo Narrow", "Arial Narrow", sans-serif;
@@ -71,6 +68,17 @@
   color: var(--mn-rfg);
   --mn-sq: var(--mn-rfg);
   --mn-line: var(--mn-rfg);
+}
+
+/* Answer palettes per section: the chart and crowd colours, never the section's own field
+   colour, so charts sit straight on the section. Posters are paper and keep the defaults. */
+.mn-pair-lilac  { --mn-t0: #3d3de6; --mn-t1: #ff6b2c; --mn-t2: #7b1f24; --mn-t3: #fff01f; --mn-t4: #0c0c0c; --mn-t5: #f58f73; --mn-t6: #f3eddb; }
+.mn-pair-orange { --mn-t0: #0c0c0c; --mn-t1: #4b4bf0; --mn-t2: #fff01f; --mn-t3: #7b1f24; --mn-t4: #cc84fc; --mn-t5: #f3eddb; --mn-t6: #f58f73; }
+.mn-pair-yellow { --mn-t0: #2e3192; --mn-t1: #ff6b2c; --mn-t2: #cc84fc; --mn-t3: #7b1f24; --mn-t4: #0c0c0c; --mn-t5: #f58f73; --mn-t6: #4b4bf0; }
+.mn-pair-maroon { --mn-t0: #5b5bf6; --mn-t1: #ff6b2c; --mn-t2: #cc84fc; --mn-t3: #fff01f; --mn-t4: #f3eddb; --mn-t5: #f58f73; --mn-t6: #0c0c0c; }
+.mn-pair-salmon { --mn-t0: #7b1f24; --mn-t1: #4b4bf0; --mn-t2: #fff01f; --mn-t3: #0c0c0c; --mn-t4: #cc84fc; --mn-t5: #f3eddb; --mn-t6: #ff6b2c; }
+.mn-pair-cream, .mn-poster {
+  --mn-t0: #4b4bf0; --mn-t1: #ff6b2c; --mn-t2: #cc84fc; --mn-t3: #7b1f24; --mn-t4: #f58f73; --mn-t5: #0c0c0c; --mn-t6: #fff01f;
 }
 
 /* Bloom palettes: never the pair's own field colour; blue and green never meet. */

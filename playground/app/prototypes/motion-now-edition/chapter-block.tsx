@@ -7,7 +7,7 @@ export function ChapterBlock({ chapter, total }: { chapter: Chapter; total: numb
   return (
     <section id={chapter.id} aria-label={`${chapter.number} ${chapter.title}`} className="scroll-mt-24 lg:scroll-mt-12">
       <ChapterPanel chapter={chapter} />
-      <div className={`mn-pair-${chapter.pair} grid gap-3 px-3 pb-3 sm:px-4 sm:pb-4 md:grid-cols-2 lg:px-6 lg:pb-6`}>
+      <div className={`mn-pair-${chapter.pair} grid gap-x-8 px-4 pb-10 sm:px-8 md:grid-cols-2 lg:px-10 lg:pb-14`}>
         {chapter.questions.map((q, i) => (
           <FindingCard key={q.id} q={q} index={i} total={total} wide={i === chapter.questions.length - 1 && i % 2 === 0} />
         ))}

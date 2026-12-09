@@ -390,3 +390,6 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - An illustration coloured from a shared palette vanishes where a colour matches the section it sits
   on (an orange sector on an orange chapter). Give each section's pair its own illustration palette
   that excludes its field colour (`--mn-bl0…3` in `lib/motion-now/brand.css`).
+- To grow SVG chart columns from their base, give each column `<g>` `transform-box: view-box` and a
+  `transform-origin` in viewBox units (`${x}px ${rows}px`); with the default box the origin is the
+  group's own bounds and every column scales from a different line.

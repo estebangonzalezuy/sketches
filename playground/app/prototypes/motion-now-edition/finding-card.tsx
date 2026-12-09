@@ -6,7 +6,7 @@ import { PixelChart } from "@/lib/motion-now/ui/pixel-chart";
 export function FindingCard({ q, index, total, wide = false }: { q: Question; index: number; total: number; wide?: boolean }) {
   const top = lead(shares(q));
   return (
-    <article className={`mn-sheet mn-blueprint flex flex-col p-5 sm:p-6 ${wide ? "md:col-span-2" : ""}`}>
+    <article className={`flex flex-col border-t border-current px-1 pt-5 pb-8 sm:px-2 ${wide ? "md:col-span-2" : ""}`}>
       <p className="mn-label flex justify-between">
         <span>
           {q.id.toUpperCase()} / {total}

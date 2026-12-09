@@ -34,7 +34,7 @@ export function ChapterSection({ chapter, sheet, sheets, total }: { chapter: Cha
           <Bloom pcts={pctsOf(chapter.questions[0].id)} className="w-28 self-start sm:w-52 lg:w-80" />
         </div>
       </div>
-      <div className="relative grid gap-3 px-4 pt-6 pb-14 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:px-10 lg:pb-20">
+      <div className="relative grid gap-x-10 px-4 pt-6 pb-14 sm:px-8 lg:grid-cols-12 lg:px-10 lg:pb-20">
         {chapter.questions.map((q, i) => (
           <QuestionCard key={q.id} q={q} index={i} total={total} className={i === n - 1 && n % 2 === 1 ? "lg:col-span-12" : SPANS[i % SPANS.length]} />
         ))}

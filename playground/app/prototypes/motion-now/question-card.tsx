@@ -20,7 +20,7 @@ export function QuestionCard({ q, index, total, className = "" }: { q: Question;
   const top = lead(list);
 
   return (
-    <article ref={ref} className={`mn-sheet mn-blueprint relative flex flex-col gap-6 p-5 sm:p-7 ${className}`}>
+    <article ref={ref} className={`relative flex flex-col gap-6 border-t border-current pt-5 pb-8 ${className}`}>
       <div className="mn-label flex justify-between gap-3">
         <span>
           {q.id.toUpperCase()} / {String(total).padStart(2, "0")}

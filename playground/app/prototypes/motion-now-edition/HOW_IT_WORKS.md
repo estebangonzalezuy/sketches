@@ -5,7 +5,7 @@
 The Motion, Now report laid out like a Shopify Editions page: a hero "crowd" (one dot per
 ten respondents, inside the brand flower) that you recolour by any of four questions, a
 contents rail, colour-paired chapter openers with a pixel flower cut by the answers, and
-finding cards with framed pixel charts.
+finding cards with pixel charts drawn straight on the section colour.
 
 ## Architecture
 
@@ -33,12 +33,17 @@ prototypes read it.
   counts; the active chapter draws a hairline under its row. < lg a sticky bar showing the
   current chapter; tapping it opens the list in a bottom drawer.
 - **Chapters**: each opener uses the chapter's palette pair (lilac, orange, yellow, maroon,
-  salmon; blue and green never meet). Cards are cream sheets on the blueprint grid; 2 columns
+  salmon; blue and green never meet). Cards sit on the chapter colour, split by hairline rules; 2 columns
   from md.
-- **Cards**: the lead answer and the question's framed pixel chart: ridges (one answer),
+- **Cards**: the lead answer and the question's pixel chart (no frame, the section's own answer colours): ridges (one answer),
   stepped bars with labels (ranges, scales) or a mirrored wave (several answers), with a key.
 - **Responsive**: single column at 375px, no horizontal scroll (`overflow-x-clip` on root).
-- **Motion**: CSS transitions only; reduced motion is neutralised globally.
+- **Interaction**: pointing at a dot, chart cell or key row (or tapping it) focuses that
+  answer and fades the rest (local `focus` state in Hero and PixelChart). Blooms lean toward
+  the pointer.
+- **Motion**: CSS transitions eased with `--ease-out-smooth`: chart columns grow in a
+  stagger, blooms open and turn into place, crowd dots grow and recolour in a sweep.
+  Reduced motion is neutralised globally; the tilt checks it itself.
 - **Theme**: the report is printed matter: its pairs are fixed brand colours in both themes;
   only the nav and page chrome follow the playground theme.
 

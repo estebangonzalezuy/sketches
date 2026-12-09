@@ -7,6 +7,7 @@ import { createRng } from "./units";
  */
 export type PixelGrid = { cols: number; rows: number; cells: number[] };
 export type Run = { x: number; y: number; w: number; c: number };
+export type Stack = { y: number; h: number; c: number };
 export const INK = -2;
 
 function blank(cols: number, rows: number): PixelGrid {
@@ -115,4 +116,20 @@ export function runs(g: PixelGrid): Run[] {
     }
   }
   return out;
+}
+
+/** Vertical strips per column, for growing a chart column by column. */
+export function columns(g: PixelGrid): Stack[][] {
+  return Array.from({ length: g.cols }, (_, x) => {
+    const out: Stack[] = [];
+    let y = 0;
+    while (y < g.rows) {
+      const c = g.cells[y * g.cols + x];
+      let h = 1;
+      while (y + h < g.rows && g.cells[(y + h) * g.cols + x] === c) h++;
+      if (c !== -1) out.push({ y, h, c });
+      y += h;
+    }
+    return out;
+  });
 }

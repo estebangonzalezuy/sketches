@@ -4,8 +4,9 @@
 
 The site for "Motion, Now", the annual report of The Motion Social Club: a global, anonymous
 survey of motion designers. The cover poster draws itself from wireframe to colour, chapter
-posters drift past as the contents, and every chart is a framed pixel sheet whose cells are coloured
-by answer, painted in steps when it scrolls into view. Pixel flowers, cut into sectors by
+posters drift past as the contents, and every chart is a pixel grid on the section's own colour, cells
+coloured by answer, growing column by column when it scrolls into view; pointing at an
+answer focuses it. Pixel flowers, cut into sectors by
 the answers, are the illustrations. Design rationale,
 structure options and the visual system are in `DESIGN.md`.
 
@@ -51,8 +52,9 @@ runs the same validation.
   from the bottom-left (`scaleY`), then the flower lines draw (`stroke-dashoffset` with
   `pathLength=1`) and its circles fill. The contents band drifts sideways (CSS marquee on
   a doubled track; hover or focus pauses it). Rosettes open petal by petal and turn slowly.
-  Charts and numbers start when 25 % of the card is visible (`use-in-view.ts`), using CSS
-  transform transitions with staggered delays. Numbers count up with rAF. Under
+  Charts and numbers start when 25 % of the card is visible (`use-in-view.ts`): chart
+  columns scale up with staggered, eased transitions; blooms open with an eased clip and
+  turn, then lean toward the pointer (`use-tilt.ts`, off under reduced motion). Numbers count up with rAF. Under
   `prefers-reduced-motion` numbers show their final value and the global CSS rule turns off
   transitions and the marquee/spin animations, so everything appears in its final state.
 - **Responsive**: one column on phones, 12-column bento from lg. No horizontal scroll (the

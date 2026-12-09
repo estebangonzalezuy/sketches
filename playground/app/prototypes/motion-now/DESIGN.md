@@ -78,10 +78,11 @@ Answer tones (option 1…7): #4B4BF0, #FF6B2C, #CC84FC, #7B1F24, #F58F73, #0C0C0
 
 ## Charts: pixel sheets
 
-Every chart is a sheet: a cream grid of cells (36 × 26) in an orange frame with yellow pins
-at the corners. Answers are painted as cells in their tone (option order: #4B4BF0, #FF6B2C,
-#CC84FC, #7B1F24, #F58F73, #0C0C0C, #FFF01F). The grid's hairlines sit over the colour at
-12 % ink.
+Every chart sits straight on its section's colour: no frame, no paper card. A faint grid of
+cells (36 × 26, hairlines in the section's type colour at 14 %) and the answers painted as
+cells. Each section has its own seven answer colours that never include its field colour
+(cream: #4B4BF0, #FF6B2C, #CC84FC, #7B1F24, #F58F73, #0C0C0C, #FFF01F; the others in
+`brand.css`). Cards are separated by a hairline rule in the type colour.
 
 - **Ridges** (one answer allowed): layers stacked from the bottom in option order, each with
   a wavy thickness; its area on the sheet is its share. Key underneath.
@@ -89,7 +90,9 @@ at the corners. Answers are painted as cells in their tone (option order: #4B4BF
   tops broken into steps. Labels under the bars.
 - **Wave** (several answers): answers side by side, each a burst mirrored around an ink line,
   height by share, spiky. Key underneath.
-- Charts paint in steps when they scroll in (bottom up, or left to right for the wave).
+- Charts grow column by column when they scroll in (from the bottom, or from the centre
+  line for the wave), eased with `--ease-out-smooth`.
+- Pointing at a cell or a key row (or tapping it) focuses that answer; the rest fade back.
 
 ## Illustrations: blooms
 
@@ -97,8 +100,8 @@ The flower as a pixel picture: three stacked scallops offset like misregistered 
 inner scallop, a ring with thin ticks and small outlined squares, and the seven-circle
 cluster, with ink outlines. Every band is cut into sectors sized by a question's answers,
 each band turned a little further, so the patchwork is data. Each pair has its own four
-bloom colours plus an accent, never its own field colour. Blooms open from the centre in
-steps.
+bloom colours plus an accent, never its own field colour. Blooms open from the centre
+with a slow eased turn into place, and lean toward the pointer (a short lean on tap).
 
 ## Index
 

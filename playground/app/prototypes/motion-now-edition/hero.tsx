@@ -18,6 +18,7 @@ export function Hero({ meta, questions }: { meta: Meta; questions: number }) {
   const ref = useRef<HTMLElement>(null);
   const active = useInView(ref, 0.1);
   const [pick, setPick] = useState(0);
+  const [focus, setFocus] = useState<number | null>(null);
   const q = heroQuestions[pick];
   const list = shares(q);
   const dots = Math.round(meta.respondents / PER_DOT);
@@ -30,7 +31,7 @@ export function Hero({ meta, questions }: { meta: Meta; questions: number }) {
       </h1>
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-center">
         <div className="relative mx-auto w-full max-w-xl lg:order-2 lg:col-span-7">
-          <CrowdFlower count={dots} list={list} label={`${dots} dots, one per ${PER_DOT} respondents, coloured by answers to: ${q.text}`} />
+          <CrowdFlower count={dots} list={list} focus={focus} onFocus={setFocus} label={`${dots} dots, one per ${PER_DOT} respondents, coloured by answers to: ${q.text}`} />
           <CropMarks inset={0} />
         </div>
         <div className="lg:col-span-5">
@@ -41,7 +42,10 @@ export function Hero({ meta, questions }: { meta: Meta; questions: number }) {
                 key={h.id}
                 type="button"
                 aria-pressed={i === pick}
-                onClick={() => setPick(i)}
+                onClick={() => {
+                  setPick(i);
+                  setFocus(null);
+                }}
                 className={`min-h-11 px-4 text-[1.0625rem] font-bold transition-colors ${i === pick ? "bg-(--mn-ink) text-(--mn-paper)" : "bg-(--mn-paper) active:bg-(--mn-ink)/10 lg:hover:bg-(--mn-ink)/10"}`}
               >
                 {HERO_CHIPS[h.id] ?? h.id}
@@ -50,7 +54,7 @@ export function Hero({ meta, questions }: { meta: Meta; questions: number }) {
           </div>
           <p className="mn-headline mt-6 max-w-[24ch]">{q.text}</p>
           <div className="mt-5 max-w-sm">
-            <Legend items={list.map((s, i) => ({ ...s, i })).sort((a, b) => b.pct - a.pct)} />
+            <Legend items={list.map((s, i) => ({ ...s, i })).sort((a, b) => b.pct - a.pct)} focus={focus} onFocus={setFocus} />
           </div>
           <p className="mn-label mt-4">
             1 dot = {PER_DOT} respondents · n = {formatNumber(q.n)}
