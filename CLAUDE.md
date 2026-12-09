@@ -389,7 +389,10 @@ Add to this list whenever something breaks and gets fixed. Newest last.
   (e.g. to 2 decimals) in the pure geometry function.
 - An illustration coloured from a shared palette vanishes where a colour matches the section it sits
   on (an orange sector on an orange chapter). Give each section's pair its own illustration palette
-  that excludes its field colour (`--mn-bl0…3` in `lib/motion-now/brand.css`).
+  that excludes its field colour (`--mn-t0…6` in `lib/motion-now/brand.css`).
 - To grow SVG chart columns from their base, give each column `<g>` `transform-box: view-box` and a
   `transform-origin` in viewBox units (`${x}px ${rows}px`); with the default box the origin is the
   group's own bounds and every column scales from a different line.
+- A small canvas scaled up with `image-rendering: pixelated` still blurs its own anti-aliased edges into
+  in-between colours. Snap every pixel to the nearest palette colour after painting, and draw thin
+  marks and text on a separate crisp overlay canvas at device resolution.

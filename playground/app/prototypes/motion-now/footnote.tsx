@@ -1,7 +1,7 @@
 import { FOOTNOTE_ID } from "./chapter-nav";
 import { pctsOf } from "@/lib/motion-now/data";
-import { Bloom } from "@/lib/motion-now/ui/bloom";
-import { CropMarks, RegistrationMark, SlugLine } from "@/lib/motion-now/ui/print-marks";
+import { KvPixel } from "@/lib/motion-now/ui/kv-pixel";
+import { CropMarks, RegistrationMark } from "@/lib/motion-now/ui/print-marks";
 import { formatNumber } from "@/lib/motion-now/survey";
 import type { Meta } from "@/lib/motion-now/types";
 
@@ -20,8 +20,7 @@ export function Footnote({ meta, questions }: { meta: Meta; questions: number })
   ];
   return (
     <section id={FOOTNOTE_ID} aria-labelledby="mn-footnote-title" className="mn-pair-cream mn-blueprint relative scroll-mt-28 px-4 pt-10 pb-16 sm:px-8 lg:scroll-mt-12 lg:px-10 lg:pt-14 lg:pb-24">
-      <SlugLine items={["MN—*", "Footnote", "Ref. MN", meta.shortName]} />
-      <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
+      <div className="grid items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <p aria-hidden className="text-[clamp(9rem,26vw,20rem)] leading-[0.62] font-bold">*</p>
           <h2 id="mn-footnote-title" className="mn-display-l mt-6">
@@ -35,7 +34,7 @@ export function Footnote({ meta, questions }: { meta: Meta; questions: number })
             <span aria-hidden className="inline-block size-3 bg-current" />
           </a>
         </div>
-        <Bloom pcts={pctsOf("q16")} className="mx-auto w-full max-w-md lg:col-span-6" />
+        <KvPixel pcts={pctsOf("q16")} seed={23} kind="flower" className="mx-auto w-full max-w-md lg:col-span-6" />
       </div>
       <dl className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map(([k, v]) => (

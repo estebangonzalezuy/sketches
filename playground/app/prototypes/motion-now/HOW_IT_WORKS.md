@@ -19,7 +19,7 @@ lib/motion-now/survey.json ──parseSurvey()──▶ lib/motion-now/data.ts
      ┌──────────┬──────────────┬───┴──────────────┬───────────┐
    Cover    PosterStrip    ChapterNav      ChapterSection ×5   Footnote
      │           │         (sticky)              │                │
-   Poster ─ PosterArt (blocks, flower)   Bloom (pixel flower)   Bloom
+   Poster ─ PosterArt (blocks, flower)   KvPixel (construct)   KvPixel
                                           + QuestionCard ×n
                                                  │
                             shares() → PixelChart: ridges | bars | wave
@@ -53,8 +53,8 @@ runs the same validation.
   `pathLength=1`) and its circles fill. The contents band drifts sideways (CSS marquee on
   a doubled track; hover or focus pauses it). Rosettes open petal by petal and turn slowly.
   Charts and numbers start when 25 % of the card is visible (`use-in-view.ts`): chart
-  columns scale up with staggered, eased transitions; blooms open with an eased clip and
-  turn, then lean toward the pointer (`use-tilt.ts`, off under reduced motion). Numbers count up with rAF. Under
+  columns scale up with staggered, eased transitions; illustrations build like kv-posters' Construct (dashed box + size, typed question, outline
+  with anchors and handles, then the pixel element snaps in) and then lean toward the pointer (`use-tilt.ts`, off under reduced motion). Numbers count up with rAF. Under
   `prefers-reduced-motion` numbers show their final value and the global CSS rule turns off
   transitions and the marquee/spin animations, so everything appears in its final state.
 - **Responsive**: one column on phones, 12-column bento from lg. No horizontal scroll (the
@@ -81,9 +81,9 @@ MotionNow
 ├─ PosterStrip ─ Poster ×6 (doubled for the loop)
 ├─ ChapterNav
 └─ main
-   ├─ ChapterSection ×5 ─ SlugLine, Dimension, Bloom, CropMarks
+   ├─ ChapterSection ×5 ─ KvPixel, CropMarks
    │   └─ QuestionCard ×n ─ CountUp, Handles, PixelChart → PixelSheet, Legend
-   └─ Footnote ─ Bloom
+   └─ Footnote ─ KvPixel
 ```
 
 ## Error Handling
@@ -112,9 +112,10 @@ Shared with `motion-now-edition`, in `lib/motion-now/` (see its README):
 | --- | --- |
 | `survey.json`, `types.ts`, `survey.ts`, `data.ts` | Mock data, validation, percentages |
 | `pixel-charts.ts` | Pure: ridges, bars, wave on a grid of cells |
-| `bloom.ts` | Pure: the pixel flower, bands cut by answer shares |
+| `kv-motif.ts`, `kv-outline.ts`, `kv-scene.ts` | Pure: motif shapes, outlines with anchors, build timeline, scene layout |
+| `kv-construct.ts`, `kv-paint.ts` | Canvas: construct marks, pixel painting and palette snap |
 | `units.ts` | Pure: sunflower, sector tones, rng. Not `layout.ts`: Next reads that name as a route layout |
 | `poster-layout.ts`, `flower-geometry.ts` | Pure geometry for posters |
 | `survey.test.ts` | Tests for all pure files and survey.json |
 | `brand.css` | Fonts, palette pairs, blueprint, type scale |
-| `ui/` | PixelChart, PixelSheet, Bloom, Legend, poster, print marks, motion helpers |
+| `ui/` | PixelChart, PixelSheet, KvPixel, Legend, poster, print marks, motion helpers |

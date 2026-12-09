@@ -15,9 +15,9 @@ lib/motion-now/survey.json ──► lib/motion-now/data.ts (parse, validate)
         ▼
 edition.tsx ─┬─ hero.tsx ── crowd-flower.tsx  (sunflower + sectorTones from lib units.ts)
              ├─ edition-nav.tsx               (useActiveSection; rail ≥ lg, drawer < lg)
-             ├─ chapter-block.tsx ─┬─ chapter-panel.tsx (pair colours, Bloom cut by answers)
+             ├─ chapter-block.tsx ─┬─ chapter-panel.tsx (pair colours, KvPixel construct illustration)
              │                     └─ finding-card.tsx ── PixelChart (ridges | bars | wave)
-             └─ outro.tsx                     (asterisk, CTA, method, Bloom)
+             └─ outro.tsx                     (asterisk, CTA, method, KvPixel)
 ```
 
 Swapping in the real data means replacing `lib/motion-now/survey.json`; both Motion, Now
@@ -39,26 +39,26 @@ prototypes read it.
   stepped bars with labels (ranges, scales) or a mirrored wave (several answers), with a key.
 - **Responsive**: single column at 375px, no horizontal scroll (`overflow-x-clip` on root).
 - **Interaction**: pointing at a dot, chart cell or key row (or tapping it) focuses that
-  answer and fades the rest (local `focus` state in Hero and PixelChart). Blooms lean toward
+  answer and fades the rest (local `focus` state in Hero and PixelChart). Illustrations lean toward
   the pointer.
 - **Motion**: CSS transitions eased with `--ease-out-smooth`: chart columns grow in a
-  stagger, blooms open and turn into place, crowd dots grow and recolour in a sweep.
+  stagger, illustrations build like kv-posters' Construct, then pixelate, crowd dots grow and recolour in a sweep.
   Reduced motion is neutralised globally; the tilt checks it itself.
 - **Theme**: the report is printed matter: its pairs are fixed brand colours in both themes;
   only the nav and page chrome follow the playground theme.
 
 ## Key Dependencies
 
-`lib/motion-now` (data, geometry, brand.css, PixelChart, Bloom), `components/ui/drawer`.
+`lib/motion-now` (data, geometry, brand.css, PixelChart, KvPixel), `components/ui/drawer`.
 
 ## Component Tree
 
 ```
 Edition
-├─ Hero → CrowdFlower, Legend, CountUp, CropMarks, SlugLine
+├─ Hero → CrowdFlower, Legend, CountUp, CropMarks
 ├─ EditionNav → Links (rail) | Drawer → Links
-├─ ChapterBlock × 5 → ChapterPanel → Bloom; FindingCard × n → PixelChart
-└─ Outro → Bloom
+├─ ChapterBlock × 5 → ChapterPanel → KvPixel; FindingCard × n → PixelChart
+└─ Outro → KvPixel
 ```
 
 ## Error Handling

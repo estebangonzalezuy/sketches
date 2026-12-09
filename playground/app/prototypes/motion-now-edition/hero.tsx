@@ -5,7 +5,7 @@ import { formatNumber, shares } from "@/lib/motion-now/survey";
 import type { Meta } from "@/lib/motion-now/types";
 import { CountUp } from "@/lib/motion-now/ui/count-up";
 import { Legend } from "@/lib/motion-now/ui/legend";
-import { CropMarks, SlugLine } from "@/lib/motion-now/ui/print-marks";
+import { CropMarks } from "@/lib/motion-now/ui/print-marks";
 import { useInView } from "@/lib/motion-now/ui/use-in-view";
 import { CrowdFlower } from "./crowd-flower";
 import { HERO_CHIPS, heroQuestions, PER_DOT } from "./data";
@@ -25,8 +25,7 @@ export function Hero({ meta, questions }: { meta: Meta; questions: number }) {
 
   return (
     <section ref={ref} aria-labelledby="ed-title" className="mn-pair-cream mn-blueprint relative overflow-hidden px-4 pt-6 pb-12 sm:px-8 lg:px-10 lg:pb-16">
-      <SlugLine items={[meta.shortName, "Annual report", "Global · anonymous", `Launch ${meta.launch}`]} />
-      <h1 id="ed-title" className="mn-display-xl mt-8 lg:mt-10">
+      <h1 id="ed-title" className="mn-display-xl">
         Motion, <span className="whitespace-nowrap">Now*</span>
       </h1>
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-center">

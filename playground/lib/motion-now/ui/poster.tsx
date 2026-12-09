@@ -13,7 +13,6 @@ export type PosterProps = {
   /** Title size in % of the poster's width. */
   titleSize: number;
   flower: FlowerSpot;
-  section: string;
   /** Small posters drop the slug lines. */
   compact?: boolean;
   /** Answer shares: colour the blocks by them (see PosterArt). */
@@ -26,7 +25,7 @@ export type PosterProps = {
  * A Motion, Now poster: blocks, flower and type on a blueprint sheet. Colours come from
  * the parent's --mn-a / --mn-b (see .mn-poster). Draws when it scrolls into view.
  */
-export function Poster({ cols, rows, seed, title, titleSize, flower, section, compact = false, wire = false, pcts, className = "" }: PosterProps) {
+export function Poster({ cols, rows, seed, title, titleSize, flower, compact = false, wire = false, pcts, className = "" }: PosterProps) {
   const ref = useRef<HTMLDivElement>(null);
   const active = useInView(ref, 0.15);
   const unit = (n: number, of: number) => `${(n / of) * 100}%`;
@@ -34,15 +33,9 @@ export function Poster({ cols, rows, seed, title, titleSize, flower, section, co
   return (
     <div ref={ref} className={`relative w-full overflow-hidden ${className}`} style={{ aspectRatio: `${cols} / ${rows}` }}>
       <PosterArt cols={cols} rows={rows} seed={seed} flower={flower} active={active} wire={wire} density={compact ? 0.7 : 0.55} pcts={pcts} />
-      {!compact && (
-        <div className="mn-label absolute inset-x-0 flex justify-between px-[6%]" style={{ top: unit(0.25, rows) }}>
-          <span>{section}</span>
-          <span>Ref. MN</span>
-        </div>
-      )}
       <p
         aria-hidden
-        className={`absolute leading-[0.8] font-bold tracking-[-0.03em] transition-opacity duration-700 ${wire ? "mn-outline-text" : ""}`}
+        className={`absolute leading-[0.8] font-bold tracking-[-0.05em] transition-opacity duration-700 ${wire ? "mn-outline-text" : ""}`}
         style={{ left: unit(1.4, cols), top: unit(1.5, rows), fontSize: `${titleSize}cqw`, opacity: active ? 1 : 0, transitionDelay: "200ms" }}
       >
         {title.map((t, i) => (

@@ -19,7 +19,7 @@ export function MotionNow() {
         <ChapterNav chapters={chapters} />
         <main className="min-w-0">
           {chapters.map((c, i) => (
-            <ChapterSection key={c.id} chapter={c} sheet={i + 1} sheets={chapters.length} total={questionCount} />
+            <ChapterSection key={c.id} chapter={c} sheet={i + 1} total={questionCount} />
           ))}
           <Footnote meta={meta} questions={questionCount} />
         </main>

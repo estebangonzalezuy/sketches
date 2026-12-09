@@ -38,9 +38,11 @@
   --mn-t5: #0c0c0c;
   --mn-t6: #fff01f;
   /* Bloom: four band colours and the accent (ticks, squares, circles), per pair. */
-  --mn-bl0: #7b1f24; --mn-bl1: #ff6b2c; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #cc84fc;
+  --mn-bla: #cc84fc;
   font-family: "MN Archivo Narrow", "Arial Narrow", sans-serif;
   font-weight: 500;
+  /* Archivo Narrow and Lora both set at -5 (−0.05em), everywhere. */
+  letter-spacing: -0.05em;
 }
 @media (min-width: 1024px) {
   .mn-root { --mn-module: 32px; }
@@ -82,11 +84,11 @@
 }
 
 /* Bloom palettes: never the pair's own field colour; blue and green never meet. */
-.mn-pair-lilac  { --mn-bl0: #7b1f24; --mn-bl1: #ff6b2c; --mn-bl2: #fff01f; --mn-bl3: #0c0c0c; --mn-bla: #4b4bf0; }
-.mn-pair-orange { --mn-bl0: #7b1f24; --mn-bl1: #fff01f; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #fff01f; }
-.mn-pair-yellow { --mn-bl0: #7b1f24; --mn-bl1: #ff6b2c; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #cc84fc; }
-.mn-pair-maroon { --mn-bl0: #ff6b2c; --mn-bl1: #fff01f; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #fff01f; }
-.mn-pair-salmon { --mn-bl0: #7b1f24; --mn-bl1: #fff01f; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #cc84fc; }
+.mn-pair-lilac  { --mn-bla: #4b4bf0; }
+.mn-pair-orange { --mn-bla: #fff01f; }
+.mn-pair-yellow { --mn-bla: #cc84fc; }
+.mn-pair-maroon { --mn-bla: #fff01f; }
+.mn-pair-salmon { --mn-bla: #cc84fc; }
 
 /* Blueprint: hairlines every module, in the pair's ink. Hard-stop lines, not a gradient fill. */
 .mn-blueprint {
@@ -105,16 +107,16 @@
 }
 
 /* Type scale. Condensed, big and bold for headlines and numbers; mono for print labels. */
-.mn-display-xl { font-weight: 700; font-size: clamp(4.5rem, 26vw, 17rem); line-height: 0.8; letter-spacing: -0.035em; }
-.mn-display-l { font-weight: 700; font-size: clamp(3.5rem, 11vw, 10rem); line-height: 0.82; letter-spacing: -0.03em; }
-.mn-number { font-weight: 700; font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 0.85; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.mn-headline { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1; letter-spacing: -0.01em; }
+.mn-display-xl { font-weight: 700; font-size: clamp(4.5rem, 26vw, 17rem); line-height: 0.8; letter-spacing: -0.05em; }
+.mn-display-l { font-weight: 700; font-size: clamp(3.5rem, 11vw, 10rem); line-height: 0.82; letter-spacing: -0.05em; }
+.mn-number { font-weight: 700; font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 0.85; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.mn-headline { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1; letter-spacing: -0.05em; }
 .mn-body { font-family: "MN Lora", Georgia, serif; font-weight: 400; font-size: 1.0625rem; line-height: 1.35; }
 .mn-label {
   font-weight: 600;
   font-size: 0.75rem;
   line-height: 1.25;
-  letter-spacing: 0.08em;
+  letter-spacing: -0.05em;
   text-transform: uppercase;
 }
 

@@ -1,10 +1,10 @@
 import { lead, shares } from "@/lib/motion-now/survey";
 import type { Chapter } from "@/lib/motion-now/types";
-import { Bloom } from "@/lib/motion-now/ui/bloom";
+import { KvPixel } from "@/lib/motion-now/ui/kv-pixel";
 
 /**
  * Chapter opener, Editions-style: a full-width panel in the chapter's pair with its number,
- * title and a bloom whose bands are cut by the answers to the chapter's first question.
+ * title and a pixel kv illustration built like a kv-posters Construct, its blocks coloured by the chapter's first question.
  */
 export function ChapterPanel({ chapter }: { chapter: Chapter }) {
   const first = chapter.questions[0];
@@ -21,7 +21,7 @@ export function ChapterPanel({ chapter }: { chapter: Chapter }) {
         </p>
         <p className="mn-label mt-3 max-w-[48ch]">{first.text}</p>
       </div>
-      <Bloom pcts={list.map((s) => s.pct)} className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" />
+      <KvPixel pcts={list.map((s) => s.pct)} seed={chapter.number.charCodeAt(1) * 3} kind={Number(chapter.number) % 2 === 1 ? "spiral" : "flower"} notes={chapter.questions.map((q) => [q.id.toUpperCase(), q.text])} className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" />
     </header>
   );
 }

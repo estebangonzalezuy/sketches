@@ -28,14 +28,3 @@ export function RegistrationMark({ className = "" }: { className?: string }) {
     </svg>
   );
 }
-
-/** A row of tiny technical labels, spread across the sheet like a printer's slug line. */
-export function SlugLine({ items, className = "" }: { items: string[]; className?: string }) {
-  return (
-    <div className={`mn-label flex flex-wrap justify-between gap-x-4 gap-y-1 ${className}`}>
-      {items.map((t) => (
-        <span key={t}>{t}</span>
-      ))}
-    </div>
-  );
-}

@@ -1,7 +1,7 @@
 import type { Meta } from "@/lib/motion-now/types";
 import { formatNumber } from "@/lib/motion-now/survey";
 import { pctsOf } from "@/lib/motion-now/data";
-import { Bloom } from "@/lib/motion-now/ui/bloom";
+import { KvPixel } from "@/lib/motion-now/ui/kv-pixel";
 import { OUTRO_ID } from "./data";
 
 /** The asterisk: everyone not counted yet, and how the numbers were made. */
@@ -38,7 +38,7 @@ export function Outro({ meta }: { meta: Meta }) {
           ))}
         </dl>
       </div>
-      <Bloom pcts={pctsOf("q16")} className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" />
+      <KvPixel pcts={pctsOf("q16")} seed={23} kind="flower" className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" />
     </section>
   );
 }

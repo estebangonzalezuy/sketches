@@ -28,14 +28,15 @@ rearranging motion lives on inside each chart.
 
 ## Brand graphics (from the Motion, Now posters and motion pieces)
 
-- **Poster**: cream paper sheet, "+" marks in the margin, slug labels (`SECTION 00 · REF. MN`),
+- **Poster**: cream paper sheet, "+" marks in the margin, no slug or reference labels,
   blocks cut on the module grid in two colours (some with table hairlines), the title
   in black with its last line set a step right, "the Motion Social Club" in outline type,
   the asterisk bottom-right. The cover is the big poster (landscape ≥ lg, portrait
   below) and the contents are a drifting band of tilted chapter posters.
 - **Flower**: two scalloped rings, a circle with 12 radial ticks and small squares, and a
   cluster of seven paper circles.
-- **Bloom**: the flower as a layered pixel picture (see below).
+- **Construct illustration**: blocks and the flower or spiral motif, built like the kv-posters
+  Construct and finished as a pixel picture (see below).
 - Flower hairlines are 1 px (`vector-effect: non-scaling-stroke`), the same weight as the blueprint grid.
 - **Motion = a document being made**: the wireframe draws first, then blocks fill from
   the bottom-left, then the flower draws on top. The footnote stays a wireframe:
@@ -46,8 +47,8 @@ rearranging motion lives on inside each chart.
 - A blueprint module of 24 px (phones) or 32 px (≥ lg), drawn as hairlines in the pair's
   type colour at 8 %.
 - 12 columns on desktop, 1 on phones. Bento rhythm of 7/5, 5/7. A lone last card spans 12.
-- Print marks: crop marks at sheet corners, a registration mark, slug lines in tracked capitals
-  (`MN—02 · How we work · 4 questions · Sheet 02 / 05`), and dimension lines with labels.
+- Print marks: crop marks at sheet corners and a registration mark. No slug lines or
+  reference codes: they read as machine-made.
 
 ## Type
 
@@ -58,7 +59,7 @@ rearranging motion lives on inside each chart.
 | Numbers | Archivo Narrow 700, tabular | clamp(3.5rem, 8vw, 6.5rem) | 0.85 |
 | Question | Archivo Narrow 700 | clamp(1.5rem, 2.6vw, 2.25rem) | 1.0 |
 | Body / labels of answers | Lora 400 | 17 px | 1.35 |
-| Technical labels | Archivo Narrow 600, uppercase, tracked | 12 px | 1.25 |
+| Technical labels | Archivo Narrow 600, uppercase | 12 px | 1.25 |
 
 ## Palette (from the moodboard)
 
@@ -94,14 +95,22 @@ cells. Each section has its own seven answer colours that never include its fiel
   line for the wave), eased with `--ease-out-smooth`.
 - Pointing at a cell or a key row (or tapping it) focuses that answer; the rest fade back.
 
-## Illustrations: blooms
+## Illustrations: construct, then pixels
 
-The flower as a pixel picture: three stacked scallops offset like misregistered prints, an
-inner scallop, a ring with thin ticks and small outlined squares, and the seven-circle
-cluster, with ink outlines. Every band is cut into sectors sized by a question's answers,
-each band turned a little further, so the patchwork is data. Each pair has its own four
-bloom colours plus an accent, never its own field colour. Blooms open from the centre
-with a slow eased turn into place, and lean toward the pointer (a short lean on tap).
+Each chapter (and the footnote) gets one picture built the way kv-posters' Construct
+builds a poster: coloured blocks on the module grid, then a flower or a spiral of
+overlapping discs, its interior see-through. Every element appears in four beats:
+
+1. a dashed bounding box with corner ticks, a centre cross and a `W × H` size label;
+2. a note typed in beside it (the chapter's survey questions, `Q01 / 18` and the text);
+3. its outline draws on, with anchor squares, bezier handles and a pen tip;
+4. the finished element snaps in while the marks fade.
+
+The finished layer is painted at 120 × 120 and snapped to the section's palette, then
+scaled with `image-rendering: pixelated`; the marks sit on a crisp overlay canvas. Block
+colours are the section's answer tones (never its field colour) and block sizes follow the
+first question's answer shares. After building, the motif keeps turning slowly and the
+picture leans toward the pointer. Under reduced motion only the finished picture shows.
 
 ## Index
 

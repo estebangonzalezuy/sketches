@@ -3,7 +3,8 @@ import raw from "./survey.json";
 import { lead, parseSurvey, shares } from "./survey";
 import { sunflower, tonesFor } from "./units";
 import { bars, INK, ridges, runs, wave } from "./pixel-charts";
-import { B_ACCENT, B_INK, bloom } from "./bloom";
+import { flower as kvFlower, spiral as kvSpiral } from "./kv-motif";
+import { strokesOf, timeline } from "./kv-outline";
 import { flower, scallop } from "./flower-geometry";
 import { posterBlocks } from "./poster-layout";
 
@@ -121,13 +122,23 @@ describe("pixel charts", () => {
   });
 });
 
-describe("bloom", () => {
-  it("has outlines, accents and a sector for every answer", () => {
-    const b = bloom([40, 30, 20, 10], 84);
-    const set = new Set(b.cells);
-    expect(set.has(B_INK)).toBe(true);
-    expect(set.has(B_ACCENT)).toBe(true);
-    for (const k of [0, 1, 2, 3]) expect(set.has(k)).toBe(true);
-    expect(b.cells[0]).toBe(-1);
+describe("kv construct", () => {
+  it("spiral opens into rings of discs with ticks and a centre", () => {
+    const shapes = kvSpiral(60, 60, 40, 1, 0);
+    expect(shapes.filter((s) => s.k === "circle")).toHaveLength(4 * 9 + 1);
+    expect(shapes.filter((s) => s.k === "bar")).toHaveLength(9);
+    expect(kvSpiral(60, 60, 40, 0, 0)).toHaveLength(0);
+  });
+  it("flower has petals, ticks, disc and seven dots", () => {
+    const shapes = kvFlower(60, 60, 40, 1, 0, 0, 12);
+    expect(shapes.filter((s) => s.k === "ellipse")).toHaveLength(12);
+    expect(shapes.filter((s) => s.k === "circle")).toHaveLength(8);
+  });
+  it("outlines carry four anchors per ellipse and the timeline ends after the motif", () => {
+    const st = strokesOf(kvFlower(60, 60, 40, 1, 0));
+    expect(st[0].anchors).toHaveLength(4);
+    const tl = timeline(5);
+    expect(tl.starts).toHaveLength(6);
+    expect(tl.total).toBeGreaterThan(tl.starts[5]);
   });
 });

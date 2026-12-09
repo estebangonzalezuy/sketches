@@ -21,9 +21,9 @@ export function posterLines(title: string): string[] {
  * tech and the tab order. Hover or focus pauses it.
  */
 export function PosterStrip({ chapters }: { chapters: Chapter[] }) {
-  const items: { id: string; pair: PairName; title: string[]; section: string; wire?: boolean; pcts?: number[] }[] = [
-    ...chapters.map((c) => ({ id: c.id, pair: c.pair, title: posterLines(c.title), section: `Section ${c.number}`, pcts: shares(c.questions[0]).map((s) => s.pct) })),
-    { id: FOOTNOTE_ID, pair: "yellow", title: ["Not", "counted yet"], section: "Section *", wire: true },
+  const items: { id: string; pair: PairName; title: string[]; wire?: boolean; pcts?: number[] }[] = [
+    ...chapters.map((c) => ({ id: c.id, pair: c.pair, title: posterLines(c.title), pcts: shares(c.questions[0]).map((s) => s.pct) })),
+    { id: FOOTNOTE_ID, pair: "yellow", title: ["Not", "counted yet"], wire: true },
   ];
   const track = (copy: boolean) =>
     items.map((it, i) => (
@@ -32,10 +32,10 @@ export function PosterStrip({ chapters }: { chapters: Chapter[] }) {
           href={`#${it.id}`}
           aria-hidden={copy || undefined}
           tabIndex={copy ? -1 : undefined}
-          aria-label={copy ? undefined : `${it.section}: ${it.title.join(" ")}`}
+          aria-label={copy ? undefined : it.title.join(" ")}
           className={`mn-pair-${it.pair} mn-poster block transition-transform active:scale-[0.98] lg:hover:-translate-y-2`}
         >
-          <Poster cols={12} rows={16} seed={i * 7 + 2} title={it.title} titleSize={15} flower={{ x: 6, y: 8.6, size: 10.5 }} section={it.section} compact wire={it.wire} pcts={it.pcts} />
+          <Poster cols={12} rows={16} seed={i * 7 + 2} title={it.title} titleSize={15} flower={{ x: 6, y: 8.6, size: 10.5 }} compact wire={it.wire} pcts={it.pcts} />
         </a>
       </li>
     ));
