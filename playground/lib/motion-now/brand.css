@@ -10,10 +10,18 @@
   font-weight: 400 700;
   font-display: swap;
 }
+/* Two faces only: Archivo Narrow (display, numbers, labels) and Lora (reading text). */
 @font-face {
-  font-family: "MN Plex Mono";
-  src: url("/shared/fonts/mb/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "MN Lora";
+  src: url("/shared/fonts/mb/lora-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MN Lora";
+  src: url("/shared/fonts/mb/lora-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -29,6 +37,11 @@
   --mn-t4: #f58f73;
   --mn-t5: #0c0c0c;
   --mn-t6: #fff01f;
+  /* Chart sheets: a frame with pins at the corners. */
+  --mn-frame: #ff6b2c;
+  --mn-pin: #fff01f;
+  /* Bloom: four band colours and the accent (ticks, squares, circles), per pair. */
+  --mn-bl0: #7b1f24; --mn-bl1: #ff6b2c; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #cc84fc;
   font-family: "MN Archivo Narrow", "Arial Narrow", sans-serif;
   font-weight: 500;
 }
@@ -60,11 +73,18 @@
   --mn-line: var(--mn-rfg);
 }
 
+/* Bloom palettes: never the pair's own field colour; blue and green never meet. */
+.mn-pair-lilac  { --mn-bl0: #7b1f24; --mn-bl1: #ff6b2c; --mn-bl2: #fff01f; --mn-bl3: #0c0c0c; --mn-bla: #4b4bf0; }
+.mn-pair-orange { --mn-bl0: #7b1f24; --mn-bl1: #fff01f; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #fff01f; }
+.mn-pair-yellow { --mn-bl0: #7b1f24; --mn-bl1: #ff6b2c; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #cc84fc; }
+.mn-pair-maroon { --mn-bl0: #ff6b2c; --mn-bl1: #fff01f; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #fff01f; }
+.mn-pair-salmon { --mn-bl0: #7b1f24; --mn-bl1: #fff01f; --mn-bl2: #cc84fc; --mn-bl3: #0c0c0c; --mn-bla: #cc84fc; }
+
 /* Blueprint: hairlines every module, in the pair's ink. Hard-stop lines, not a gradient fill. */
 .mn-blueprint {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--mn-line, var(--mn-fg)) 18%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--mn-line, var(--mn-fg)) 18%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--mn-line, var(--mn-fg)) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--mn-line, var(--mn-fg)) 8%, transparent) 1px, transparent 1px);
   background-size: var(--mn-module) var(--mn-module);
   background-position: -1px -1px;
 }
@@ -81,12 +101,12 @@
 .mn-display-l { font-weight: 700; font-size: clamp(3.5rem, 11vw, 10rem); line-height: 0.82; letter-spacing: -0.03em; }
 .mn-number { font-weight: 700; font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 0.85; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .mn-headline { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1; letter-spacing: -0.01em; }
-.mn-body { font-weight: 500; font-size: 1.0625rem; line-height: 1.3; }
+.mn-body { font-family: "MN Lora", Georgia, serif; font-weight: 400; font-size: 1.0625rem; line-height: 1.35; }
 .mn-label {
-  font-family: "MN Plex Mono", ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-weight: 600;
+  font-size: 0.75rem;
   line-height: 1.25;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 

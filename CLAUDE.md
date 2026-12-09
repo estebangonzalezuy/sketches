@@ -387,3 +387,6 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - SVG geometry computed with `Math.sin`/`Math.cos` can differ in the last digit between Node and the
   browser, which breaks hydration (`x2="26.436908003502744"` vs `26.43690800350274`). Round coordinates
   (e.g. to 2 decimals) in the pure geometry function.
+- An illustration coloured from a shared palette vanishes where a colour matches the section it sits
+  on (an orange sector on an orange chapter). Give each section's pair its own illustration palette
+  that excludes its field colour (`--mn-bl0…3` in `lib/motion-now/brand.css`).

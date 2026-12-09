@@ -4,15 +4,13 @@ import { useRef } from "react";
 import { formatNumber, lead, shares } from "@/lib/motion-now/survey";
 import type { Question } from "@/lib/motion-now/types";
 import { CountUp } from "@/lib/motion-now/ui/count-up";
-import { DotColumns } from "@/lib/motion-now/ui/dot-columns";
-import { DotRows } from "@/lib/motion-now/ui/dot-rows";
-import { DotWaffle } from "@/lib/motion-now/ui/dot-waffle";
 import { Handles } from "@/lib/motion-now/ui/handles";
+import { PixelChart } from "@/lib/motion-now/ui/pixel-chart";
 import { useInView } from "@/lib/motion-now/ui/use-in-view";
 
 /**
  * One survey question as a cream sheet in the bento grid: label slug, the question as
- * asked, the lead answer counting up (with selection handles), and the chart of dots,
+ * asked, the lead answer counting up (with selection handles), and the pixel chart,
  * one colour per answer.
  */
 export function QuestionCard({ q, index, total, className = "" }: { q: Question; index: number; total: number; className?: string }) {
@@ -41,9 +39,7 @@ export function QuestionCard({ q, index, total, className = "" }: { q: Question;
         <span className="mn-body pb-1.5 font-bold">{top.label}</span>
       </div>
       <div className="mt-auto">
-        {q.chart === "waffle" && <DotWaffle list={list} active={active} seed={index + 1} />}
-        {q.chart === "columns" && <DotColumns list={list} active={active} scale={q.scale} />}
-        {q.chart === "rows" && <DotRows list={list} active={active} />}
+        <PixelChart q={q} seed={index + 1} />
       </div>
     </article>
   );

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import raw from "./survey.json";
 import { lead, parseSurvey, shares } from "./survey";
-import { columnRows, rowDots, sunflower, tonesFor, waffle } from "./units";
-import { pixelFlower } from "./pixel-flower";
+import { sunflower, tonesFor } from "./units";
+import { bars, INK, ridges, runs, wave } from "./pixel-charts";
+import { B_ACCENT, B_INK, bloom } from "./bloom";
 import { flower, scallop } from "./flower-geometry";
 import { posterBlocks } from "./poster-layout";
-import { rosette } from "./rosette";
 
 describe("shares", () => {
   it("single choice adds up to 100 with largest remainder", () => {
@@ -33,19 +33,6 @@ describe("survey.json", () => {
 });
 
 describe("unit layouts", () => {
-  it("waffle has one dot per percent, largest answer first, tone = option index", () => {
-    const w = waffle(shares({ n: 4, options: [{ label: "a", value: 1 }, { label: "b", value: 3 }] }));
-    expect(w.dots).toHaveLength(100);
-    expect(w.dots[0].tone).toBe(1);
-    expect(w.dots[99].tone).toBe(0);
-    expect(w.start).toHaveLength(100);
-  });
-  it("columns and rows count dots", () => {
-    expect(columnRows(30)).toBe(8);
-    expect(rowDots(1)).toBe(1);
-    expect(rowDots(0)).toBe(0);
-    expect(rowDots(83)).toBe(42);
-  });
   it("tonesFor splits n dots by share", () => {
     const t = tonesFor(shares({ n: 10, options: [{ label: "a", value: 7 }, { label: "b", value: 3 }] }), 124);
     expect(t).toHaveLength(124);
@@ -56,10 +43,6 @@ describe("unit layouts", () => {
       expect(p.x).toBeGreaterThan(0);
       expect(p.x).toBeLessThan(100);
     }
-  });
-  it("pixel flower has every part", () => {
-    const kinds = new Set(pixelFlower().map((c) => c.kind));
-    expect([...kinds].sort()).toEqual(["core", "edge", "ring", "tick"]);
   });
 });
 
@@ -83,12 +66,6 @@ describe("poster graphics", () => {
     const f = flower();
     expect(f.cluster).toHaveLength(7);
     expect(f.ticks).toHaveLength(f.squares.length);
-  });
-  it("rosette petals stay inside the box", () => {
-    for (const p of rosette().petals) {
-      expect(p.x - p.r).toBeGreaterThanOrEqual(0);
-      expect(p.x + p.r).toBeLessThanOrEqual(100);
-    }
   });
 });
 
@@ -114,5 +91,43 @@ describe("sectorTones", () => {
     expect(tones.filter((t) => t === 1)).toHaveLength(93);
     expect(Math.min(...sweep)).toBe(0);
     expect(Math.max(...sweep)).toBe(1);
+  });
+});
+
+describe("pixel charts", () => {
+  const count = (cells: number[], k: number) => cells.filter((c) => c === k).length;
+  it("ridges give each answer area by its share", () => {
+    const g = ridges([60, 30, 10], 36, 26, 3);
+    const a = [0, 1, 2].map((k) => count(g.cells, k));
+    const sum = a[0] + a[1] + a[2];
+    expect(Math.abs(a[0] / sum - 0.6)).toBeLessThan(0.05);
+    expect(Math.abs(a[2] / sum - 0.1)).toBeLessThan(0.05);
+  });
+  it("bars rank by height and stay on the sheet", () => {
+    const g = bars([10, 40, 20], 36, 26, 2);
+    expect(g.cells).toHaveLength(36 * 26);
+    expect(count(g.cells, 1)).toBeGreaterThan(count(g.cells, 2));
+    expect(count(g.cells, 2)).toBeGreaterThan(count(g.cells, 0));
+  });
+  it("wave mirrors around an ink line", () => {
+    const g = wave([50, 20], 36, 26, 1);
+    expect(count(g.cells, INK)).toBe(36);
+    expect(count(g.cells, 0)).toBeGreaterThan(count(g.cells, 1));
+  });
+  it("runs cover every painted cell once", () => {
+    const g = ridges([50, 50], 20, 10);
+    const painted = g.cells.filter((c) => c !== -1).length;
+    expect(runs(g).reduce((a, r) => a + r.w, 0)).toBe(painted);
+  });
+});
+
+describe("bloom", () => {
+  it("has outlines, accents and a sector for every answer", () => {
+    const b = bloom([40, 30, 20, 10], 84);
+    const set = new Set(b.cells);
+    expect(set.has(B_INK)).toBe(true);
+    expect(set.has(B_ACCENT)).toBe(true);
+    for (const k of [0, 1, 2, 3]) expect(set.has(k)).toBe(true);
+    expect(b.cells[0]).toBe(-1);
   });
 });

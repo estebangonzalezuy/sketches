@@ -4,8 +4,8 @@
 
 The Motion, Now report laid out like a Shopify Editions page: a hero "crowd" (one dot per
 ten respondents, inside the brand flower) that you recolour by any of four questions, a
-contents rail, colour-paired chapter openers with posters, and finding cards that open into
-full charts.
+contents rail, colour-paired chapter openers with a pixel flower cut by the answers, and
+finding cards with framed pixel charts.
 
 ## Architecture
 
@@ -15,9 +15,9 @@ lib/motion-now/survey.json ──► lib/motion-now/data.ts (parse, validate)
         ▼
 edition.tsx ─┬─ hero.tsx ── crowd-flower.tsx  (sunflower + sectorTones from lib units.ts)
              ├─ edition-nav.tsx               (useActiveSection; rail ≥ lg, drawer < lg)
-             ├─ chapter-block.tsx ─┬─ chapter-panel.tsx (pair colours, Poster coloured by answers)
-             │                     └─ finding-card.tsx ── Dialog ── finding-chart.tsx
-             └─ outro.tsx                     (asterisk, CTA, method)
+             ├─ chapter-block.tsx ─┬─ chapter-panel.tsx (pair colours, Bloom cut by answers)
+             │                     └─ finding-card.tsx ── PixelChart (ridges | bars | wave)
+             └─ outro.tsx                     (asterisk, CTA, method, Bloom)
 ```
 
 Swapping in the real data means replacing `lib/motion-now/survey.json`; both Motion, Now
@@ -35,9 +35,8 @@ prototypes read it.
 - **Chapters**: each opener uses the chapter's palette pair (lilac, orange, yellow, maroon,
   salmon; blue and green never meet). Cards are cream sheets on the blueprint grid; 2 columns
   from md.
-- **Cards**: lead percentage plus a strip of 20 dots coloured by answer share. "All answers"
-  opens a Dialog (portal, so it carries `mn-root mn-sheet` itself) with the waffle, columns or
-  rows chart.
+- **Cards**: the lead answer and the question's framed pixel chart: ridges (one answer),
+  stepped bars with labels (ranges, scales) or a mirrored wave (several answers), with a key.
 - **Responsive**: single column at 375px, no horizontal scroll (`overflow-x-clip` on root).
 - **Motion**: CSS transitions only; reduced motion is neutralised globally.
 - **Theme**: the report is printed matter: its pairs are fixed brand colours in both themes;
@@ -45,8 +44,7 @@ prototypes read it.
 
 ## Key Dependencies
 
-`lib/motion-now` (data, geometry, brand.css, chart components), `components/ui/dialog`,
-`components/ui/drawer`, `lucide-react` (close icon).
+`lib/motion-now` (data, geometry, brand.css, PixelChart, Bloom), `components/ui/drawer`.
 
 ## Component Tree
 
@@ -54,8 +52,8 @@ prototypes read it.
 Edition
 ├─ Hero → CrowdFlower, Legend, CountUp, CropMarks, SlugLine
 ├─ EditionNav → Links (rail) | Drawer → Links
-├─ ChapterBlock × 5 → ChapterPanel → Poster; FindingCard × n → Dialog → FindingChart
-└─ Outro → Flower (wire)
+├─ ChapterBlock × 5 → ChapterPanel → Bloom; FindingCard × n → PixelChart
+└─ Outro → Bloom
 ```
 
 ## Error Handling
@@ -73,6 +71,6 @@ app/prototypes/motion-now-edition/
 ├─ hero.tsx, crowd-flower.tsx
 ├─ edition-nav.tsx
 ├─ chapter-block.tsx, chapter-panel.tsx
-├─ finding-card.tsx, finding-chart.tsx
+├─ finding-card.tsx
 └─ outro.tsx
 ```

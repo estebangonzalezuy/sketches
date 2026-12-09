@@ -1,6 +1,7 @@
 import type { Meta } from "@/lib/motion-now/types";
 import { formatNumber } from "@/lib/motion-now/survey";
-import { Flower } from "@/lib/motion-now/ui/flower";
+import { pctsOf } from "@/lib/motion-now/data";
+import { Bloom } from "@/lib/motion-now/ui/bloom";
 import { OUTRO_ID } from "./data";
 
 /** The asterisk: everyone not counted yet, and how the numbers were made. */
@@ -24,7 +25,7 @@ export function Outro({ meta }: { meta: Meta }) {
           href={meta.surveyUrl}
           target="_blank"
           rel="noreferrer"
-          className="mn-body mt-10 inline-flex min-h-11 items-center bg-(--mn-rbg) px-5 font-bold text-(--mn-rfg) active:opacity-80 lg:hover:opacity-80"
+          className="mt-10 inline-flex min-h-11 items-center bg-(--mn-rbg) px-5 text-lg font-bold text-(--mn-rfg) active:opacity-80 lg:hover:opacity-80"
         >
           Be in the next one
         </a>
@@ -37,7 +38,7 @@ export function Outro({ meta }: { meta: Meta }) {
           ))}
         </dl>
       </div>
-      <Flower wire className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" />
+      <Bloom pcts={pctsOf("q16")} className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" />
     </section>
   );
 }

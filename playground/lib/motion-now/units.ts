@@ -18,45 +18,6 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
  * Units are dots, all the same size; colour says which answer a dot gave. `tone` is the
  * option's index in the question, so an answer keeps its colour in every chart.
  */
-export type Dot = { x: number; y: number; tone: number };
-
-export const WAFFLE_SIDE = 10;
-
-/**
- * 10×10 waffle, one dot per percent, answers grouped largest first, row by row. `start`
- * is a shuffled spot for every dot: the crowd mixes, then sorts itself by answer.
- */
-export function waffle(list: Share[], seed = 1): { dots: Dot[]; start: { x: number; y: number }[] } {
-  const order = list.map((s, tone) => ({ ...s, tone })).sort((a, b) => b.pct - a.pct);
-  const dots: Dot[] = [];
-  for (const s of order) {
-    for (let i = 0; i < s.pct && dots.length < 100; i++) {
-      const k = dots.length;
-      dots.push({ x: k % WAFFLE_SIDE, y: Math.floor(k / WAFFLE_SIDE), tone: s.tone });
-    }
-  }
-  const rng = createRng(seed);
-  const slots = Array.from({ length: 100 }, (_, i) => i);
-  for (let i = slots.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [slots[i], slots[j]] = [slots[j], slots[i]];
-  }
-  return { dots, start: dots.map((_, i) => ({ x: slots[i] % WAFFLE_SIDE, y: Math.floor(slots[i] / WAFFLE_SIDE) })) };
-}
-
-/** Columns: one dot per percent, stacked `width` wide. */
-export const COLUMN_WIDTH = 4;
-export function columnRows(pct: number, width = COLUMN_WIDTH): number {
-  return Math.ceil(pct / width);
-}
-
-/** Rows: one dot per 2 %, at least one when the answer exists. */
-export const ROW_UNIT = 2;
-export function rowDots(pct: number): number {
-  if (pct <= 0) return 0;
-  return Math.max(1, Math.round(pct / ROW_UNIT));
-}
-
 /**
  * Splits `n` dots between answers in proportion to their shares (largest remainder), and
  * returns each dot's tone, grouped by answer in option order.

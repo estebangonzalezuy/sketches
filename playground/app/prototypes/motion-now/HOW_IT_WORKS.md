@@ -4,8 +4,9 @@
 
 The site for "Motion, Now", the annual report of The Motion Social Club: a global, anonymous
 survey of motion designers. The cover poster draws itself from wireframe to colour, chapter
-posters drift past as the contents, and every chart is made of dots, one per participant and coloured
-by answer, that settle into place when it scrolls into view. Design rationale,
+posters drift past as the contents, and every chart is a framed pixel sheet whose cells are coloured
+by answer, painted in steps when it scrolls into view. Pixel flowers, cut into sectors by
+the answers, are the illustrations. Design rationale,
 structure options and the visual system are in `DESIGN.md`.
 
 ## Architecture
@@ -17,10 +18,10 @@ lib/motion-now/survey.json ──parseSurvey()──▶ lib/motion-now/data.ts
      ┌──────────┬──────────────┬───┴──────────────┬───────────┐
    Cover    PosterStrip    ChapterNav      ChapterSection ×5   Footnote
      │           │         (sticky)              │                │
-   Poster ─ PosterArt (blocks, flower)   rosette | flower | pixel flower  wire Flower
+   Poster ─ PosterArt (blocks, flower)   Bloom (pixel flower)   Bloom
                                           + QuestionCard ×n
                                                  │
-                            shares() → DotWaffle / DotColumns / DotRows
+                            shares() → PixelChart: ridges | bars | wave
 ```
 
 ## Swapping in the real data
@@ -68,7 +69,7 @@ them only through those variables.
 
 ## Key Dependencies
 
-None added. Fonts: Archivo Narrow (variable) and IBM Plex Mono from `public/shared/fonts/mb`.
+None added. Fonts: Archivo Narrow (display, numbers, labels) and Lora (reading text), variable woff2 in `public/shared/fonts/mb` (OFL).
 
 ## Component Tree
 
@@ -78,9 +79,9 @@ MotionNow
 ├─ PosterStrip ─ Poster ×6 (doubled for the loop)
 ├─ ChapterNav
 └─ main
-   ├─ ChapterSection ×5 ─ SlugLine, Dimension, SpiralRosette | Flower | PixelFlower, CropMarks
-   │   └─ QuestionCard ×n ─ CountUp, Handles, DotWaffle | DotColumns | DotRows
-   └─ Footnote ─ Flower (wire)
+   ├─ ChapterSection ×5 ─ SlugLine, Dimension, Bloom, CropMarks
+   │   └─ QuestionCard ×n ─ CountUp, Handles, PixelChart → PixelSheet, Legend
+   └─ Footnote ─ Bloom
 ```
 
 ## Error Handling
@@ -108,8 +109,10 @@ Shared with `motion-now-edition`, in `lib/motion-now/` (see its README):
 | File | What |
 | --- | --- |
 | `survey.json`, `types.ts`, `survey.ts`, `data.ts` | Mock data, validation, percentages |
-| `units.ts` | Pure: dot layouts (waffle, columns, rows, sunflower, sector tones). Not `layout.ts`: Next reads that name as a route layout |
-| `poster-layout.ts`, `flower-geometry.ts`, `rosette.ts`, `pixel-flower.ts` | Pure geometry |
+| `pixel-charts.ts` | Pure: ridges, bars, wave on a grid of cells |
+| `bloom.ts` | Pure: the pixel flower, bands cut by answer shares |
+| `units.ts` | Pure: sunflower, sector tones, rng. Not `layout.ts`: Next reads that name as a route layout |
+| `poster-layout.ts`, `flower-geometry.ts` | Pure geometry for posters |
 | `survey.test.ts` | Tests for all pure files and survey.json |
 | `brand.css` | Fonts, palette pairs, blueprint, type scale |
-| `ui/` | Poster, flower, pixel flower, rosette, dot charts, print marks, motion helpers |
+| `ui/` | PixelChart, PixelSheet, Bloom, Legend, poster, print marks, motion helpers |

@@ -1,12 +1,12 @@
 import { lead, shares } from "@/lib/motion-now/survey";
 import type { Chapter } from "@/lib/motion-now/types";
-import { Poster } from "@/lib/motion-now/ui/poster";
+import { Bloom } from "@/lib/motion-now/ui/bloom";
 
 /**
  * Chapter opener, Editions-style: a full-width panel in the chapter's pair with its number,
- * title and a poster whose blocks are coloured by the chapter's first question.
+ * title and a bloom whose bands are cut by the answers to the chapter's first question.
  */
-export function ChapterPanel({ chapter, index }: { chapter: Chapter; index: number }) {
+export function ChapterPanel({ chapter }: { chapter: Chapter }) {
   const first = chapter.questions[0];
   const list = shares(first);
   const top = lead(list);
@@ -21,19 +21,7 @@ export function ChapterPanel({ chapter, index }: { chapter: Chapter; index: numb
         </p>
         <p className="mn-label mt-3 max-w-[48ch]">{first.text}</p>
       </div>
-      <div className="mn-poster mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
-        <Poster
-          cols={12}
-          rows={15}
-          seed={11 + index * 7}
-          title={[chapter.title.split(" ")[0]]}
-          titleSize={16}
-          flower={{ x: 6.5, y: 8, size: 6.5 }}
-          section={`Ch. ${chapter.number}`}
-          compact
-          pcts={list.map((s) => s.pct)}
-        />
-      </div>
+      <Bloom pcts={list.map((s) => s.pct)} className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" />
     </header>
   );
 }

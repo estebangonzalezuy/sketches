@@ -1,8 +1,7 @@
 import { Dimension } from "@/lib/motion-now/ui/dimension";
 import { CropMarks, SlugLine } from "@/lib/motion-now/ui/print-marks";
-import { Flower } from "@/lib/motion-now/ui/flower";
-import { SpiralRosette } from "@/lib/motion-now/ui/spiral-rosette";
-import { PixelFlower } from "@/lib/motion-now/ui/pixel-flower";
+import { pctsOf } from "@/lib/motion-now/data";
+import { Bloom } from "@/lib/motion-now/ui/bloom";
 import { QuestionCard } from "./question-card";
 import type { Chapter } from "@/lib/motion-now/types";
 
@@ -32,7 +31,7 @@ export function ChapterSection({ chapter, sheet, sheets, total }: { chapter: Cha
               </h2>
             </div>
           </div>
-          <ChapterMark kind={(sheet - 1) % 3} />
+          <Bloom pcts={pctsOf(chapter.questions[0].id)} className="w-28 self-start sm:w-52 lg:w-80" />
         </div>
       </div>
       <div className="relative grid gap-3 px-4 pt-6 pb-14 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:px-10 lg:pb-20">
@@ -43,12 +42,4 @@ export function ChapterSection({ chapter, sheet, sheets, total }: { chapter: Cha
       </div>
     </section>
   );
-}
-
-/** The chapter's graphic, rotating through the brand shapes: rosette, flower, pixel flower. */
-function ChapterMark({ kind }: { kind: number }) {
-  const cls = "w-28 self-start sm:w-52 lg:w-80";
-  if (kind === 0) return <SpiralRosette className={cls} />;
-  if (kind === 1) return <Flower className={cls} />;
-  return <PixelFlower className={cls} />;
 }

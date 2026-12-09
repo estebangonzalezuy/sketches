@@ -13,8 +13,8 @@ export function Edition() {
       <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
         <EditionNav chapters={survey.chapters} />
         <main>
-          {survey.chapters.map((c, i) => (
-            <ChapterBlock key={c.id} chapter={c} index={i} total={questionCount} />
+          {survey.chapters.map((c) => (
+            <ChapterBlock key={c.id} chapter={c} total={questionCount} />
           ))}
           <Outro meta={survey.meta} />
         </main>

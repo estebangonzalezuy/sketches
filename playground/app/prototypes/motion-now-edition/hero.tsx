@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { formatNumber, shares } from "@/lib/motion-now/survey";
 import type { Meta } from "@/lib/motion-now/types";
 import { CountUp } from "@/lib/motion-now/ui/count-up";
-import { Legend } from "@/lib/motion-now/ui/dot-waffle";
+import { Legend } from "@/lib/motion-now/ui/legend";
 import { CropMarks, SlugLine } from "@/lib/motion-now/ui/print-marks";
 import { useInView } from "@/lib/motion-now/ui/use-in-view";
 import { CrowdFlower } from "./crowd-flower";
@@ -42,7 +42,7 @@ export function Hero({ meta, questions }: { meta: Meta; questions: number }) {
                 type="button"
                 aria-pressed={i === pick}
                 onClick={() => setPick(i)}
-                className={`mn-body min-h-11 px-4 font-bold transition-colors ${i === pick ? "bg-(--mn-ink) text-(--mn-paper)" : "bg-(--mn-paper) active:bg-(--mn-ink)/10 lg:hover:bg-(--mn-ink)/10"}`}
+                className={`min-h-11 px-4 text-[1.0625rem] font-bold transition-colors ${i === pick ? "bg-(--mn-ink) text-(--mn-paper)" : "bg-(--mn-paper) active:bg-(--mn-ink)/10 lg:hover:bg-(--mn-ink)/10"}`}
               >
                 {HERO_CHIPS[h.id] ?? h.id}
               </button>

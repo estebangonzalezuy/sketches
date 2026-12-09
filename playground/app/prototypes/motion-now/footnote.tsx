@@ -1,5 +1,6 @@
 import { FOOTNOTE_ID } from "./chapter-nav";
-import { Flower } from "@/lib/motion-now/ui/flower";
+import { pctsOf } from "@/lib/motion-now/data";
+import { Bloom } from "@/lib/motion-now/ui/bloom";
 import { CropMarks, RegistrationMark, SlugLine } from "@/lib/motion-now/ui/print-marks";
 import { formatNumber } from "@/lib/motion-now/survey";
 import type { Meta } from "@/lib/motion-now/types";
@@ -34,7 +35,7 @@ export function Footnote({ meta, questions }: { meta: Meta; questions: number })
             <span aria-hidden className="inline-block size-3 bg-current" />
           </a>
         </div>
-        <Flower wire className="mx-auto w-full max-w-md lg:col-span-6" />
+        <Bloom pcts={pctsOf("q16")} className="mx-auto w-full max-w-md lg:col-span-6" />
       </div>
       <dl className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map(([k, v]) => (

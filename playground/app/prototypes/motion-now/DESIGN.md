@@ -35,9 +35,7 @@ rearranging motion lives on inside each chart.
   below) and the contents are a drifting band of tilted chapter posters.
 - **Flower**: two scalloped rings, a circle with 12 radial ticks and small squares, and a
   cluster of seven paper circles.
-- **Spiral rosette**: rings of outlined petals in the pair's colours plus paper, each with
-  a tick, turning slowly.
-- **Pixel flower**: the flower redrawn on a 41×41 grid of cells; the only pixelated graphic.
+- **Bloom**: the flower as a layered pixel picture (see below).
 - Flower hairlines are 1 px (`vector-effect: non-scaling-stroke`), the same weight as the blueprint grid.
 - **Motion = a document being made**: the wireframe draws first, then blocks fill from
   the bottom-left, then the flower draws on top. The footnote stays a wireframe:
@@ -46,9 +44,9 @@ rearranging motion lives on inside each chart.
 ## Grid
 
 - A blueprint module of 24 px (phones) or 32 px (≥ lg), drawn as hairlines in the pair's
-  type colour at 18 %.
+  type colour at 8 %.
 - 12 columns on desktop, 1 on phones. Bento rhythm of 7/5, 5/7. A lone last card spans 12.
-- Print marks: crop marks at sheet corners, a registration mark, slug lines in mono
+- Print marks: crop marks at sheet corners, a registration mark, slug lines in tracked capitals
   (`MN—02 · How we work · 4 questions · Sheet 02 / 05`), and dimension lines with labels.
 
 ## Type
@@ -59,8 +57,8 @@ rearranging motion lives on inside each chart.
 | Chapter number/title | Archivo Narrow 700 | clamp(3.5rem, 11vw, 10rem) | 0.82 |
 | Numbers | Archivo Narrow 700, tabular | clamp(3.5rem, 8vw, 6.5rem) | 0.85 |
 | Question | Archivo Narrow 700 | clamp(1.5rem, 2.6vw, 2.25rem) | 1.0 |
-| Body / labels of answers | Archivo Narrow 500 | 17 px | 1.3 |
-| Technical labels | IBM Plex Mono 400, uppercase | 11 px | 1.25 |
+| Body / labels of answers | Lora 400 | 17 px | 1.35 |
+| Technical labels | Archivo Narrow 600, uppercase, tracked | 12 px | 1.25 |
 
 ## Palette (from the moodboard)
 
@@ -78,14 +76,30 @@ no green pairs.
 
 Answer tones (option 1…7): #4B4BF0, #FF6B2C, #CC84FC, #7B1F24, #F58F73, #0C0C0C, #FFF01F.
 
-## Charts made of dots
+## Charts: pixel sheets
 
-The unit is a uniform dot: every participant weighs the same, so dots never grow or shrink.
-Its colour is the answer.
+Every chart is a sheet: a cream grid of cells (36 × 26) in an orange frame with yellow pins
+at the corners. Answers are painted as cells in their tone (option order: #4B4BF0, #FF6B2C,
+#CC84FC, #7B1F24, #F58F73, #0C0C0C, #FFF01F). The grid's hairlines sit over the colour at
+12 % ink.
 
-- **Waffle** (one answer allowed): 100 dots, 1 dot = 1 %, coloured by answer. They start as a
-  shuffled crowd and settle into answer order.
-- **Columns** (ordered ranges, 1–5 scales): 1 dot = 1 %, stacked four wide, one tone per column.
-- **Rows** (rankings, multiple answers): 1 dot = 2 %, filling left to right.
-- **Posters**: their blocks are coloured by a question's answer shares, in proportion to area.
-- **Index**: line markers, never squares.
+- **Ridges** (one answer allowed): layers stacked from the bottom in option order, each with
+  a wavy thickness; its area on the sheet is its share. Key underneath.
+- **Bars** (ordered ranges, 1–5 scales): one band of columns per answer, height by share,
+  tops broken into steps. Labels under the bars.
+- **Wave** (several answers): answers side by side, each a burst mirrored around an ink line,
+  height by share, spiky. Key underneath.
+- Charts paint in steps when they scroll in (bottom up, or left to right for the wave).
+
+## Illustrations: blooms
+
+The flower as a pixel picture: three stacked scallops offset like misregistered prints, an
+inner scallop, a ring with thin ticks and small outlined squares, and the seven-circle
+cluster, with ink outlines. Every band is cut into sectors sized by a question's answers,
+each band turned a little further, so the patchwork is data. Each pair has its own four
+bloom colours plus an accent, never its own field colour. Blooms open from the centre in
+steps.
+
+## Index
+
+Line markers, never squares.

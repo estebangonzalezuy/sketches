@@ -4,9 +4,16 @@ Shared by the Motion, Now prototypes (`motion-now`, `motion-now-edition`): one d
 one brand. Swap `survey.json` and both pages update.
 
 - `survey.json`, `types.ts`, `survey.ts` (validation, shares), `data.ts` (parsed survey).
-- Pure geometry, tested in `survey.test.ts`: `units.ts` (dot layouts, sunflower, rng),
-  `poster-layout.ts` (blocks, colouring blocks by answers), `flower-geometry.ts`,
-  `pixel-flower.ts`, `rosette.ts`.
-- `brand.css`: fonts, palette pairs, answer tones (`--mn-t0…6`), sheet, type scale.
-- `ui/`: client components: dot charts, poster, flower, pixel flower, spiral rosette, print
-  marks, count-up and in-view hooks.
+- Pure logic, tested in `survey.test.ts`:
+  - `pixel-charts.ts`: the charts, on a grid of cells. `ridges` (one answer: layers stacked
+    from the bottom, wavy, area by share), `bars` (ranges and scales: stepped columns,
+    height by share), `wave` (several answers: bursts mirrored around an ink line), `runs`.
+  - `bloom.ts`: the pixel flower illustration. Stacked scallops, inner scallop, ring with
+    ticks and squares, seven circles, ink outlines; every band cut into sectors by the
+    answer shares.
+  - `units.ts` (sunflower crowd, sector tones, rng), `poster-layout.ts`, `flower-geometry.ts`.
+- `brand.css`: fonts (Archivo Narrow and Lora only), palette pairs, answer tones
+  (`--mn-t0…6`), chart frame and pins (`--mn-frame`, `--mn-pin`), bloom palettes per pair
+  (`--mn-bl0…3`, `--mn-bla`; never the pair's own field colour), blueprint grid (8 %), type.
+- `ui/`: `PixelChart` (+ `PixelSheet`, framed grid with corner pins), `Bloom`, `Legend`,
+  poster, line flower, print marks, count-up and in-view hooks.
