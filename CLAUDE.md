@@ -384,3 +384,6 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - Never name a prototype file `layout.ts(x)`, `page`, `loading`, `error`, `template` or `route`: in
   `app/` Next reads them as route files (`layout.ts` with a non-component export breaks the page with a
   500). Use a specific name (`grid-layout.ts`).
+- SVG geometry computed with `Math.sin`/`Math.cos` can differ in the last digit between Node and the
+  browser, which breaks hydration (`x2="26.436908003502744"` vs `26.43690800350274`). Round coordinates
+  (e.g. to 2 decimals) in the pure geometry function.

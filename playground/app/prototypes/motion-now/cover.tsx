@@ -2,36 +2,30 @@
 
 import { useRef } from "react";
 import { CountUp } from "./count-up";
-import { CoverCanvas } from "./cover-canvas";
-import { CropMarks, SlugLine } from "./print-marks";
+import { Poster } from "./poster";
 import type { Meta } from "./types";
 import { useInView } from "./use-in-view";
 
-/** Cover: cream paper, the title, and the blueprint grid filling with participants in every colour. */
+const TITLE = ["Motion,", "Now"];
+
+/**
+ * Cover: the Motion, Now poster. Its wireframe appears first, then the blocks fill and
+ * the flower draws: a document being made. Landscape from lg, portrait below.
+ */
 export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
   const ref = useRef<HTMLElement>(null);
   const active = useInView(ref, 0.1);
-  const squares = Math.round(meta.respondents / meta.squareValue);
 
   return (
-    <section ref={ref} aria-label={meta.title} className="mn-pair-cream mn-cover relative px-4 pt-8 pb-10 sm:px-8 lg:px-10 lg:pt-10">
-      <SlugLine items={[meta.shortName, "Annual report", "Global · anonymous", `${questions} questions`, `Launch ${meta.launch}`]} />
-      <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:items-end">
-        <h1 className="mn-display-xl lg:col-span-7">
-          <span className="block">Motion,</span>
-          <span className="block">Now*</span>
-        </h1>
-        <div className="lg:col-span-5">
-          <div className="mn-blueprint relative aspect-square w-full lg:aspect-[4/5]">
-            <CoverCanvas count={squares} label={`${squares} squares, one per ${meta.squareValue} respondents, filling a grid`} />
-            <CropMarks inset={0} />
-          </div>
-          <p className="mn-label mt-3 flex items-center gap-2">
-            <span className="inline-block size-2 bg-(--mn-sq)" /> = {meta.squareValue} respondents
-          </p>
-        </div>
+    <section ref={ref} aria-labelledby="mn-title" className="mn-pair-cream px-3 pt-3 pb-10 sm:px-6 sm:pt-6 lg:px-10">
+      <h1 id="mn-title" className="sr-only">
+        {meta.title}, {meta.publisher}
+      </h1>
+      <div className="mn-poster mn-cover-poster">
+        <Poster className="hidden lg:block" cols={32} rows={18} seed={4} title={TITLE} titleSize={14} flower={{ x: 21.5, y: 9.4, size: 14.5 }} section="Section 00 · Annual report" />
+        <Poster className="lg:hidden" cols={18} rows={26} seed={9} title={TITLE} titleSize={22} flower={{ x: 9, y: 14.6, size: 15.5 }} section="Section 00" />
       </div>
-      <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 lg:mt-14">
+      <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 px-1 sm:grid-cols-4 lg:mt-10">
         <Stat label="Respondents">
           <CountUp value={meta.respondents} run={active} />
         </Stat>
@@ -41,7 +35,7 @@ export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
         <Stat label="Questions">
           <CountUp value={questions} run={active} />
         </Stat>
-        <Stat label="Fieldwork">
+        <Stat label={`Fieldwork · launch ${meta.launch}`}>
           <span className="text-[0.6em] whitespace-nowrap">{meta.fieldwork}</span>
         </Stat>
       </dl>

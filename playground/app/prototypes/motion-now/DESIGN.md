@@ -8,10 +8,10 @@ mixed crowd and rearrange into each chart.
 **A. The Edition (built).** Cover → Contents → 01 Who we are → 02 How we work → 03 Money →
 04 Tools & AI → 05 What comes next → * Not counted yet.
 A long scroll in full-bleed colour chapters with a sticky chapter index (left rail on desktop,
-a bar of numbered squares on phones), like a Shopify Edition. The cover grid fills with every
-respondent. The contents are a mosaic of chapter tiles. In each chapter a stepped shape builds
-itself out of squares, and the cards of a bento grid each turn their answers into squares.
-The footnote is the empty part of the grid.
+a bar of numbered squares on phones), like a Shopify Edition. The cover poster fills in from
+its wireframe. The contents are a band of chapter posters. In each chapter a brand shape opens,
+and the cards of a bento grid each turn their answers into squares. The footnote is still a
+wireframe.
 
 **B. One field, many readings (scrollytelling).** Cover → a single sticky field of 1,240
 squares → questions scroll past and the field rearranges for each one → * .
@@ -25,6 +25,22 @@ from start to end.
 
 A was built because it reads in order, every chart can be shared on its own, and B's
 rearranging motion lives on inside each chart.
+
+## Brand graphics (from the Motion, Now posters and motion pieces)
+
+- **Poster**: cream paper sheet, "+" marks in the margin, slug labels (`SECTION 00 · REF. MN`),
+  blocks cut on the module grid in two colours (some with table hairlines), the title
+  in black with its last line set a step right, "the Motion Social Club" in outline type,
+  the asterisk bottom-right. The cover is the big poster (landscape ≥ lg, portrait
+  below) and the contents are a drifting band of tilted chapter posters.
+- **Flower**: two scalloped rings, a circle with 12 radial ticks and small squares, and a
+  cluster of seven paper circles.
+- **Spiral rosette**: rings of outlined petals in the pair's colours plus paper, each with
+  a tick, turning slowly.
+- **Stepped shape**: a curve drawn with squares (from the moodboard).
+- **Motion = a document being made**: the wireframe draws first, then blocks fill from
+  the bottom-left, then the flower draws on top. The footnote stays a wireframe:
+  everyone not counted yet.
 
 ## Grid
 
@@ -52,16 +68,16 @@ or white at most.
 
 | Pair | Field | Type / squares | Used for |
 | --- | --- | --- | --- |
-| cream | #F3EDDB | #0C0C0C / #4B4BF0 | cover, contents paper |
+| cream | #F3EDDB | #0C0C0C / #4B4BF0 | paper: cover, posters, footnote |
 | lilac | #D6A6DD | #3D3DE6 | 01 Who we are |
 | neon | #4CEE2E | #1F1C5C | 02 How we work |
 | forest | #2D5B43 | #CBE7C9 | 03 Money |
 | maroon | #7B1F24 | #FFFFFF / #5B5BF6 | 04 Tools & AI |
 | orange | #FF6B2C | #0C0C0C | 05 What comes next |
-| yellow | #FFF01F | #2E3192 | * footnote |
+| yellow | #FFF01F | #2E3192 | * poster in the contents |
 
-Reverse cards swap field and squares. The one exception is the cover, where every pair
-meets: it is the whole picture of the craft. No gradients, no shadows, no frames.
+Reverse cards swap field and squares. Posters sit on cream paper with ink lines and use a
+pair's two colours as blocks (cover: cobalt + orange). No gradients, no shadows.
 
 ## Charts made of squares
 
@@ -72,5 +88,3 @@ meets: it is the whole picture of the craft. No gradients, no shadows, no frames
   the bottom.
 - **Rows** (rankings, multiple answers): 1 square = 2 %, filling left to right.
 - Every card sets the lead answer big, counting up, with selection handles.
-- Cover: 1 square = 10 respondents, 1–4 modules each, landing from the bottom-left; afterwards
-  one square moves now and then, so the grid is never finished.

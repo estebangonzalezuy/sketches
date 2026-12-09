@@ -19,6 +19,8 @@
 
 .mn-root {
   --mn-module: 24px;
+  --mn-paper: #f3eddb;
+  --mn-ink: #0c0c0c;
   font-family: "MN Archivo Narrow", "Arial Narrow", sans-serif;
   font-weight: 500;
 }
@@ -81,3 +83,30 @@
   background-color: var(--mn-sq, currentColor);
   transition: transform 900ms var(--ease-out-smooth), opacity 500ms var(--ease-out-smooth);
 }
+
+/*
+ * Posters (after the brand posters): cream paper, ink lines, blocks in two colours of a
+ * pair: --mn-a its field colour, --mn-b its squares.
+ */
+.mn-poster {
+  --mn-a: var(--mn-bg);
+  --mn-b: var(--mn-sq);
+  background-color: var(--mn-paper);
+  color: var(--mn-ink);
+  container-type: inline-size;
+}
+.mn-cover-poster { --mn-a: #4b4bf0; --mn-b: #ff6b2c; }
+.mn-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--mn-ink);
+}
+
+/* Flower lines draw themselves (pathLength = 1). */
+.mn-draw { stroke-dasharray: 1; transition: stroke-dashoffset 1100ms var(--ease-out-smooth); }
+
+@keyframes mn-spin { to { transform: rotate(360deg); } }
+.mn-spin { animation: mn-spin 90s linear infinite; transform-box: fill-box; transform-origin: center; }
+
+@keyframes mn-marquee { to { transform: translateX(-50%); } }
+.mn-marquee { animation: mn-marquee 70s linear infinite; }
+.mn-marquee:hover, .mn-marquee:focus-within { animation-play-state: paused; }

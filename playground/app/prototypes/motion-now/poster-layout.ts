@@ -1,0 +1,38 @@
+import { createRng } from "./grid-layout";
+
+/**
+ * The colour blocks behind a poster: the sheet (cols×rows modules, one module of margin)
+ * cut into rectangles by random module lines, Mondrian-like. Each leaf is filled with
+ * colour a or b, ink, or left as paper; some carry table hairlines. `t` (0–1) orders the
+ * fill from the bottom-left.
+ */
+export type Block = { x: number; y: number; w: number; h: number; fill: "a" | "b" | "ink" | null; table: boolean; t: number };
+
+export function posterBlocks(cols: number, rows: number, seed = 3, density = 0.55): Block[] {
+  const rng = createRng(seed);
+  const leaves: Omit<Block, "t">[] = [];
+  const split = (x: number, y: number, w: number, h: number, depth: number) => {
+    const canV = w >= 4;
+    const canH = h >= 4;
+    if ((!canV && !canH) || w * h <= 10 || (depth >= 3 && rng() < 0.35)) {
+      const r = rng();
+      const fill = r < density * 0.55 ? "a" : r < density ? "b" : r < density + 0.05 && w * h <= 4 ? "ink" : null;
+      leaves.push({ x, y, w, h, fill, table: rng() < 0.28 });
+      return;
+    }
+    const vertical = canV && (!canH || (w >= h ? rng() < 0.75 : rng() < 0.25));
+    const side = vertical ? w : h;
+    const cut = 2 + Math.floor(rng() * (side - 3));
+    if (vertical) {
+      split(x, y, cut, h, depth + 1);
+      split(x + cut, y, w - cut, h, depth + 1);
+    } else {
+      split(x, y, w, cut, depth + 1);
+      split(x, y + cut, w, h - cut, depth + 1);
+    }
+  };
+  split(1, 1, cols - 2, rows - 2, 0);
+  const key = (b: Omit<Block, "t">) => b.x / cols + (1 - (b.y + b.h) / rows);
+  const order = [...leaves].sort((a, b) => key(a) - key(b));
+  return order.map((b, i) => ({ ...b, t: order.length > 1 ? i / (order.length - 1) : 0 }));
+}

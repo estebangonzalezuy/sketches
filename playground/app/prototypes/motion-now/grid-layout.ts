@@ -55,27 +55,6 @@ export function rowSquares(pct: number): number {
   return Math.max(1, Math.round(pct / ROW_UNIT));
 }
 
-export type CoverSquare = { x: number; y: number; s: number; t: number };
-
-/**
- * The cover's participants: `count` squares of 1–4 grid modules dropped on a cols×rows
- * blueprint. `t` (0–1) is when each one lands, so the grid fills from the bottom-left.
- */
-export function coverSquares(count: number, cols: number, rows: number, seed = 7): CoverSquare[] {
-  const rng = createRng(seed);
-  const out: CoverSquare[] = [];
-  for (let i = 0; i < count; i++) {
-    const r = rng();
-    const s = r < 0.62 ? 1 : r < 0.86 ? 2 : r < 0.96 ? 3 : 4;
-    const x = Math.floor(rng() * Math.max(1, cols - s + 1));
-    const y = Math.floor(rng() * Math.max(1, rows - s + 1));
-    out.push({ x, y, s, t: 0 });
-  }
-  const key = (q: CoverSquare) => q.x / cols + (1 - q.y / rows) + rng() * 0.25;
-  const sorted = out.map((q) => ({ q, k: key(q) })).sort((a, b) => a.k - b.k);
-  return sorted.map(({ q }, i) => ({ ...q, t: count > 1 ? i / (count - 1) : 0 }));
-}
-
 /**
  * The stepped shape from the moodboard: concentric rounded squares quantised to a grid,
  * so a curve is drawn with squares. Returns the filled cells of an n×n grid, with the

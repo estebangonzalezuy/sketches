@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import raw from "./survey.json";
 import { lead, parseSurvey, shares } from "./survey";
-import { columnRows, coverSquares, rowSquares, waffle } from "./grid-layout";
+import { columnRows, rowSquares, waffle } from "./grid-layout";
+import { flower, scallop } from "./flower-geometry";
+import { posterBlocks } from "./poster-layout";
+import { rosette } from "./rosette";
 
 describe("shares", () => {
   it("single choice adds up to 100 with largest remainder", () => {
@@ -42,15 +45,6 @@ describe("layouts", () => {
     expect(rowSquares(0)).toBe(0);
     expect(rowSquares(83)).toBe(42);
   });
-  it("cover squares stay on the grid and are ordered by landing time", () => {
-    const sq = coverSquares(50, 20, 12);
-    for (const q of sq) {
-      expect(q.x + q.s).toBeLessThanOrEqual(20);
-      expect(q.y + q.s).toBeLessThanOrEqual(12);
-    }
-    expect(sq[0].t).toBe(0);
-    expect(sq[49].t).toBe(1);
-  });
 });
 
 describe("steppedRings", () => {
@@ -60,5 +54,34 @@ describe("steppedRings", () => {
     expect(cells.length).toBeGreaterThan(0);
     expect(cells.every((c) => c.x >= 0 && c.x < 16 && c.y >= 0 && c.y < 16)).toBe(true);
     expect(Math.min(...cells.map((c) => c.ring))).toBe(0);
+  });
+});
+
+describe("poster graphics", () => {
+  it("blocks tile the sheet inside the margin without overlap", () => {
+    const blocks = posterBlocks(18, 24, 5);
+    const area = blocks.reduce((a, b) => a + b.w * b.h, 0);
+    expect(area).toBe(16 * 22);
+    for (const b of blocks) {
+      expect(b.x).toBeGreaterThanOrEqual(1);
+      expect(b.x + b.w).toBeLessThanOrEqual(17);
+      expect(b.y + b.h).toBeLessThanOrEqual(23);
+    }
+  });
+  it("scallop closes and has one arc per bump", () => {
+    const d = scallop(40, 12);
+    expect(d.endsWith("Z")).toBe(true);
+    expect(d.match(/A/g)).toHaveLength(12);
+  });
+  it("flower has a 7-circle cluster and a tick per square", () => {
+    const f = flower();
+    expect(f.cluster).toHaveLength(7);
+    expect(f.ticks).toHaveLength(f.squares.length);
+  });
+  it("rosette petals stay inside the box", () => {
+    for (const p of rosette().petals) {
+      expect(p.x - p.r).toBeGreaterThanOrEqual(0);
+      expect(p.x + p.r).toBeLessThanOrEqual(100);
+    }
   });
 });

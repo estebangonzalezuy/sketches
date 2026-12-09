@@ -1,5 +1,7 @@
 import { Dimension } from "./dimension";
 import { CropMarks, SlugLine } from "./print-marks";
+import { Flower } from "./flower";
+import { SpiralRosette } from "./spiral-rosette";
 import { SteppedShape } from "./stepped-shape";
 import { QuestionCard } from "./question-card";
 import type { Chapter } from "./types";
@@ -34,7 +36,7 @@ export function ChapterSection({ chapter, sheet, sheets }: { chapter: Chapter; s
               </h2>
             </div>
           </div>
-          <SteppedShape n={rings.n} rings={rings.r} className="w-24 self-start sm:w-48 lg:w-72" />
+          <ChapterMark kind={(sheet - 1) % 3} rings={rings} />
         </div>
       </div>
       <div className="relative grid gap-3 px-4 pt-6 pb-14 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:px-10 lg:pb-20">
@@ -45,4 +47,12 @@ export function ChapterSection({ chapter, sheet, sheets }: { chapter: Chapter; s
       </div>
     </section>
   );
+}
+
+/** The chapter's graphic, rotating through the brand shapes: rosette, flower, stepped. */
+function ChapterMark({ kind, rings }: { kind: number; rings: { n: number; r: number } }) {
+  const cls = "w-28 self-start sm:w-52 lg:w-80";
+  if (kind === 0) return <SpiralRosette className={cls} />;
+  if (kind === 1) return <Flower className={cls} />;
+  return <SteppedShape n={rings.n} rings={rings.r} className={cls} />;
 }
