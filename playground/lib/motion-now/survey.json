@@ -4,11 +4,11 @@
     "publisher": "The Motion Social Club",
     "shortName": "tMSC",
     "launch": "15 Dec",
-    "respondents": 1240,
-    "countries": 64,
-    "fieldwork": "Sep – Nov",
+    "respondents": 126,
+    "fieldwork": "Nov – Dec",
     "surveyUrl": "https://themotionsocialclub.substack.com",
-    "squareValue": 10
+    "squareValue": 1,
+    "cities": 75
   },
   "chapters": [
     {
@@ -19,117 +19,109 @@
       "questions": [
         {
           "id": "q01",
-          "text": "How long have you worked in motion design?",
-          "chart": "columns",
-          "n": 1240,
+          "text": "What's your main role?",
+          "chart": "waffle",
+          "n": 126,
           "options": [
             {
-              "label": "< 2 yrs",
-              "value": 136
+              "label": "Motion designer",
+              "value": 101
             },
             {
-              "label": "2–5",
-              "value": 322
+              "label": "Director / AD",
+              "value": 10
             },
             {
-              "label": "6–10",
-              "value": 397
+              "label": "3D artist",
+              "value": 7
             },
             {
-              "label": "11–20",
-              "value": 285
+              "label": "Studio owner",
+              "value": 5
             },
             {
-              "label": "20+",
-              "value": 100
+              "label": "Other",
+              "value": 3
             }
           ]
         },
         {
           "id": "q02",
-          "text": "Where do you live?",
-          "chart": "rows",
-          "n": 1240,
+          "text": "How many years have you been working in motion?",
+          "chart": "columns",
+          "n": 126,
           "options": [
             {
-              "label": "Europe",
-              "value": 446
+              "label": "0–2",
+              "value": 16
             },
             {
-              "label": "North America",
-              "value": 310
+              "label": "3–7",
+              "value": 54
             },
             {
-              "label": "Latin America",
-              "value": 211
+              "label": "8–15",
+              "value": 37
             },
             {
-              "label": "Asia",
-              "value": 161
-            },
-            {
-              "label": "Oceania",
-              "value": 62
-            },
-            {
-              "label": "Africa",
-              "value": 50
+              "label": "15+",
+              "value": 19
             }
           ]
         },
         {
           "id": "q03",
-          "text": "How do you describe what you do?",
-          "chart": "waffle",
-          "n": 1240,
+          "text": "Which region do you live in?",
+          "chart": "rows",
+          "n": 126,
           "options": [
             {
-              "label": "Motion designer",
-              "value": 595
+              "label": "Europe",
+              "value": 84
             },
             {
-              "label": "Animator",
-              "value": 248
+              "label": "South America",
+              "value": 18
             },
             {
-              "label": "Director",
-              "value": 149
+              "label": "North America",
+              "value": 14
             },
             {
-              "label": "3D artist",
-              "value": 136
+              "label": "Asia",
+              "value": 7
             },
             {
-              "label": "Other",
-              "value": 112
+              "label": "Oceania",
+              "value": 2
+            },
+            {
+              "label": "Africa",
+              "value": 1
             }
           ]
         },
         {
           "id": "q04",
-          "text": "How old are you?",
+          "text": "How big is your team?",
           "chart": "columns",
-          "n": 1228,
+          "n": 126,
           "options": [
             {
-              "label": "18–24",
-              "value": 135
+              "label": "Just me",
+              "value": 69
             },
             {
-              "label": "25–34",
-              "value": 528
+              "label": "2–5",
+              "value": 30
             },
             {
-              "label": "35–44",
-              "value": 393
+              "label": "6–15",
+              "value": 13
             },
             {
-              "label": "45–54",
-              "value": 135
-            },
-            {
-              "label": "55+",
-              "value": 37
+              "label": "16+",
+              "value": 14
             }
           ]
         }
@@ -143,106 +135,122 @@
       "questions": [
         {
           "id": "q05",
-          "text": "How are you employed right now?",
+          "text": "How do you work today?",
           "chart": "waffle",
-          "n": 1240,
+          "n": 126,
           "options": [
             {
               "label": "Freelance",
-              "value": 546
+              "value": 65
+            },
+            {
+              "label": "At a studio",
+              "value": 26
             },
             {
               "label": "In-house",
-              "value": 310
+              "value": 15
             },
             {
-              "label": "Studio staff",
-              "value": 248
-            },
-            {
-              "label": "Own studio",
-              "value": 136
+              "label": "Mixed",
+              "value": 20
             }
           ]
         },
         {
           "id": "q06",
-          "text": "Where do you work most days?",
-          "chart": "waffle",
-          "n": 1236,
+          "text": "How did you get your last three projects, or your current job?",
+          "chart": "rows",
+          "n": 122,
+          "multi": true,
           "options": [
             {
-              "label": "Remote",
-              "value": 791
+              "label": "Network or referrals",
+              "value": 83
             },
             {
-              "label": "Hybrid",
-              "value": 321
+              "label": "LinkedIn",
+              "value": 41
             },
             {
-              "label": "Office",
-              "value": 124
+              "label": "A studio reached out",
+              "value": 33
+            },
+            {
+              "label": "Job applications",
+              "value": 22
+            },
+            {
+              "label": "Cold outreach",
+              "value": 19
+            },
+            {
+              "label": "Website or portfolio",
+              "value": 17
+            },
+            {
+              "label": "Social media",
+              "value": 15
+            },
+            {
+              "label": "Recruiter",
+              "value": 10
+            },
+            {
+              "label": "Platforms",
+              "value": 4
             }
           ]
         },
         {
           "id": "q07",
-          "text": "How many hours do you work in a typical week?",
+          "text": "How many days do you bill in a typical month?",
           "chart": "columns",
-          "n": 1219,
+          "n": 85,
           "options": [
             {
-              "label": "< 20",
-              "value": 98
+              "label": "0–5",
+              "value": 15
             },
             {
-              "label": "20–30",
-              "value": 171
+              "label": "6–10",
+              "value": 22
             },
             {
-              "label": "31–40",
-              "value": 439
+              "label": "11–15",
+              "value": 25
             },
             {
-              "label": "41–50",
-              "value": 366
+              "label": "16–20",
+              "value": 14
             },
             {
-              "label": "50+",
-              "value": 145
+              "label": "21+",
+              "value": 9
             }
           ]
         },
         {
           "id": "q08",
-          "text": "How do you find new work?",
-          "chart": "rows",
-          "multi": true,
-          "n": 1240,
+          "text": "What was your longest unplanned gap without work last year?",
+          "chart": "columns",
+          "n": 126,
           "options": [
             {
-              "label": "Referrals",
-              "value": 843
+              "label": "No gaps",
+              "value": 47
             },
             {
-              "label": "Past clients",
-              "value": 719
+              "label": "< 1 month",
+              "value": 18
             },
             {
-              "label": "Social media",
-              "value": 521
+              "label": "1–3 months",
+              "value": 40
             },
             {
-              "label": "Portfolio site",
-              "value": 347
-            },
-            {
-              "label": "Job boards",
-              "value": 223
-            },
-            {
-              "label": "Agents",
-              "value": 74
+              "label": "3+ months",
+              "value": 21
             }
           ]
         }
@@ -256,81 +264,109 @@
       "questions": [
         {
           "id": "q09",
-          "text": "What did you earn from motion work in the last 12 months? (USD)",
+          "text": "What's your usual day rate? (EUR, USD or GBP)",
           "chart": "columns",
-          "n": 1104,
+          "n": 75,
           "options": [
             {
-              "label": "< 20k",
-              "value": 199
+              "label": "< 150",
+              "value": 7
             },
             {
-              "label": "20–40k",
-              "value": 254
+              "label": "150–249",
+              "value": 11
             },
             {
-              "label": "40–70k",
-              "value": 287
+              "label": "250–349",
+              "value": 9
             },
             {
-              "label": "70–100k",
-              "value": 199
+              "label": "350–449",
+              "value": 13
             },
             {
-              "label": "100k+",
-              "value": 165
+              "label": "450–549",
+              "value": 13
+            },
+            {
+              "label": "550–699",
+              "value": 12
+            },
+            {
+              "label": "700+",
+              "value": 10
             }
           ]
         },
         {
           "id": "q10",
-          "text": "Compared with last year, your rate is…",
-          "chart": "waffle",
-          "n": 1176,
+          "text": "What's your gross annual salary? (EUR, USD or GBP)",
+          "chart": "columns",
+          "n": 53,
           "options": [
             {
-              "label": "The same",
-              "value": 541
+              "label": "< 25k",
+              "value": 8
             },
             {
-              "label": "Higher",
-              "value": 376
+              "label": "25–40k",
+              "value": 15
             },
             {
-              "label": "Lower",
-              "value": 259
+              "label": "40–55k",
+              "value": 11
+            },
+            {
+              "label": "55–70k",
+              "value": 7
+            },
+            {
+              "label": "70–90k",
+              "value": 8
+            },
+            {
+              "label": "90k+",
+              "value": 4
             }
           ]
         },
         {
           "id": "q11",
-          "text": "Do you feel fairly paid for your work?",
-          "chart": "columns",
-          "scale": [
-            "Not at all",
-            "Completely"
-          ],
-          "n": 1198,
+          "text": "In the past year, did your rate or salary…",
+          "chart": "waffle",
+          "n": 126,
           "options": [
             {
-              "label": "1",
-              "value": 156
+              "label": "Go up",
+              "value": 53
             },
             {
-              "label": "2",
-              "value": 299
+              "label": "Stay the same",
+              "value": 56
             },
             {
-              "label": "3",
-              "value": 419
+              "label": "Go down",
+              "value": 17
+            }
+          ]
+        },
+        {
+          "id": "q12",
+          "text": "Have your clients' motion budgets…",
+          "chart": "waffle",
+          "n": 85,
+          "options": [
+            {
+              "label": "Gone up",
+              "value": 8
             },
             {
-              "label": "4",
-              "value": 252
+              "label": "Stayed the same",
+              "value": 42
             },
             {
-              "label": "5",
-              "value": 72
+              "label": "Gone down",
+              "value": 35
             }
           ]
         }
@@ -343,124 +379,115 @@
       "pair": "maroon",
       "questions": [
         {
-          "id": "q12",
-          "text": "Which tools do you use every week?",
+          "id": "q13",
+          "text": "Which tools do you use most?",
           "chart": "rows",
+          "n": 126,
           "multi": true,
-          "n": 1240,
           "options": [
             {
               "label": "After Effects",
-              "value": 1029
+              "value": 114
             },
             {
               "label": "Figma",
-              "value": 657
+              "value": 60
             },
             {
-              "label": "Cinema 4D",
-              "value": 471
-            },
-            {
-              "label": "Blender",
-              "value": 434
+              "label": "AI tools",
+              "value": 50
             },
             {
               "label": "Cavalry",
-              "value": 186
+              "value": 32
+            },
+            {
+              "label": "Cinema 4D",
+              "value": 26
+            },
+            {
+              "label": "Blender",
+              "value": 22
             },
             {
               "label": "Rive",
-              "value": 124
+              "value": 14
             },
             {
-              "label": "Houdini",
-              "value": 87
-            }
-          ]
-        },
-        {
-          "id": "q13",
-          "text": "How often do you use AI tools in your work?",
-          "chart": "waffle",
-          "n": 1232,
-          "options": [
-            {
-              "label": "Weekly",
-              "value": 382
+              "label": "Unreal",
+              "value": 2
             },
             {
-              "label": "Daily",
-              "value": 308
-            },
-            {
-              "label": "Tried it",
-              "value": 308
-            },
-            {
-              "label": "Never",
-              "value": 234
+              "label": "Other",
+              "value": 25
             }
           ]
         },
         {
           "id": "q14",
-          "text": "AI in motion design is more of a…",
-          "chart": "columns",
-          "scale": [
-            "Threat",
-            "Tool"
-          ],
-          "n": 1221,
+          "text": "How often do you use AI in your work?",
+          "chart": "waffle",
+          "n": 105,
           "options": [
             {
-              "label": "1",
-              "value": 183
+              "label": "Every day",
+              "value": 43
             },
             {
-              "label": "2",
-              "value": 232
+              "label": "Several times a week",
+              "value": 33
             },
             {
-              "label": "3",
-              "value": 342
+              "label": "About once a week",
+              "value": 9
             },
             {
-              "label": "4",
-              "value": 293
-            },
-            {
-              "label": "5",
-              "value": 171
+              "label": "Now and then",
+              "value": 20
             }
           ]
         },
         {
           "id": "q15",
-          "text": "What do you use AI for?",
-          "chart": "rows",
-          "multi": true,
-          "n": 998,
+          "text": "Have you lost any project because of AI?",
+          "chart": "waffle",
+          "n": 126,
           "options": [
             {
-              "label": "References & moodboards",
-              "value": 589
+              "label": "Yes",
+              "value": 24
             },
             {
-              "label": "Writing & admin",
-              "value": 469
+              "label": "No",
+              "value": 41
             },
             {
-              "label": "Code & expressions",
-              "value": 349
+              "label": "Not sure",
+              "value": 61
+            }
+          ]
+        },
+        {
+          "id": "q16",
+          "text": "Have you built your own tools with AI (vibe coding)?",
+          "chart": "rows",
+          "n": 126,
+          "options": [
+            {
+              "label": "Yes, regularly",
+              "value": 38
             },
             {
-              "label": "Textures & assets",
-              "value": 289
+              "label": "Tried a few",
+              "value": 47
             },
             {
-              "label": "Final frames",
-              "value": 90
+              "label": "Not yet, want to",
+              "value": 21
+            },
+            {
+              "label": "Not interested",
+              "value": 20
             }
           ]
         }
@@ -473,79 +500,102 @@
       "pair": "salmon",
       "questions": [
         {
-          "id": "q16",
-          "text": "Do you see yourself working in motion in five years?",
-          "chart": "waffle",
-          "n": 1229,
-          "options": [
-            {
-              "label": "Yes",
-              "value": 713
-            },
-            {
-              "label": "Not sure",
-              "value": 393
-            },
-            {
-              "label": "No",
-              "value": 123
-            }
-          ]
-        },
-        {
           "id": "q17",
-          "text": "What worries you most about the next year?",
-          "chart": "rows",
-          "n": 1210,
+          "text": "Over the next 3 to 5 years, the craft of motion will be…",
+          "chart": "waffle",
+          "n": 126,
           "options": [
             {
-              "label": "Fewer projects",
-              "value": 399
+              "label": "Growing",
+              "value": 17
             },
             {
-              "label": "Lower rates",
-              "value": 290
+              "label": "Stable",
+              "value": 11
             },
             {
-              "label": "AI replacing tasks",
-              "value": 254
+              "label": "Challenged",
+              "value": 71
             },
             {
-              "label": "Burnout",
-              "value": 182
-            },
-            {
-              "label": "Nothing",
-              "value": 85
+              "label": "Shrinking",
+              "value": 27
             }
           ]
         },
         {
           "id": "q18",
-          "text": "What do you want to learn next?",
-          "chart": "rows",
-          "multi": true,
-          "n": 1240,
+          "text": "How do you see the next 6 months of work?",
+          "chart": "columns",
+          "n": 126,
+          "scale": [
+            "Worse",
+            "Better"
+          ],
           "options": [
             {
-              "label": "Real-time / 3D",
-              "value": 595
+              "label": "1",
+              "value": 11
             },
             {
-              "label": "Interactive (Rive, code)",
-              "value": 471
+              "label": "2",
+              "value": 24
             },
             {
-              "label": "AI workflows",
-              "value": 409
+              "label": "3",
+              "value": 48
             },
             {
-              "label": "Direction",
-              "value": 335
+              "label": "4",
+              "value": 27
             },
             {
-              "label": "Business",
-              "value": 285
+              "label": "5",
+              "value": 16
+            }
+          ]
+        },
+        {
+          "id": "q19",
+          "text": "Would you consider changing how you work next year?",
+          "chart": "rows",
+          "n": 126,
+          "options": [
+            {
+              "label": "No, I'll stay",
+              "value": 46
+            },
+            {
+              "label": "Yes, to a permanent role",
+              "value": 33
+            },
+            {
+              "label": "Yes, to freelance",
+              "value": 18
+            },
+            {
+              "label": "Not sure",
+              "value": 29
+            }
+          ]
+        },
+        {
+          "id": "q20",
+          "text": "How has demand changed?",
+          "chart": "waffle",
+          "n": 126,
+          "options": [
+            {
+              "label": "Gone up",
+              "value": 27
+            },
+            {
+              "label": "Stayed the same",
+              "value": 53
+            },
+            {
+              "label": "Gone down",
+              "value": 46
             }
           ]
         }

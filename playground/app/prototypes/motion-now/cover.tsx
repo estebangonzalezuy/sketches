@@ -9,7 +9,7 @@ import { useInView } from "@/lib/motion-now/ui/use-in-view";
 
 const TITLE = ["Motion,", "Now"];
 /** The cover is coloured by who answered: how they describe what they do. */
-const COVER_PCTS = pctsOf("q03");
+const COVER_PCTS = pctsOf("q01");
 
 /**
  * Cover: the Motion, Now poster. Its wireframe appears first, then the blocks fill, each
@@ -33,8 +33,8 @@ export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
         <Stat label="Respondents">
           <CountUp value={meta.respondents} run={active} />
         </Stat>
-        <Stat label="Countries">
-          <CountUp value={meta.countries} run={active} />
+        <Stat label="Cities">
+          <CountUp value={meta.cities} run={active} />
         </Stat>
         <Stat label="Questions">
           <CountUp value={questions} run={active} />

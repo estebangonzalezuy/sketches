@@ -30,7 +30,8 @@ export type Meta = {
   shortName: string;
   launch: string;
   respondents: number;
-  countries: number;
+  /** Distinct cities respondents named. */
+  cities: number;
   fieldwork: string;
   surveyUrl: string;
   /** Respondents one cover square stands for. */

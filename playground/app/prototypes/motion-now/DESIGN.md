@@ -13,7 +13,7 @@ its wireframe. The contents are a band of chapter posters. In each chapter a bra
 and the cards of a bento grid each turn their answers into dots. The footnote is still a
 wireframe.
 
-**B. One field, many readings (scrollytelling).** Cover → a single sticky field of 1,240
+**B. One field, many readings (scrollytelling).** Cover → a single sticky field of every
 dots → questions scroll past and the field rearranges for each one → * .
 This is the purest version of the concept, because the same dots are visibly the same
 people throughout. It is heavier to build and harder to skim or share one chart from.
@@ -36,7 +36,7 @@ rearranging motion lives on inside each chart.
 - **Flower**: two scalloped rings, a circle with 12 radial ticks and small squares, and a
   cluster of seven paper circles.
 - **Construct illustration**: blocks and the flower or spiral motif, built like the kv-posters
-  Construct and finished as a pixel picture (see below).
+  Construct; blocks finish as pixels, the flower stays crisp (see below).
 - Flower hairlines are 1 px (`vector-effect: non-scaling-stroke`), the same weight as the blueprint grid.
 - **Motion = a document being made**: the wireframe draws first, then blocks fill from
   the bottom-left, then the flower draws on top. The footnote stays a wireframe:
@@ -95,7 +95,7 @@ cells. Each section has its own seven answer colours that never include its fiel
   line for the wave), eased with `--ease-out-smooth`.
 - Pointing at a cell or a key row (or tapping it) focuses that answer; the rest fade back.
 
-## Illustrations: construct, then pixels
+## Illustrations: construct
 
 Each chapter (and the footnote) gets one picture built the way kv-posters' Construct
 builds a poster: coloured blocks on the module grid, then a flower or a spiral of
@@ -106,8 +106,10 @@ overlapping discs, its interior see-through. Every element appears in four beats
 3. its outline draws on, with anchor squares, bezier handles and a pen tip;
 4. the finished element snaps in while the marks fade.
 
-The finished layer is painted at 120 × 120 and snapped to the section's palette, then
-scaled with `image-rendering: pixelated`; the marks sit on a crisp overlay canvas. Block
+The construction steps at 12 fps, with a steep quintic ease-out (marks shoot out, then
+settle). Blocks finish as pixels: painted at 120 × 120, snapped to the section's palette,
+scaled with `image-rendering: pixelated`. The flower and spiral are never pixelated: they
+draw crisp on their own canvas at device resolution, and the marks on another. Block
 colours are the section's answer tones (never its field colour) and block sizes follow the
 first question's answer shares. After building, the motif keeps turning slowly and the
 picture leans toward the pointer. Under reduced motion only the finished picture shows.

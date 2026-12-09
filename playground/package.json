@@ -17,7 +17,8 @@
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "thumbnails": "tsx scripts/thumbnails.ts",
-    "og": "tsx scripts/og.ts"
+    "og": "tsx scripts/og.ts",
+    "motion-now:survey": "tsx scripts/motion-now-survey.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

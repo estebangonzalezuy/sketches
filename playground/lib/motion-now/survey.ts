@@ -7,7 +7,7 @@ const CHARTS: ChartKind[] = ["waffle", "rows", "columns"];
 export function parseSurvey(raw: unknown): Survey {
   const s = raw as Survey;
   if (!s?.meta || !Array.isArray(s.chapters)) throw new Error("survey: needs meta and chapters");
-  for (const k of ["respondents", "countries", "squareValue"] as const) {
+  for (const k of ["respondents", "cities", "squareValue"] as const) {
     if (!(s.meta[k] > 0)) throw new Error(`survey: meta.${k} must be a positive number`);
   }
   const ids = new Set<string>();

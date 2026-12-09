@@ -11,6 +11,8 @@ import type { Box, Stroke } from "./kv-outline";
 export type Pen = { ink: string; paper: string; z: number; lw: number; font: string };
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+/** A steep quintic ease-out: marks shoot out, then settle. */
+const ease = (v: number) => 1 - (1 - clamp01(v)) ** 5;
 
 export function construct(ctx: CanvasRenderingContext2D, box: Box, strokes: Stroke[], k: number, pen: Pen, note?: string[]) {
   if (k <= 0) return;
@@ -20,9 +22,9 @@ export function construct(ctx: CanvasRenderingContext2D, box: Box, strokes: Stro
   ctx.globalAlpha = tech;
   ctx.strokeStyle = pen.ink;
   ctx.fillStyle = pen.ink;
-  guide(ctx, box, clamp01(k / 0.2), pen);
+  guide(ctx, box, ease(k / 0.2), pen);
   if (note) notes(ctx, box, k, pen, note);
-  const draw = note ? clamp01((k - 0.2) / 0.55) : clamp01((k - 0.05) / 0.65);
+  const draw = ease(note ? (k - 0.2) / 0.55 : (k - 0.05) / 0.65);
   strokes.forEach((s, i) => {
     const local = clamp01(draw * 1.25 - (i / Math.max(1, strokes.length)) * 0.25);
     if (local > 0) partial(ctx, s, local, pen);

@@ -6,13 +6,15 @@ The site for "Motion, Now", the annual report of The Motion Social Club: a globa
 survey of motion designers. The cover poster draws itself from wireframe to colour, chapter
 posters drift past as the contents, and every chart is a pixel grid on the section's own colour, cells
 coloured by answer, growing column by column when it scrolls into view; pointing at an
-answer focuses it. Pixel flowers, cut into sectors by
-the answers, are the illustrations. Design rationale,
+answer focuses it. Each chapter's illustration builds like kv-posters' Construct.
+The data is the Tally export of the real survey. Design rationale,
 structure options and the visual system are in `DESIGN.md`.
 
 ## Architecture
 
 ```
+Tally CSV ──npm run motion-now:survey──▶ (survey-plan.ts + tally.ts)
+                                   │
 lib/motion-now/survey.json ──parseSurvey()──▶ lib/motion-now/data.ts
                                    │
                          motion-now.tsx (root)
@@ -25,11 +27,27 @@ lib/motion-now/survey.json ──parseSurvey()──▶ lib/motion-now/data.ts
                             shares() → PixelChart: ridges | bars | wave
 ```
 
-## Swapping in the real data
+## Updating the data (Tally export)
 
-Replace `lib/motion-now/survey.json` (shared with `motion-now-edition`), keeping its shape:
+Download the submissions CSV from Tally and run, from `playground/`:
 
-- `meta`: `respondents`, `countries`, `fieldwork`, `launch`, `surveyUrl`, `squareValue`
+```bash
+npm run motion-now:survey -- path/to/export.csv
+```
+
+It rewrites `lib/motion-now/survey.json` with counts only (no free text, no cities, no
+personal fields leave the CSV; never commit the CSV). `lib/motion-now/survey-plan.ts` says
+which export columns become which chapter, question, chart and labels:
+
+- multi-select questions count the export's `<question> (<option>)` true/false columns;
+- day rate and salary count EUR, USD and GBP answers only (bands are comparable);
+- billed days are banded (0–5 … 21+); "How often?" counts only people who use AI;
+- `respondents` is the row count, `cities` the distinct cities named (aliases in the plan),
+  `fieldwork` the months between the first and last submission.
+
+The JSON's shape, if edited by hand:
+
+- `meta`: `respondents`, `cities`, `fieldwork`, `launch`, `surveyUrl`, `squareValue`
   (respondents per cover square).
 - `chapters[]`: `id`, `number`, `title`, `pair` (`cream | lilac | maroon | orange |
   salmon | yellow`), `questions[]`.
@@ -54,7 +72,7 @@ runs the same validation.
   a doubled track; hover or focus pauses it). Rosettes open petal by petal and turn slowly.
   Charts and numbers start when 25 % of the card is visible (`use-in-view.ts`): chart
   columns scale up with staggered, eased transitions; illustrations build like kv-posters' Construct (dashed box + size, typed question, outline
-  with anchors and handles, then the pixel element snaps in) and then lean toward the pointer (`use-tilt.ts`, off under reduced motion). Numbers count up with rAF. Under
+  with anchors and handles, then the element snaps in: blocks as pixels, the flower crisp; stepped at 12 fps with a quintic ease-out) and then lean toward the pointer (`use-tilt.ts`, off under reduced motion). Numbers count up with rAF. Under
   `prefers-reduced-motion` numbers show their final value and the global CSS rule turns off
   transitions and the marquee/spin animations, so everything appears in its final state.
 - **Responsive**: one column on phones, 12-column bento from lg. No horizontal scroll (the
@@ -99,23 +117,24 @@ Prototype folder:
 | File | What |
 | --- | --- |
 | `motion-now.tsx` | Root |
-| `cover.tsx` | Cover poster (blocks coloured by q03) and headline numbers |
+| `cover.tsx` | Cover poster (blocks coloured by q01, main role) and headline numbers |
 | `poster-strip.tsx` | Contents: drifting band of chapter posters |
 | `chapter-nav.tsx` | Sticky index (line markers) |
 | `chapter-section.tsx`, `question-card.tsx` | Chapter and its cards |
 | `footnote.tsx` | The asterisk, method and colophon |
 | `DESIGN.md` | Structure options and visual system |
 
-Shared with `motion-now-edition`, in `lib/motion-now/` (see its README):
+Shared code lives in `lib/motion-now/` (see its README):
 
 | File | What |
 | --- | --- |
-| `survey.json`, `types.ts`, `survey.ts`, `data.ts` | Mock data, validation, percentages |
+| `survey.json`, `types.ts`, `survey.ts`, `data.ts` | Survey counts, validation, percentages |
+| `tally.ts`, `survey-plan.ts` | Pure: CSV parsing and counting; which export columns make the report |
 | `pixel-charts.ts` | Pure: ridges, bars, wave on a grid of cells |
 | `kv-motif.ts`, `kv-outline.ts`, `kv-scene.ts` | Pure: motif shapes, outlines with anchors, build timeline, scene layout |
-| `kv-construct.ts`, `kv-paint.ts` | Canvas: construct marks, pixel painting and palette snap |
+| `kv-construct.ts`, `kv-paint.ts` | Canvas: construct marks, pixel blocks with palette snap, crisp motif |
 | `units.ts` | Pure: sunflower, sector tones, rng. Not `layout.ts`: Next reads that name as a route layout |
 | `poster-layout.ts`, `flower-geometry.ts` | Pure geometry for posters |
-| `survey.test.ts` | Tests for all pure files and survey.json |
+| `survey.test.ts`, `tally.test.ts` | Tests for all pure files, survey.json and the Tally conversion |
 | `brand.css` | Fonts, palette pairs, blueprint, type scale |
 | `ui/` | PixelChart, PixelSheet, KvPixel, Legend, poster, print marks, motion helpers |

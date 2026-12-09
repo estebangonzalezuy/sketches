@@ -4,8 +4,8 @@ import { motif, type MotifKind, type Shape } from "./kv-motif";
 /** Colours for one painting, read from the section's CSS variables. */
 export type Inks = { bg: string; line: string; fg: string; accent: string; tones: string[] };
 export type Scene = { size: number; modules: number; blocks: Block[]; tones: (number | null)[]; kind: MotifKind; cx: number; cy: number; R: number; rot: number };
-/** What is finished so far: construction lines (0–1), which blocks are filled, the motif. */
-export type State = { lines: number; blocks: boolean[]; motif: boolean; spin: number };
+/** What is finished so far: construction lines (0–1) and which blocks are filled. */
+export type State = { lines: number; blocks: boolean[] };
 
 function path(ctx: CanvasRenderingContext2D, s: Shape) {
   ctx.beginPath();
@@ -20,12 +20,8 @@ function path(ctx: CanvasRenderingContext2D, s: Shape) {
   }
 }
 
-/**
- * Paints the finished parts of the scene on a tiny canvas, kv-posters style: construction
- * lines, colour blocks, then the motif on its own layer (each shape erases what is behind
- * it, then gets its outline: see-through interiors), composited over. `layer` is scratch.
- */
-export function paint(ctx: CanvasRenderingContext2D, layer: CanvasRenderingContext2D, sc: Scene, inks: Inks, st: State) {
+/** Paints the finished pixel parts of the scene on a tiny canvas: construction lines and colour blocks. */
+export function paint(ctx: CanvasRenderingContext2D, sc: Scene, inks: Inks, st: State) {
   const { size: S, modules: M } = sc;
   const u = S / M;
   ctx.globalCompositeOperation = "source-over";
@@ -54,11 +50,22 @@ export function paint(ctx: CanvasRenderingContext2D, layer: CanvasRenderingConte
       ctx.fillRect(x, y - 1, 1, 3);
     }
   }
-  if (!st.motif) return;
-  layer.clearRect(0, 0, S, S);
-  layer.lineWidth = Math.max(1.3, S / 80);
+}
+
+/**
+ * The finished motif, crisp (never pixelated), on its own canvas at device resolution:
+ * each shape erases what is behind it on the layer, then gets its outline (see-through
+ * interiors), and the layer is composited over the pixel picture. `z` = device px per unit.
+ */
+export function paintMotif(ctx: CanvasRenderingContext2D, layer: CanvasRenderingContext2D, sc: Scene, inks: Inks, spin: number, z: number) {
+  const W = ctx.canvas.width;
+  ctx.clearRect(0, 0, W, W);
+  layer.setTransform(1, 0, 0, 1, 0, 0);
+  layer.clearRect(0, 0, W, W);
+  layer.setTransform(z, 0, 0, z, 0, 0);
+  layer.lineWidth = Math.max(1.3, sc.size / 80);
   layer.strokeStyle = inks.fg;
-  for (const s of motifShapes(sc, st.spin)) {
+  for (const s of motifShapes(sc, spin)) {
     path(layer, s);
     layer.globalCompositeOperation = "destination-out";
     layer.fillStyle = "#000";
