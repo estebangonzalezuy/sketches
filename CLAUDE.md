@@ -381,3 +381,6 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - In cloud sessions outbound traffic goes through a proxy that Node's built-in `fetch` ignores, so
   server routes that call external APIs fail locally with "fetch failed". Run the dev server (and
   `npm run thumbnails`) with `NODE_USE_ENV_PROXY=1`. Deployed builds don't need it.
+- Never name a prototype file `layout.ts(x)`, `page`, `loading`, `error`, `template` or `route`: in
+  `app/` Next reads them as route files (`layout.ts` with a non-component export breaks the page with a
+  500). Use a specific name (`grid-layout.ts`).

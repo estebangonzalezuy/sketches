@@ -1,0 +1,83 @@
+/*
+ * Motion, Now brand layer. The four palette pairs are the identity of the report (fixed
+ * brand data, like a colour a user picks), so their hex values live here and nowhere else.
+ * Components read them only through --mn-bg / --mn-fg. Paper between sections uses the
+ * playground theme tokens.
+ */
+@font-face {
+  font-family: "MN Archivo Narrow";
+  src: url("/shared/fonts/mb/archivo-narrow-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MN Plex Mono";
+  src: url("/shared/fonts/mb/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.mn-root {
+  --mn-module: 24px;
+  font-family: "MN Archivo Narrow", "Arial Narrow", sans-serif;
+  font-weight: 500;
+}
+@media (min-width: 1024px) {
+  .mn-root { --mn-module: 32px; }
+  .mn-root .mn-display-xl { font-size: min(17rem, 19vw); }
+}
+
+/*
+ * Pairs, taken from the moodboard's own pieces. --mn-bg field, --mn-fg type, --mn-sq the
+ * squares (the second colour), --mn-rbg / --mn-rfg the same pair printed in reverse.
+ * Each piece: two colours plus black or white at most.
+ */
+.mn-pair-cream   { --mn-bg: #f3eddb; --mn-fg: #0c0c0c; --mn-sq: #4b4bf0; --mn-line: #4b4bf0; --mn-rbg: #4b4bf0; --mn-rfg: #f3eddb; }
+/* The cover is the one piece where every pair meets: the whole picture of the craft. */
+.mn-cover { --mn-mix: #4b4bf0, #ff6b2c, #d6a6dd, #4cee2e, #fff01f, #7b1f24, #2d5b43, #cbe7c9, #0c0c0c; }
+.mn-pair-lilac   { --mn-bg: #d6a6dd; --mn-fg: #3d3de6; --mn-sq: #3d3de6; --mn-rbg: #3d3de6; --mn-rfg: #d6a6dd; }
+.mn-pair-maroon  { --mn-bg: #7b1f24; --mn-fg: #ffffff; --mn-sq: #5b5bf6; --mn-rbg: #5b5bf6; --mn-rfg: #ffffff; }
+.mn-pair-neon    { --mn-bg: #4cee2e; --mn-fg: #1f1c5c; --mn-sq: #1f1c5c; --mn-rbg: #1f1c5c; --mn-rfg: #4cee2e; }
+.mn-pair-orange  { --mn-bg: #ff6b2c; --mn-fg: #0c0c0c; --mn-sq: #0c0c0c; --mn-rbg: #0c0c0c; --mn-rfg: #ff6b2c; }
+.mn-pair-forest  { --mn-bg: #2d5b43; --mn-fg: #cbe7c9; --mn-sq: #cbe7c9; --mn-rbg: #cbe7c9; --mn-rfg: #2d5b43; }
+.mn-pair-yellow  { --mn-bg: #fff01f; --mn-fg: #2e3192; --mn-sq: #2e3192; --mn-rbg: #2e3192; --mn-rfg: #fff01f; }
+
+.mn-pair-cream, .mn-pair-lilac, .mn-pair-maroon, .mn-pair-neon, .mn-pair-orange, .mn-pair-forest, .mn-pair-yellow {
+  background-color: var(--mn-bg);
+  color: var(--mn-fg);
+}
+.mn-rev {
+  background-color: var(--mn-rbg);
+  color: var(--mn-rfg);
+  --mn-sq: var(--mn-rfg);
+  --mn-line: var(--mn-rfg);
+}
+
+/* Blueprint: hairlines every module, in the pair's ink. Hard-stop lines, not a gradient fill. */
+.mn-blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--mn-line, var(--mn-fg)) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--mn-line, var(--mn-fg)) 18%, transparent) 1px, transparent 1px);
+  background-size: var(--mn-module) var(--mn-module);
+  background-position: -1px -1px;
+}
+
+/* Type scale. Condensed, big and bold for headlines and numbers; mono for print labels. */
+.mn-display-xl { font-weight: 700; font-size: clamp(4.5rem, 26vw, 17rem); line-height: 0.8; letter-spacing: -0.035em; }
+.mn-display-l { font-weight: 700; font-size: clamp(3.5rem, 11vw, 10rem); line-height: 0.82; letter-spacing: -0.03em; }
+.mn-number { font-weight: 700; font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 0.85; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.mn-headline { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1; letter-spacing: -0.01em; }
+.mn-body { font-weight: 500; font-size: 1.0625rem; line-height: 1.3; }
+.mn-label {
+  font-family: "MN Plex Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Squares: every chart is built from these. Motion is a transform, never layout. */
+.mn-sq {
+  background-color: var(--mn-sq, currentColor);
+  transition: transform 900ms var(--ease-out-smooth), opacity 500ms var(--ease-out-smooth);
+}
