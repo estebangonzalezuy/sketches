@@ -25,5 +25,5 @@ export function readInks(el: Element): Inks {
   const fg = v("--mn-fg") || "#0c0c0c";
   const [a, b] = [toRgb(bg), toRgb(fg)];
   const line = `rgb(${a.map((c, i) => Math.round(c * 0.8 + b[i] * 0.2)).join(",")})`;
-  return { bg, fg, line, accent: v("--mn-bla") || fg, tones: Array.from({ length: 7 }, (_, i) => v(`--mn-t${i}`)) };
+  return { bg, fg, line, flower: v("--mn-ink") || "#0c0c0c", accent: v("--mn-bla") || fg, tones: Array.from({ length: 7 }, (_, i) => v(`--mn-t${i}`)) };
 }

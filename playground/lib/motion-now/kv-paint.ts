@@ -2,7 +2,8 @@ import type { Block } from "./poster-layout";
 import { motif, type MotifKind, type Shape } from "./kv-motif";
 
 /** Colours for one painting, read from the section's CSS variables. */
-export type Inks = { bg: string; line: string; fg: string; accent: string; tones: string[] };
+/** `flower`: the motif is always drawn in this black ink, whatever the section. */
+export type Inks = { bg: string; line: string; fg: string; flower: string; accent: string; tones: string[] };
 export type Scene = { size: number; modules: number; blocks: Block[]; tones: (number | null)[]; kind: MotifKind; cx: number; cy: number; R: number; rot: number };
 /** What is finished so far: construction lines (0–1) and which blocks are filled. */
 export type State = { lines: number; blocks: boolean[] };
@@ -55,16 +56,16 @@ export function paint(ctx: CanvasRenderingContext2D, sc: Scene, inks: Inks, st: 
 /**
  * The finished motif, crisp (never pixelated), on its own canvas at device resolution:
  * each shape erases what is behind it on the layer, then gets its outline (see-through
- * interiors), and the layer is composited over the pixel picture. `z` = device px per unit.
+ * interiors), and the layer is composited over the pixel picture. `z` = device px per unit, `hair` = outline width in device px. Black, fine lines.
  */
-export function paintMotif(ctx: CanvasRenderingContext2D, layer: CanvasRenderingContext2D, sc: Scene, inks: Inks, spin: number, z: number) {
+export function paintMotif(ctx: CanvasRenderingContext2D, layer: CanvasRenderingContext2D, sc: Scene, inks: Inks, spin: number, z: number, hair: number) {
   const W = ctx.canvas.width;
   ctx.clearRect(0, 0, W, W);
   layer.setTransform(1, 0, 0, 1, 0, 0);
   layer.clearRect(0, 0, W, W);
   layer.setTransform(z, 0, 0, z, 0, 0);
-  layer.lineWidth = Math.max(1.3, sc.size / 80);
-  layer.strokeStyle = inks.fg;
+  layer.lineWidth = hair / z; // a fine outline in device px, whatever the size
+  layer.strokeStyle = inks.flower;
   for (const s of motifShapes(sc, spin)) {
     path(layer, s);
     layer.globalCompositeOperation = "destination-out";
@@ -72,7 +73,7 @@ export function paintMotif(ctx: CanvasRenderingContext2D, layer: CanvasRendering
     layer.fill();
     layer.globalCompositeOperation = "source-over";
     if (s.fill !== "cut") {
-      layer.fillStyle = s.fill === "accent" ? inks.accent : inks.bg;
+      layer.fillStyle = s.fill === "accent" ? inks.flower : inks.bg;
       layer.fill();
     }
     layer.stroke();

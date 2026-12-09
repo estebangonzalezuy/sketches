@@ -10,14 +10,14 @@ const HAIR_STYLE = { vectorEffect: "non-scaling-stroke" } as const;
 
 /**
  * The flower as an SVG group in a 100×100 box. Its lines are the same 1 px hairlines as
- * the grid behind it (non-scaling stroke). Parts fade in from the outside in; ticks,
+ * the grid behind it (non-scaling stroke), always in black ink. Parts fade in from the outside in; ticks,
  * squares and centre circles fill with paper. `wire` leaves them unfilled.
  */
 export function FlowerMarks({ active, wire = false, delay = 0 }: { active: boolean; wire?: boolean; delay?: number }) {
   const show = (i: number) => ({ ...HAIR_STYLE, opacity: active ? 1 : 0, transition: "opacity 700ms var(--ease-out-smooth)", transitionDelay: `${delay + i}ms` });
   const fill = wire ? "none" : "var(--mn-paper)";
   return (
-    <g stroke="currentColor" strokeWidth={1}>
+    <g stroke="var(--mn-ink)" strokeWidth={1}>
       <path d={F.outer} fill="none" style={show(0)} />
       <path d={F.inner} fill="none" style={show(120)} />
       <circle cx={F.ring.x} cy={F.ring.y} r={F.ring.r} fill="none" style={show(240)} />

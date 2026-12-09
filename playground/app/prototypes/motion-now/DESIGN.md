@@ -37,7 +37,7 @@ rearranging motion lives on inside each chart.
   cluster of seven paper circles.
 - **Construct illustration**: blocks and the flower or spiral motif, built like the kv-posters
   Construct; blocks finish as pixels, the flower stays crisp (see below).
-- Flower hairlines are 1 px (`vector-effect: non-scaling-stroke`), the same weight as the blueprint grid.
+- The flower is always black ink (`--mn-ink`) with 1 px hairlines (`vector-effect: non-scaling-stroke`), the same weight as the blueprint grid.
 - **Motion = a document being made**: the wireframe draws first, then blocks fill from
   the bottom-left, then the flower draws on top. The footnote stays a wireframe:
   everyone not counted yet.
@@ -108,8 +108,9 @@ overlapping discs, its interior see-through. Every element appears in four beats
 
 The construction steps at 12 fps, with a steep quintic ease-out (marks shoot out, then
 settle). Blocks finish as pixels: painted at 120 × 120, snapped to the section's palette,
-scaled with `image-rendering: pixelated`. The flower and spiral are never pixelated: they
-draw crisp on their own canvas at device resolution, and the marks on another. Block
+scaled with `image-rendering: pixelated`. The flower and spiral are never pixelated and
+always black with a fine 1 px outline, whatever the section: they draw crisp on their own
+canvas at device resolution, and the marks on another. A chapter builds in about 2.7 s. Block
 colours are the section's answer tones (never its field colour) and block sizes follow the
 first question's answer shares. After building, the motif keeps turning slowly and the
 picture leans toward the pointer. Under reduced motion only the finished picture shows.

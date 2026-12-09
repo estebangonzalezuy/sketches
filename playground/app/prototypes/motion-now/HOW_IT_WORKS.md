@@ -72,7 +72,7 @@ runs the same validation.
   a doubled track; hover or focus pauses it). Rosettes open petal by petal and turn slowly.
   Charts and numbers start when 25 % of the card is visible (`use-in-view.ts`): chart
   columns scale up with staggered, eased transitions; illustrations build like kv-posters' Construct (dashed box + size, typed question, outline
-  with anchors and handles, then the element snaps in: blocks as pixels, the flower crisp; stepped at 12 fps with a quintic ease-out) and then lean toward the pointer (`use-tilt.ts`, off under reduced motion). Numbers count up with rAF. Under
+  with anchors and handles, then the element snaps in: blocks as pixels, the flower crisp, black and fine-lined; stepped at 12 fps with a quintic ease-out) and then lean toward the pointer (`use-tilt.ts`, off under reduced motion). Numbers count up with rAF. Under
   `prefers-reduced-motion` numbers show their final value and the global CSS rule turns off
   transitions and the marquee/spin animations, so everything appears in its final state.
 - **Responsive**: one column on phones, 12-column bento from lg. No horizontal scroll (the

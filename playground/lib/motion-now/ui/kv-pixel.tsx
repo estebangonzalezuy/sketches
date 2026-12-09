@@ -88,14 +88,14 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, className = "" }: { pc
       const vk = `${W}${motif}${spin.toFixed(4)}`;
       if (vk !== vkey) {
         vkey = vk;
-        if (motif) paintMotif(vc, lc, sc, inks, spin, W / SIZE);
+        if (motif) paintMotif(vc, lc, sc, inks, spin, W / SIZE, W / el.clientWidth || 1);
         else vc.clearRect(0, 0, W, W);
       }
       oc.clearRect(0, 0, W, W);
       const dpr = W / el.clientWidth || 1;
       const pen: Pen = { ink: inks.fg, paper: inks.bg, z: W / SIZE, lw: dpr, font: '"MN Archivo Narrow", sans-serif' };
       els.forEach((e, i) => {
-        if (ks[i] > 0 && ks[i] < 1) construct(oc, e.box, e.strokes, ks[i], pen, e.note);
+        if (ks[i] > 0 && ks[i] < 1) construct(oc, e.box, e.strokes, ks[i], e.block === null ? { ...pen, ink: inks.flower } : pen, e.note);
       });
       if (visible && !reduced) raf = requestAnimationFrame(frame);
     };

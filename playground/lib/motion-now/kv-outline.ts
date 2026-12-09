@@ -60,10 +60,10 @@ export function boxOf(strokes: Stroke[]): Box {
  * element's progress k runs 0 → 1 over its window, as kv-posters' construct effect.
  */
 export function timeline(blocks: number) {
-  const starts = Array.from({ length: blocks }, (_, i) => 0.2 + i * 0.24);
-  const durs = starts.map(() => 1.4);
-  const motifStart = (starts.at(-1) ?? 0) + 0.5;
-  return { starts: [...starts, motifStart], durs: [...durs, 2.4], total: motifStart + 2.4 };
+  const starts = Array.from({ length: blocks }, (_, i) => 0.12 + i * 0.15);
+  const durs = starts.map(() => 0.85);
+  const motifStart = (starts.at(-1) ?? 0) + 0.3;
+  return { starts: [...starts, motifStart], durs: [...durs, 1.5], total: motifStart + 1.5 };
 }
 
 export const progress = (t: number, start: number, dur: number) => Math.min(1, Math.max(0, (t - start) / dur));
