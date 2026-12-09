@@ -139,7 +139,7 @@
       "id": "work",
       "number": "02",
       "title": "How we work",
-      "pair": "neon",
+      "pair": "orange",
       "questions": [
         {
           "id": "q05",
@@ -252,7 +252,7 @@
       "id": "money",
       "number": "03",
       "title": "Money",
-      "pair": "forest",
+      "pair": "yellow",
       "questions": [
         {
           "id": "q09",
@@ -470,7 +470,7 @@
       "id": "next",
       "number": "05",
       "title": "What comes next",
-      "pair": "orange",
+      "pair": "salmon",
       "questions": [
         {
           "id": "q16",

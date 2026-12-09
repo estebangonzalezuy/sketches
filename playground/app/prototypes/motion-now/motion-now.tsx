@@ -1,10 +1,10 @@
 "use client";
 
-import "./motion-now.css";
+import "@/lib/motion-now/brand.css";
 import { ChapterNav } from "./chapter-nav";
 import { ChapterSection } from "./chapter-section";
 import { Cover } from "./cover";
-import { questionCount, survey } from "./data";
+import { questionCount, survey } from "@/lib/motion-now/data";
 import { Footnote } from "./footnote";
 import { PosterStrip } from "./poster-strip";
 
@@ -19,7 +19,7 @@ export function MotionNow() {
         <ChapterNav chapters={chapters} />
         <main className="min-w-0">
           {chapters.map((c, i) => (
-            <ChapterSection key={c.id} chapter={c} sheet={i + 1} sheets={chapters.length} />
+            <ChapterSection key={c.id} chapter={c} sheet={i + 1} sheets={chapters.length} total={questionCount} />
           ))}
           <Footnote meta={meta} questions={questionCount} />
         </main>

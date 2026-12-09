@@ -1,16 +1,20 @@
 "use client";
 
 import { useRef } from "react";
-import { CountUp } from "./count-up";
-import { Poster } from "./poster";
-import type { Meta } from "./types";
-import { useInView } from "./use-in-view";
+import { CountUp } from "@/lib/motion-now/ui/count-up";
+import { pctsOf } from "@/lib/motion-now/data";
+import { Poster } from "@/lib/motion-now/ui/poster";
+import type { Meta } from "@/lib/motion-now/types";
+import { useInView } from "@/lib/motion-now/ui/use-in-view";
 
 const TITLE = ["Motion,", "Now"];
+/** The cover is coloured by who answered: how they describe what they do. */
+const COVER_PCTS = pctsOf("q03");
 
 /**
- * Cover: the Motion, Now poster. Its wireframe appears first, then the blocks fill and
- * the flower draws: a document being made. Landscape from lg, portrait below.
+ * Cover: the Motion, Now poster. Its wireframe appears first, then the blocks fill, each
+ * colour an answer to "How do you describe what you do?" by area, and the flower appears:
+ * a document being made. Landscape from lg, portrait below.
  */
 export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
   const ref = useRef<HTMLElement>(null);
@@ -22,8 +26,8 @@ export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
         {meta.title}, {meta.publisher}
       </h1>
       <div className="mn-poster mn-cover-poster">
-        <Poster className="hidden lg:block" cols={32} rows={18} seed={4} title={TITLE} titleSize={14} flower={{ x: 21.5, y: 9.4, size: 14.5 }} section="Section 00 · Annual report" />
-        <Poster className="lg:hidden" cols={18} rows={26} seed={9} title={TITLE} titleSize={22} flower={{ x: 9, y: 14.6, size: 15.5 }} section="Section 00" />
+        <Poster className="hidden lg:block" cols={32} rows={18} seed={4} title={TITLE} titleSize={14} flower={{ x: 21.5, y: 9.4, size: 14.5 }} section="Section 00 · Annual report" pcts={COVER_PCTS} />
+        <Poster className="lg:hidden" cols={18} rows={26} seed={9} title={TITLE} titleSize={22} flower={{ x: 9, y: 14.6, size: 15.5 }} section="Section 00" pcts={COVER_PCTS} />
       </div>
       <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 px-1 sm:grid-cols-4 lg:mt-10">
         <Stat label="Respondents">

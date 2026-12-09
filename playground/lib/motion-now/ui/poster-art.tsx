@@ -1,5 +1,6 @@
 import { FlowerMarks } from "./flower";
-import { posterBlocks } from "./poster-layout";
+import { posterBlocks, toneBlocks } from "../poster-layout";
+import { tone } from "./tone";
 
 const FILL = { a: "var(--mn-a)", b: "var(--mn-b)", ink: "var(--mn-ink)" } as const;
 
@@ -9,9 +10,12 @@ export type FlowerSpot = { x: number; y: number; size: number };
  * The drawn layer of a poster, in module units: the outlines of the blocks come first
  * (the wireframe), then each block fills from the bottom-left, then the flower draws on
  * top. "+" marks sit in the margin. `wire` never fills: a sheet still to be made.
+ * With `pcts` (a question's answer shares) the blocks take the answers' colours, in
+ * proportion to area: the poster is a chart.
  */
-export function PosterArt({ cols, rows, seed, flower, active, wire = false, density }: { cols: number; rows: number; seed: number; flower: FlowerSpot; active: boolean; wire?: boolean; density?: number }) {
+export function PosterArt({ cols, rows, seed, flower, active, wire = false, density, pcts }: { cols: number; rows: number; seed: number; flower: FlowerSpot; active: boolean; wire?: boolean; density?: number; pcts?: number[] }) {
   const blocks = posterBlocks(cols, rows, seed, density);
+  const tones = pcts ? toneBlocks(blocks, pcts) : null;
   const hair = { stroke: "currentColor", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const, fill: "none" };
   const marks = [
     ...Array.from({ length: Math.floor(cols / 4) }, (_, i) => [(i + 1) * 4 - 1.5, rows - 0.5]),
@@ -29,7 +33,7 @@ export function PosterArt({ cols, rows, seed, flower, active, wire = false, dens
               y={b.y}
               width={b.w}
               height={b.h}
-              fill={FILL[b.fill]}
+              fill={tones && tones[i] !== null ? tone(tones[i] as number) : FILL[b.fill]}
               className="transition-transform duration-700"
               style={{ transformBox: "fill-box", transformOrigin: "left bottom", transform: active ? "none" : "scaleY(0)", transitionDelay: `${150 + b.t * 800}ms` }}
             />

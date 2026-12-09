@@ -16,6 +16,8 @@ export type PosterProps = {
   section: string;
   /** Small posters drop the slug lines. */
   compact?: boolean;
+  /** Answer shares: colour the blocks by them (see PosterArt). */
+  pcts?: number[];
   wire?: boolean;
   className?: string;
 };
@@ -24,14 +26,14 @@ export type PosterProps = {
  * A Motion, Now poster: blocks, flower and type on a blueprint sheet. Colours come from
  * the parent's --mn-a / --mn-b (see .mn-poster). Draws when it scrolls into view.
  */
-export function Poster({ cols, rows, seed, title, titleSize, flower, section, compact = false, wire = false, className = "" }: PosterProps) {
+export function Poster({ cols, rows, seed, title, titleSize, flower, section, compact = false, wire = false, pcts, className = "" }: PosterProps) {
   const ref = useRef<HTMLDivElement>(null);
   const active = useInView(ref, 0.15);
   const unit = (n: number, of: number) => `${(n / of) * 100}%`;
   const land = cols > rows;
   return (
     <div ref={ref} className={`relative w-full overflow-hidden ${className}`} style={{ aspectRatio: `${cols} / ${rows}` }}>
-      <PosterArt cols={cols} rows={rows} seed={seed} flower={flower} active={active} wire={wire} density={compact ? 0.7 : 0.55} />
+      <PosterArt cols={cols} rows={rows} seed={seed} flower={flower} active={active} wire={wire} density={compact ? 0.7 : 0.55} pcts={pcts} />
       {!compact && (
         <div className="mn-label absolute inset-x-0 flex justify-between px-[6%]" style={{ top: unit(0.25, rows) }}>
           <span>{section}</span>

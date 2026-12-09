@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { rosette } from "./rosette";
+import { rosette } from "../rosette";
 import { useInView } from "./use-in-view";
 
 const R = rosette(3);

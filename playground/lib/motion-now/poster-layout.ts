@@ -1,4 +1,4 @@
-import { createRng } from "./grid-layout";
+import { createRng } from "./units";
 
 /**
  * The colour blocks behind a poster: the sheet (cols×rows modules, one module of margin)
@@ -35,4 +35,25 @@ export function posterBlocks(cols: number, rows: number, seed = 3, density = 0.5
   const key = (b: Omit<Block, "t">) => b.x / cols + (1 - (b.y + b.h) / rows);
   const order = [...leaves].sort((a, b) => key(a) - key(b));
   return order.map((b, i) => ({ ...b, t: order.length > 1 ? i / (order.length - 1) : 0 }));
+}
+
+/**
+ * Colours a poster's filled blocks by a question's answers, in proportion to area: each
+ * block (largest first) goes to the answer furthest below its share of the coloured area.
+ * Returns the answer index (tone) per block, `null` for paper or ink blocks.
+ */
+export function toneBlocks(blocks: Block[], pcts: number[]): (number | null)[] {
+  const filled = blocks.map((b, i) => ({ b, i })).filter(({ b }) => b.fill === "a" || b.fill === "b");
+  const total = filled.reduce((a, { b }) => a + b.w * b.h, 0);
+  const sum = pcts.reduce((a, b) => a + b, 0) || 1;
+  const want = pcts.map((p) => (p / sum) * total);
+  const got = pcts.map(() => 0);
+  const out: (number | null)[] = blocks.map(() => null);
+  for (const { b, i } of [...filled].sort((x, y) => y.b.w * y.b.h - x.b.w * x.b.h)) {
+    let best = 0;
+    for (let k = 1; k < want.length; k++) if (want[k] - got[k] > want[best] - got[best]) best = k;
+    out[i] = best;
+    got[best] += b.w * b.h;
+  }
+  return out;
 }

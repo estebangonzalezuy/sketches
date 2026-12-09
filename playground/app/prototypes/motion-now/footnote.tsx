@@ -1,8 +1,8 @@
 import { FOOTNOTE_ID } from "./chapter-nav";
-import { Flower } from "./flower";
-import { CropMarks, RegistrationMark, SlugLine } from "./print-marks";
-import { formatNumber } from "./survey";
-import type { Meta } from "./types";
+import { Flower } from "@/lib/motion-now/ui/flower";
+import { CropMarks, RegistrationMark, SlugLine } from "@/lib/motion-now/ui/print-marks";
+import { formatNumber } from "@/lib/motion-now/survey";
+import type { Meta } from "@/lib/motion-now/types";
 
 /**
  * The asterisk: a footnote for everyone not counted yet. Paper and ink only, the flower

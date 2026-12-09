@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatNumber } from "./survey";
+import { formatNumber } from "../survey";
 import { useReducedMotion } from "./use-reduced-motion";
 
 const DURATION = 1400;

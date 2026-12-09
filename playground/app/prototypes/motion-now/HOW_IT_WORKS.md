@@ -4,33 +4,33 @@
 
 The site for "Motion, Now", the annual report of The Motion Social Club: a global, anonymous
 survey of motion designers. The cover poster draws itself from wireframe to colour, chapter
-posters drift past as the contents, and every chart is made of squares that rearrange when it
-scrolls into view. Design rationale,
+posters drift past as the contents, and every chart is made of dots, one per participant and coloured
+by answer, that settle into place when it scrolls into view. Design rationale,
 structure options and the visual system are in `DESIGN.md`.
 
 ## Architecture
 
 ```
-survey.json ──parseSurvey()──▶ data.ts (survey, questionCount)
+lib/motion-now/survey.json ──parseSurvey()──▶ lib/motion-now/data.ts
                                    │
                          motion-now.tsx (root)
      ┌──────────┬──────────────┬───┴──────────────┬───────────┐
    Cover    PosterStrip    ChapterNav      ChapterSection ×5   Footnote
      │           │         (sticky)              │                │
-   Poster ─ PosterArt (blocks, flower)   rosette | flower | stepped  wire Flower
+   Poster ─ PosterArt (blocks, flower)   rosette | flower | pixel flower  wire Flower
                                           + QuestionCard ×n
                                                  │
-                            shares() → Waffle / Columns / Rows chart
+                            shares() → DotWaffle / DotColumns / DotRows
 ```
 
 ## Swapping in the real data
 
-Replace `survey.json`, keeping its shape:
+Replace `lib/motion-now/survey.json` (shared with `motion-now-edition`), keeping its shape:
 
 - `meta`: `respondents`, `countries`, `fieldwork`, `launch`, `surveyUrl`, `squareValue`
   (respondents per cover square).
-- `chapters[]`: `id`, `number`, `title`, `pair` (`cream | lilac | maroon | neon | orange |
-  forest | yellow`), `questions[]`.
+- `chapters[]`: `id`, `number`, `title`, `pair` (`cream | lilac | maroon | orange |
+  salmon | yellow`), `questions[]`.
 - `questions[]`: `id`, `text`, `chart` (`waffle | rows | columns`), `n` (who answered),
   `options[]` of `{ label, value }`, where `value` is a **count**. Add `multi: true` when
   several answers were allowed, and `scale: ["low end", "high end"]` for 1–5 scales.
@@ -43,8 +43,8 @@ runs the same validation.
 ## Frontend
 
 - One long page, no client state beyond animation. Chapters are full-bleed pieces.
-- **Sticky index** (`chapter-nav.tsx`): on phones, a bar of 44 px numbered squares under the
-  prototype bar with the current chapter name; on ≥ lg, a left rail. The active section comes
+- **Sticky index** (`chapter-nav.tsx`): on phones, a bar of 44 px chapter numbers (current one
+  underlined) under the prototype bar with the current chapter name; on ≥ lg, a left rail whose line marker draws longer for the current chapter. The active section comes
   from an IntersectionObserver band in the middle of the viewport.
 - **Motion**: posters draw in three steps when in view: wireframe lines, then blocks fill
   from the bottom-left (`scaleY`), then the flower lines draw (`stroke-dashoffset` with
@@ -62,7 +62,7 @@ runs the same validation.
 ## Brand colours (exception to the token rule)
 
 The report's palette pairs are the identity of the piece, so the hex values sit in one
-place, `motion-now.css`, as CSS variables (`--mn-bg`, `--mn-fg`, `--mn-sq`, `--mn-rbg`,
+place, `lib/motion-now/brand.css`, as CSS variables (`--mn-bg`, `--mn-fg`, `--mn-sq`, `--mn-rbg`,
 `--mn-rfg`, `--mn-paper`, `--mn-ink`, and `--mn-a` / `--mn-b` on posters). Components read
 them only through those variables.
 
@@ -78,8 +78,8 @@ MotionNow
 ├─ PosterStrip ─ Poster ×6 (doubled for the loop)
 ├─ ChapterNav
 └─ main
-   ├─ ChapterSection ×5 ─ SlugLine, Dimension, SpiralRosette | Flower | SteppedShape, CropMarks
-   │   └─ QuestionCard ×n ─ CountUp, Handles, WaffleChart | ColumnsChart | RowsChart
+   ├─ ChapterSection ×5 ─ SlugLine, Dimension, SpiralRosette | Flower | PixelFlower, CropMarks
+   │   └─ QuestionCard ×n ─ CountUp, Handles, DotWaffle | DotColumns | DotRows
    └─ Footnote ─ Flower (wire)
 ```
 
@@ -91,25 +91,25 @@ mismatch).
 
 ## File Structure
 
+Prototype folder:
+
 | File | What |
 | --- | --- |
-| `survey.json` | Mock data, to be replaced by the real results |
-| `types.ts` | Survey, question, share and cell types |
-| `survey.ts` | Validation, percentages, lead answer, number format |
-| `grid-layout.ts` | Pure layouts: seeded rng, waffle, column/row counts, stepped rings (not `layout.ts`: Next reads that name as a route layout) |
-| `poster-layout.ts` | Pure: poster blocks cut on the module grid |
-| `flower-geometry.ts`, `rosette.ts` | Pure: flower and spiral rosette geometry |
-| `survey.test.ts` | Tests for all pure files and survey.json |
-| `data.ts` | Slug, the parsed survey |
-| `motion-now.css` | Fonts, palette pairs, blueprint, type scale |
 | `motion-now.tsx` | Root |
-| `cover.tsx` | Cover poster and headline numbers |
-| `poster.tsx`, `poster-art.tsx` | A poster: type overlay and its drawn layer |
+| `cover.tsx` | Cover poster (blocks coloured by q03) and headline numbers |
 | `poster-strip.tsx` | Contents: drifting band of chapter posters |
-| `flower.tsx`, `spiral-rosette.tsx` | Brand shapes |
-| `chapter-nav.tsx` | Sticky index |
+| `chapter-nav.tsx` | Sticky index (line markers) |
 | `chapter-section.tsx`, `question-card.tsx` | Chapter and its cards |
-| `waffle-chart.tsx`, `columns-chart.tsx`, `rows-chart.tsx` | Square charts |
-| `stepped-shape.tsx`, `dimension.tsx`, `handles.tsx`, `print-marks.tsx` | Graphic language |
-| `count-up.tsx`, `use-in-view.ts`, `use-reduced-motion.ts` | Motion helpers |
 | `footnote.tsx` | The asterisk, method and colophon |
+| `DESIGN.md` | Structure options and visual system |
+
+Shared with `motion-now-edition`, in `lib/motion-now/` (see its README):
+
+| File | What |
+| --- | --- |
+| `survey.json`, `types.ts`, `survey.ts`, `data.ts` | Mock data, validation, percentages |
+| `units.ts` | Pure: dot layouts (waffle, columns, rows, sunflower, sector tones). Not `layout.ts`: Next reads that name as a route layout |
+| `poster-layout.ts`, `flower-geometry.ts`, `rosette.ts`, `pixel-flower.ts` | Pure geometry |
+| `survey.test.ts` | Tests for all pure files and survey.json |
+| `brand.css` | Fonts, palette pairs, blueprint, type scale |
+| `ui/` | Poster, flower, pixel flower, rosette, dot charts, print marks, motion helpers |

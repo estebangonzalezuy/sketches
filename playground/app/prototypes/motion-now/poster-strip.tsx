@@ -1,6 +1,7 @@
 import { FOOTNOTE_ID } from "./chapter-nav";
-import { Poster } from "./poster";
-import type { Chapter, PairName } from "./types";
+import { shares } from "@/lib/motion-now/survey";
+import { Poster } from "@/lib/motion-now/ui/poster";
+import type { Chapter, PairName } from "@/lib/motion-now/types";
 
 const TILT = [-4, 3, -2, 5, -3, 2];
 
@@ -14,13 +15,14 @@ export function posterLines(title: string): string[] {
 
 /**
  * Contents as a band of tilted posters drifting sideways, as in the Motion, Now motion
- * pieces: one poster per chapter in its pair, plus the asterisk. Each links to its
+ * pieces: one poster per chapter, its blocks coloured by the chapter's first question,
+ * plus the asterisk. Each links to its
  * chapter. The track is doubled for a seamless loop; the copy is hidden from assistive
  * tech and the tab order. Hover or focus pauses it.
  */
 export function PosterStrip({ chapters }: { chapters: Chapter[] }) {
-  const items: { id: string; pair: PairName; title: string[]; section: string; wire?: boolean }[] = [
-    ...chapters.map((c) => ({ id: c.id, pair: c.pair, title: posterLines(c.title), section: `Section ${c.number}` })),
+  const items: { id: string; pair: PairName; title: string[]; section: string; wire?: boolean; pcts?: number[] }[] = [
+    ...chapters.map((c) => ({ id: c.id, pair: c.pair, title: posterLines(c.title), section: `Section ${c.number}`, pcts: shares(c.questions[0]).map((s) => s.pct) })),
     { id: FOOTNOTE_ID, pair: "yellow", title: ["Not", "counted yet"], section: "Section *", wire: true },
   ];
   const track = (copy: boolean) =>
@@ -33,7 +35,7 @@ export function PosterStrip({ chapters }: { chapters: Chapter[] }) {
           aria-label={copy ? undefined : `${it.section}: ${it.title.join(" ")}`}
           className={`mn-pair-${it.pair} mn-poster block transition-transform active:scale-[0.98] lg:hover:-translate-y-2`}
         >
-          <Poster cols={12} rows={16} seed={i * 7 + 2} title={it.title} titleSize={15} flower={{ x: 6, y: 8.6, size: 10.5 }} section={it.section} compact wire={it.wire} />
+          <Poster cols={12} rows={16} seed={i * 7 + 2} title={it.title} titleSize={15} flower={{ x: 6, y: 8.6, size: 10.5 }} section={it.section} compact wire={it.wire} pcts={it.pcts} />
         </a>
       </li>
     ));

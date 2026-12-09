@@ -1,4 +1,4 @@
-export type PairName = "cream" | "lilac" | "maroon" | "neon" | "orange" | "forest" | "yellow";
+export type PairName = "cream" | "lilac" | "maroon" | "orange" | "salmon" | "yellow";
 export type ChartKind = "waffle" | "rows" | "columns";
 
 export type Option = { label: string; value: number };
