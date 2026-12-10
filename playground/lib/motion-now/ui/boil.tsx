@@ -3,22 +3,33 @@ const SOFT = { id: "mn-boil-s", freq: 0.09, scale: 2 };
 
 /**
  * Ink: the title treatment (after the "What the tech!" marker pieces). The letters are
- * thickened a touch, bent by a slow wobble and bitten by coarse noise, then sampled on a
- * block grid (one dot per `px` block, dilated back into squares), so the edge steps in
- * chunky pixels. A light blur + alpha threshold rounds the corners of those steps. Sizes:
- * `l` for type over ~100 px, `m` ~50–100 px, `s` for headlines and small display type
- * (brand.css picks one per element and breakpoint).
+ * bitten by coarse noise, then sampled on a block grid (one dot per `px` block, dilated
+ * back into squares), so the edge steps in chunky pixels; a light blur + alpha threshold
+ * rounds the corners of the steps. Each of the three seeds also shifts the grid, so at
+ * 12 fps the pixels themselves shake while the letters stay put. Sizes: `l` for type over
+ * ~100 px, `m` ~50–100 px, `s` for headlines and small display type (brand.css picks one
+ * per element and breakpoint).
  */
 const INK = [
-  { id: "mn-ink-l", dilate: 0.5, wobble: 5, edge: 0.04, rough: 5, px: 6, round: 1.4 },
-  { id: "mn-ink-m", dilate: 0, wobble: 4, edge: 0.06, rough: 3.5, px: 4, round: 1 },
-  { id: "mn-ink-s", dilate: 0, wobble: 2, edge: 0.09, rough: 1.5, px: 2, round: 0.5 },
+  { id: "mn-ink-l", dilate: 0.5, wobble: 2, edge: 0.035, rough: 6, px: 9, round: 2 },
+  { id: "mn-ink-m", dilate: 0, wobble: 1.5, edge: 0.05, rough: 4.5, px: 6, round: 1.4 },
+  { id: "mn-ink-s", dilate: 0, wobble: 1, edge: 0.09, rough: 1.5, px: 2, round: 0.5 },
 ];
+
+/** Grid shift per seed, as fractions of a block: a different pixel phase on every frame. */
+const SHIFT = [
+  [0, 0],
+  [0.5, 0.33],
+  [0.33, 0.67],
+];
+
 
 /**
  * The boil filters (see brand.css): three seeds per kind, swapped at 12 fps by CSS, so
  * every edge is re-traced each frame. Mount once inside .mn-root.
  */
+const cell = (px: number, seed: number, axis: 0 | 1) => Math.round(px * SHIFT[seed][axis] * 10) / 10;
+
 export function BoilFilters() {
   return (
     <svg aria-hidden className="mn-boil-defs pointer-events-none absolute size-0 overflow-hidden">
@@ -37,8 +48,8 @@ export function BoilFilters() {
               <feDisplacementMap in="fat" in2="slow" scale={k.wobble} xChannelSelector="R" yChannelSelector="G" result="bent" />
               <feTurbulence type="fractalNoise" baseFrequency={k.edge} numOctaves={2} seed={i * 13 + 2} result="grain" />
               <feDisplacementMap in="bent" in2="grain" scale={k.rough} xChannelSelector="R" yChannelSelector="G" result="bitten" />
-              <feFlood x="0" y="0" width="1" height="1" floodColor="#000" result="dot" />
-              <feOffset in="dot" dx={0} dy={0} width={k.px} height={k.px} result="cell" />
+              <feFlood x={cell(k.px, i, 0)} y={cell(k.px, i, 1)} width="1" height="1" floodColor="#000" result="dot" />
+              <feOffset in="dot" dx={0} dy={0} x={cell(k.px, i, 0)} y={cell(k.px, i, 1)} width={k.px} height={k.px} result="cell" />
               <feTile in="cell" result="grid" />
               <feComposite in="bitten" in2="grid" operator="in" result="dots" />
               <feMorphology in="dots" operator="dilate" radius={k.px / 2} result="blocks" />

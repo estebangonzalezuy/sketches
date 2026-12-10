@@ -35,7 +35,7 @@
   --mn-t2: #cc84fc;
   --mn-t3: #7b1f24;
   --mn-t4: #f58f73;
-  --mn-t5: #0c0c0c;
+  --mn-t5: #bfe6f2;
   --mn-t6: #fff01f;
   /* Bloom: four band colours and the accent (ticks, squares, circles), per pair. */
   --mn-bla: #cc84fc;
@@ -77,15 +77,11 @@
   --mn-line: var(--mn-rfg);
 }
 
-/* Answer palettes per section: the chart and crowd colours, never the section's own field
-   colour, so charts sit straight on the section. Posters are paper and keep the defaults. */
-.mn-pair-red { --mn-t0: #0c0c0c; --mn-t1: #4b4bf0; --mn-t2: #ffd94b; --mn-t3: #7b1f24; --mn-t4: #cc84fc; --mn-t5: #f3eddb; --mn-t6: #bfe6f2; }
-.mn-pair-sky { --mn-t0: #4b4bf0; --mn-t1: #ef5b32; --mn-t2: #0c0c0c; --mn-t3: #ffd94b; --mn-t4: #7b1f24; --mn-t5: #cc84fc; --mn-t6: #f58f73; }
-.mn-pair-sun { --mn-t0: #0c0c0c; --mn-t1: #ef5b32; --mn-t2: #4b4bf0; --mn-t3: #7b1f24; --mn-t4: #cc84fc; --mn-t5: #bfe6f2; --mn-t6: #f58f73; }
-/* Posters: no black blocks (the title is black) and never the field colour. */
-:is(.mn-pair-red.mn-poster, .mn-pair-red .mn-poster) { --mn-t0: #4b4bf0; --mn-t1: #ffd94b; --mn-t2: #cc84fc; --mn-t3: #7b1f24; --mn-t4: #bfe6f2; --mn-t5: #f58f73; --mn-t6: #f3eddb; }
-:is(.mn-pair-sky.mn-poster, .mn-pair-sky .mn-poster) { --mn-t0: #4b4bf0; --mn-t1: #ef5b32; --mn-t2: #ffd94b; --mn-t3: #7b1f24; --mn-t4: #cc84fc; --mn-t5: #f58f73; --mn-t6: #f3eddb; }
-:is(.mn-pair-sun.mn-poster, .mn-pair-sun .mn-poster) { --mn-t0: #4b4bf0; --mn-t1: #ef5b32; --mn-t2: #7b1f24; --mn-t3: #cc84fc; --mn-t4: #bfe6f2; --mn-t5: #f58f73; --mn-t6: #f3eddb; }
+/* Answer palettes per section: the chart, crowd and illustration colours. Never the
+   section's own field colour, and never black (black is the type and the flower). */
+.mn-pair-red { --mn-t0: #4b4bf0; --mn-t1: #ffd94b; --mn-t2: #cc84fc; --mn-t3: #7b1f24; --mn-t4: #bfe6f2; --mn-t5: #f3eddb; --mn-t6: #f58f73; }
+.mn-pair-sky { --mn-t0: #4b4bf0; --mn-t1: #ef5b32; --mn-t2: #ffd94b; --mn-t3: #7b1f24; --mn-t4: #cc84fc; --mn-t5: #f58f73; --mn-t6: #f3eddb; }
+.mn-pair-sun { --mn-t0: #4b4bf0; --mn-t1: #ef5b32; --mn-t2: #7b1f24; --mn-t3: #cc84fc; --mn-t4: #bfe6f2; --mn-t5: #f58f73; --mn-t6: #f3eddb; }
 
 /* Motif accent per pair: never the pair's own field colour. */
 .mn-pair-red { --mn-bla: #4b4bf0; }
@@ -175,25 +171,15 @@
   33.333% { filter: var(--ink1); }
   66.667% { filter: var(--ink2); }
 }
-/* Titles jiggle: a small lean and nudge on every frame, never the same twice in a row. */
-@keyframes mn-jiggle {
-  0% { transform: rotate(-0.8deg) translate(0, 0); }
-  16.667% { transform: rotate(0.5deg) translate(1px, -1px); }
-  33.333% { transform: rotate(-0.3deg) translate(-1px, 1px); }
-  50% { transform: rotate(0.9deg) translate(0, 0); }
-  66.667% { transform: rotate(-0.6deg) translate(1px, 1px); }
-  83.333% { transform: rotate(0.2deg) translate(-1px, 0); }
-}
 .mn-root :is(.mn-label, .mn-body, .mn-outline-text, svg:not(.mn-boil-defs), canvas, dt, dd) {
   filter: url(#mn-boil-s0);
   animation: mn-boil-s 250ms step-end infinite;
 }
-/* Titles: the ink treatment, boiling and jiggling at 12 fps, sized to the type. */
+/* Titles: the ink treatment, its pixels boiling at 12 fps, sized to the type. */
 .mn-root :is(.mn-display-xl, .mn-display-l, .mn-number, .mn-headline, .mn-poster p:not(.mn-outline-text), .mn-boil) {
   --ink0: url(#mn-ink-s0); --ink1: url(#mn-ink-s1); --ink2: url(#mn-ink-s2);
   filter: var(--ink0);
-  transform-origin: 15% 60%;
-  animation: mn-ink 250ms step-end infinite, mn-jiggle 500ms step-end infinite;
+  animation: mn-ink 250ms step-end infinite;
 }
 .mn-root :is(.mn-display-xl, .mn-cover-poster p:not(.mn-outline-text)) {
   --ink0: url(#mn-ink-m0); --ink1: url(#mn-ink-m1); --ink2: url(#mn-ink-m2);

@@ -8,16 +8,20 @@ export const FOOTNOTE_ID = "footnote";
 /**
  * Sticky index. Phones: a bar of chapter numbers under the prototype bar, the current one
  * underlined. Wide screens: a rail on the left, the current chapter's rule drawn longer.
+ * Both take the colour pair of the section in view.
  */
 export function ChapterNav({ chapters }: { chapters: Chapter[] }) {
-  const items = [...chapters.map((c) => ({ id: c.id, number: c.number, title: c.title })), { id: FOOTNOTE_ID, number: "*", title: "Not counted yet" }];
+  const items = [
+    ...chapters.map((c) => ({ id: c.id, number: c.number, title: c.title, pair: c.pair })),
+    { id: FOOTNOTE_ID, number: "*", title: "Not counted yet", pair: "sun" as const },
+  ];
   const active = useActiveSection(items.map((i) => i.id));
   const current = items.find((i) => i.id === active);
 
   return (
     <nav
       aria-label="Chapters"
-      className="sticky top-[calc(3rem+env(safe-area-inset-top))] z-30 bg-background lg:h-[calc(100dvh-3rem)] lg:self-start"
+      className={`${current ? `mn-pair-${current.pair}` : ""} sticky top-[calc(3rem+env(safe-area-inset-top))] z-30 bg-[var(--mn-bg,var(--background))] text-[var(--mn-fg,var(--foreground))] transition-colors duration-300 lg:h-[calc(100dvh-3rem)] lg:self-start`}
     >
       <ol className="flex items-center lg:flex-col lg:items-stretch lg:gap-1 lg:px-6 lg:pt-10">
         {items.map((it) => {
@@ -28,8 +32,8 @@ export function ChapterNav({ chapters }: { chapters: Chapter[] }) {
                 href={`#${it.id}`}
                 aria-current={on ? "true" : undefined}
                 aria-label={`${it.number} ${it.title}`}
-                className={`relative grid size-11 place-items-center font-bold transition-colors lg:flex lg:size-auto lg:min-h-11 lg:items-center lg:gap-3 ${
-                  on ? "text-foreground" : "text-muted-foreground active:text-foreground lg:hover:text-foreground"
+                className={`relative grid size-11 place-items-center font-bold transition-opacity lg:flex lg:size-auto lg:min-h-11 lg:items-center lg:gap-3 ${
+                  on ? "" : "opacity-55 active:opacity-100 lg:hover:opacity-100"
                 }`}
               >
                 <span className={`hidden h-px shrink-0 bg-current transition-all duration-500 lg:block ${on ? "w-8" : "w-3"}`} />

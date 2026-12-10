@@ -8,7 +8,7 @@ mixed crowd and rearrange into each chart.
 **A. The Edition (built).** Cover → Contents → 01 Who we are → 02 How we work → 03 Money →
 04 Tools & AI → 05 What comes next → * Not counted yet.
 A long scroll in full-bleed colour chapters with a sticky chapter index (left rail on desktop,
-a bar of numbered lines on phones), like a Shopify Edition. The cover poster fills in from
+a bar of numbered lines on phones) that takes the colour of the section in view, like a Shopify Edition. The cover poster fills in from
 its wireframe. The contents are a band of chapter posters. In each chapter a brand shape opens,
 and the cards of a bento grid each turn their answers into dots. The footnote is still a
 wireframe.
@@ -71,7 +71,8 @@ Pairs: three field colours, always black type (from the "What the tech!" marker 
 | sky | #BFE6F2 | #0C0C0C | #4B4BF0 | Contents band, 02 How we work, 05 What comes next |
 | sun | #FFD94B | #0C0C0C | #0C0C0C | Cover, 03 Money, footnote |
 
-Answer tones (option 1…7): #4B4BF0, #FF6B2C, #CC84FC, #7B1F24, #F58F73, #0C0C0C, #FFF01F.
+Answer tones (option 1…7) change per section, never its field colour and never black (black is
+the type and the flower), so no illustration block is painted black.
 
 ## Charts: pixel sheets
 
@@ -123,12 +124,11 @@ so lines boil like re-traced drawings (2 px on text, charts and art). Under redu
 stops on one seed: rough, still.
 
 Titles (cover and poster titles, chapter titles, numbers, question headlines) get the ink
-treatment of the "What the tech!" marker pieces: letters bent by a slow wobble and bitten
-by coarse noise, then sampled on a block grid so the edge steps in chunky pixels (6 / 4 / 2 px),
-with the corners of the steps slightly rounded (light blur + hard alpha threshold). Solid
-letters, open counters, no fuzz. Three strengths sized to the type (l / m / s,
-chosen per element and breakpoint), three seeds at 12 fps, and a small lean and nudge on
-every frame (jiggle).
+treatment of the "What the tech!" marker pieces: letters bitten by coarse noise, then sampled
+on a block grid so the edge steps in chunky pixels (9 / 6 / 2 px), with the corners of the steps
+slightly rounded (light blur + hard alpha threshold). Solid letters, open counters, no fuzz. Three
+strengths sized to the type (l / m / s, chosen per element and breakpoint) and three seeds at
+12 fps; each seed also shifts the pixel grid, so the pixels shake while the letters stay still.
 
 ## Index
 
