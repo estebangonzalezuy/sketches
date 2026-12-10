@@ -18,12 +18,16 @@ switches its hover look on for 1.5 s, then off again (`use-tap-toggle.ts`, `[dat
 - **Specks** (`specks.tsx`): 2 loose selection squares per card and 3 per chapter, placed
   from a hash of the id (same on server and client), each blinking on for a few frames on
   its own beat (`mn-blink`, step-end).
-- **Number**: a block of the section's first answer colour wipes in behind it from the left
+- **Number**: a block of a random answer tone (never black; a new one each hover or tap,
+  `highlight.ts`) wipes in behind it from the left
   (`::before`, `scaleX`, `--mn-f300`) and the four handles open out 4 px.
 - **Titles and question headlines** (`hover-words.tsx`): black at rest. On hover a colour
   runs through the words (three answer colours in turn), each word starting a frame after
   the last, holding it 2 frames and going back to black (`mn-word-*` keyframes, step-end).
   The ink boil on titles runs at 500 ms here (2 frames a swap) instead of 750 ms.
+- **Cover flower**: a click or tap on it turns it 30° (eased in and out, 700 ms); every
+  press adds another 30° (`Poster spin`). Cells under it still paint.
+- **Colophon line** ("Motion, Now — the Motion Social Club"): bold, with the pixel ink.
 - **Illustrations**: no tilt. Pointing at (or tapping) a module cell of the chapter and
   footnote illustrations paints, repaints or clears it, like the cover (`KvPixel cells`).
 - **Top answer**: inverts into a tag (type colour field, section colour type).
@@ -167,7 +171,7 @@ Prototype folder:
 | `chapter-section.tsx`, `question-card.tsx` | Chapter and its cards |
 | `footnote.tsx` | The asterisk, method and colophon |
 | `alt.css` | ALT micro-interactions |
-| `specks.tsx`, `hover-words.tsx`, `pixel-trail.tsx`, `use-tap-toggle.ts` | ALT: blinking specks, word-by-word colour run, pointer specks, tap pulse for hover |
+| `specks.tsx`, `hover-words.tsx`, `pixel-trail.tsx`, `use-tap-toggle.ts`, `highlight.ts` | ALT: blinking specks, word-by-word colour run, pointer specks, tap pulse for hover |
 | `../motion-now/DESIGN.md` | Structure options and visual system (shared with the original) |
 
 Shared code lives in `lib/motion-now/` (see its README):

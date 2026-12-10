@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { frameDelay } from "../frames";
 import { FlowerMarks } from "./flower";
 import { posterBlocks, toneBlocks } from "../poster-layout";
@@ -13,13 +14,21 @@ export type FlowerSpot = { x: number; y: number; size: number };
  * (the wireframe), then each block fills from the bottom-left, then the flower draws on
  * top. "+" marks sit in the margin. `wire` never fills: a sheet still to be made.
  * With `pcts` (a question's answer shares) the blocks take the answers' colours, in
- * proportion to area: the poster is a chart. `interactive`: pointing at or tapping a
+ * proportion to area: the poster is a chart. `spin`: a press on the flower turns it 30°. `interactive`: pointing at or tapping a
  * cell paints, repaints or clears it (see `use-cell-paint.tsx`).
  */
-export function PosterArt({ cols, rows, seed, flower, active, wire = false, density, pcts, interactive = false }: { cols: number; rows: number; seed: number; flower: FlowerSpot; active: boolean; wire?: boolean; density?: number; pcts?: number[]; interactive?: boolean }) {
+export function PosterArt({ cols, rows, seed, flower, active, wire = false, density, pcts, interactive = false, spin = false }: { cols: number; rows: number; seed: number; flower: FlowerSpot; active: boolean; wire?: boolean; density?: number; pcts?: number[]; interactive?: boolean; spin?: boolean }) {
   const blocks = posterBlocks(cols, rows, seed, density);
   const tones = pcts ? toneBlocks(blocks, pcts) : null;
   const paint = useCellPaint(blocks, tones, cols, rows, seed, interactive && active && !wire);
+  const [turns, setTurns] = useState(0);
+  // `spin`: a press inside the flower's circle turns it 30°; cells under it still paint
+  const press = (e: React.PointerEvent<SVGSVGElement>) => {
+    const m = e.currentTarget.getScreenCTM();
+    if (!m) return;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    if (Math.hypot(pt.x - flower.x, pt.y - flower.y) <= flower.size * 0.42) setTurns((t) => t + 1);
+  };
   const hair = { stroke: "currentColor", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const, fill: "none" };
   const marks = [
     ...Array.from({ length: Math.floor(cols / 4) }, (_, i) => [(i + 1) * 4 - 1.5, rows - 0.5]),
@@ -27,7 +36,7 @@ export function PosterArt({ cols, rows, seed, flower, active, wire = false, dens
     ...Array.from({ length: Math.floor(rows / 4) }, (_, i) => [cols - 0.5, (i + 1) * 4 - 1.5]),
   ];
   return (
-    <svg aria-hidden viewBox={`0 0 ${cols} ${rows}`} className="absolute inset-0 size-full" preserveAspectRatio="none">
+    <svg aria-hidden viewBox={`0 0 ${cols} ${rows}`} className="absolute inset-0 size-full" preserveAspectRatio="none" onPointerDown={spin && active && !wire ? press : undefined}>
       {!wire &&
         blocks.map((b, i) =>
           b.fill ? (
@@ -57,9 +66,14 @@ export function PosterArt({ cols, rows, seed, flower, active, wire = false, dens
           <path key={i} d={`M${x - 0.22},${y} h0.44 M${x},${y - 0.22} v0.44`} {...hair} />
         ))}
       </g>
-      <svg x={flower.x - flower.size / 2} y={flower.y - flower.size / 2} width={flower.size} height={flower.size} viewBox="0 0 100 100" overflow="visible">
-        <FlowerMarks active={active} wire={wire} delay={wire ? 0 : 300} />
-      </svg>
+      <g
+        className="transition-transform duration-700 ease-in-out"
+        style={{ transformBox: "view-box", transformOrigin: `${flower.x}px ${flower.y}px`, transform: `rotate(${turns * 30}deg)` }}
+      >
+        <svg x={flower.x - flower.size / 2} y={flower.y - flower.size / 2} width={flower.size} height={flower.size} viewBox="0 0 100 100" overflow="visible">
+          <FlowerMarks active={active} wire={wire} delay={wire ? 0 : 300} />
+        </svg>
+      </g>
       {paint.hits && <g className="cursor-crosshair">{paint.hits}</g>}
     </svg>
   );

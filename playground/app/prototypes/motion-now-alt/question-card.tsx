@@ -9,6 +9,7 @@ import { PixelChart } from "@/lib/motion-now/ui/pixel-chart";
 import { useInView } from "@/lib/motion-now/ui/use-in-view";
 import { HoverWords } from "./hover-words";
 import { Specks } from "./specks";
+import { pickHighlight } from "./highlight";
 import { useTapToggle } from "./use-tap-toggle";
 
 /**
@@ -25,7 +26,14 @@ export function QuestionCard({ q, index, total, className = "" }: { q: Question;
   const tap = useTapToggle();
 
   return (
-    <article ref={ref} {...tap} className={`relative flex flex-col gap-6 border-t border-current pt-5 pb-8 ${className}`}>
+    <article
+      ref={ref}
+      {...tap}
+      onPointerUp={(e) => {
+        tap.onPointerUp(e);
+        if (e.pointerType === "touch") pickHighlight(e.currentTarget.querySelector<HTMLElement>(".mn-hl"));
+      }}
+      className={`relative flex flex-col gap-6 border-t border-current pt-5 pb-8 ${className}`}>
       <div className="mn-label flex justify-between gap-3">
         <span>
           {q.id.toUpperCase()} / {String(total).padStart(2, "0")}
@@ -45,7 +53,7 @@ export function QuestionCard({ q, index, total, className = "" }: { q: Question;
         </p>
       )}
       <div className="flex items-center gap-5 sm:gap-6">
-        <span className="mn-number mn-hl relative px-1">
+        <span className="mn-number mn-hl relative px-1" onPointerEnter={(e) => pickHighlight(e.currentTarget)}>
           <CountUp value={top.pct} run={active} suffix="%" />
           <Handles />
         </span>

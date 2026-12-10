@@ -20,6 +20,8 @@ export type PosterProps = {
   wire?: boolean;
   /** Pointing at or tapping a block paints, repaints or clears it. */
   interactive?: boolean;
+  /** A click or tap on the flower turns it 30° (eased in and out). */
+  spin?: boolean;
   className?: string;
 };
 
@@ -27,14 +29,14 @@ export type PosterProps = {
  * A Motion, Now poster: blocks, flower and type on a blueprint sheet. Colours come from
  * the parent's --mn-a / --mn-b (see .mn-poster). Draws when it scrolls into view.
  */
-export function Poster({ cols, rows, seed, title, titleSize, flower, compact = false, wire = false, pcts, interactive = false, className = "" }: PosterProps) {
+export function Poster({ cols, rows, seed, title, titleSize, flower, compact = false, wire = false, pcts, interactive = false, spin = false, className = "" }: PosterProps) {
   const ref = useRef<HTMLDivElement>(null);
   const active = useInView(ref, 0.15);
   const unit = (n: number, of: number) => `${(n / of) * 100}%`;
   const land = cols > rows;
   return (
     <div ref={ref} className={`relative w-full overflow-hidden ${className}`} style={{ aspectRatio: `${cols} / ${rows}` }}>
-      <PosterArt cols={cols} rows={rows} seed={seed} flower={flower} active={active} wire={wire} density={compact ? 0.7 : 0.55} pcts={pcts} interactive={interactive} />
+      <PosterArt cols={cols} rows={rows} seed={seed} flower={flower} active={active} wire={wire} density={compact ? 0.7 : 0.55} pcts={pcts} interactive={interactive} spin={spin} />
       <p
         aria-hidden
         className={`pointer-events-none absolute leading-[0.8] font-bold tracking-[-0.05em] transition-opacity duration-700 ${wire ? "mn-outline-text" : ""}`}

@@ -14,11 +14,11 @@
 }
 .mn-alt .mn-speck { opacity: 0; animation: mn-blink 3000ms step-end infinite; }
 
-/* Number: a block of colour wipes in behind it and the handles open out a step. */
+/* Number: a block of colour (a random answer tone each time, highlight.ts) wipes in behind it and the handles open out a step. */
 .mn-alt .mn-hl { cursor: default; isolation: isolate; }
 .mn-alt .mn-hl::before {
   content: ""; position: absolute; inset: 0.08em -0.06em 0.02em; z-index: -1;
-  background: var(--mn-t0); transform: scaleX(0); transform-origin: left;
+  background: var(--hl, var(--mn-t0)); transform: scaleX(0); transform-origin: left;
   transition: transform 300ms var(--mn-f300);
 }
 .mn-alt .mn-hl > .mn-handle { transition: translate 150ms var(--mn-f150); }
