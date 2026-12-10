@@ -402,3 +402,6 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - SVG filter amounts (`scale`, `radius`, `stdDeviation`) are in CSS px, so one filter looks fine on huge type
   and smudges small type. Keep a set per size and pick it with a custom property (`filter: var(--ink0)` inside
   `@keyframes` resolves per element), switched at breakpoints.
+- To pixelate an edge in an SVG filter (chunky stepped type), sample the shape on a grid: `feFlood` a
+  1×1 dot, crop it to one cell with `feOffset width/height`, `feTile` it, `feComposite in` with the shape,
+  then `feMorphology dilate` by half a cell. A light blur + steep alpha threshold rounds the steps.

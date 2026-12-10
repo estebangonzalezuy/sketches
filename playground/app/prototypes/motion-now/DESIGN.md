@@ -123,9 +123,10 @@ so lines boil like re-traced drawings (2 px on text, charts and art). Under redu
 stops on one seed: rough, still.
 
 Titles (cover and poster titles, chapter titles, numbers, question headlines) get the ink
-treatment of the "What the tech!" marker pieces: letters thickened a touch, bent by a slow
-wobble, edges bitten by coarse noise, then blurred and cut back to a hard edge (alpha
-threshold), so they read as blobby marker ink. Three strengths sized to the type (l / m / s,
+treatment of the "What the tech!" marker pieces: letters bent by a slow wobble and bitten
+by coarse noise, then sampled on a block grid so the edge steps in chunky pixels (6 / 4 / 2 px),
+with the corners of the steps slightly rounded (light blur + hard alpha threshold). Solid
+letters, open counters, no fuzz. Three strengths sized to the type (l / m / s,
 chosen per element and breakpoint), three seeds at 12 fps, and a small lean and nudge on
 every frame (jiggle).
 
