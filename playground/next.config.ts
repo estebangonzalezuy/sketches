@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { SHORT_LINKS } from "./lib/short-links";
 
 // The repo root has its own lockfile (the Vite sketches site); pin this app's root.
 const root = __dirname;
@@ -14,10 +13,6 @@ const nextConfig: NextConfig = {
   // site can serve a playground page under its own domain (themotionsocial.club/motionnow
   // rewrites /motionnow and /playground-static/* here) without clashing with its own /_next.
   assetPrefix: "/playground-static",
-  // `/motionnow` → `/p/motion-now-alt` (lib/short-links.ts)
-  async rewrites() {
-    return Object.entries(SHORT_LINKS).map(([alias, slug]) => ({ source: `/${alias}`, destination: `/p/${slug}` }));
-  },
   turbopack: {
     root,
     rules: {

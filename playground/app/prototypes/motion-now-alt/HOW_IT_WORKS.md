@@ -6,7 +6,8 @@ A copy of `motion-now` to try micro-interactions; the original stays as it is. S
 ## Where it lives
 
 Public: served without login at `/p/motion-now-alt` and the short link `/motionnow`
-(`lib/short-links.ts`). themotionsocial.club/motionnow shows it too: the club site
+(`lib/short-links.ts`, `app/[alias]/page.tsx`), which has no prototype bar; the chapter
+rail sticks at `--mn-bar-h` (the bar's height, or 0 without it). themotionsocial.club/motionnow shows it too: the club site
 (repo `tmsc`) rewrites `/motionnow`, `/playground-static/*` (the playground's asset prefix)
 and `/shared/fonts/mb/*` to the playground, so the address stays on the club's domain.
 

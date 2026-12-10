@@ -64,7 +64,8 @@ playground/
   `/prototype-assets/<slug>/*`. Unknown or private slugs on those paths return 404, never a
   login redirect, so private names don't leak. `/p/<slug>` with og:image and og:video is
   the share link for a public prototype, gate or not. A public prototype can also get a short
-  root path (`/motionnow` → `/p/motion-now-alt`) in `lib/short-links.ts`, e.g. for a custom domain.
+  root path (`/motionnow`, served by `app/[alias]/page.tsx` without the prototype bar) in
+  `lib/short-links.ts`, e.g. for a custom domain.
 - **Gallery** is built at build time from metadata, sorted by `updatedAt`. Cards show
   static thumbnails (light and dark, switched by CSS). Never embed live iframes.
 - **Next.js 16 is newer than your training data.** `middleware.ts` is now `proxy.ts`;
