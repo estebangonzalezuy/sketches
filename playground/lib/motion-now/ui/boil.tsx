@@ -3,17 +3,17 @@ const SOFT = { id: "mn-boil-s", freq: 0.09, scale: 2 };
 
 /**
  * Ink: the title treatment (after the "What the tech!" marker pieces). The letters are
- * bitten by coarse noise, then sampled on a block grid (one dot per `px` block, dilated
- * back into squares), so the edge steps in chunky pixels; a light blur + alpha threshold
- * rounds the corners of the steps. Each of the three seeds also shifts the grid, so at
- * 12 fps the pixels themselves shake while the letters stay put. Sizes: `l` for type over
- * ~100 px, `m` ~50–100 px, `s` for headlines and small display type (brand.css picks one
- * per element and breakpoint).
+ * barely roughened, then sampled on a block grid (one dot per `px` block, dilated
+ * back into squares), so the edge steps in small pixels; a light blur + alpha threshold
+ * rounds the corners of the steps. Each of the three seeds also shifts the grid, so the
+ * pixels themselves flicker (brand.css swaps seeds every 3 frames) while the letters stay
+ * put. Sizes: `l` for type over ~100 px, `m` ~50–100 px, `s` for headlines and small
+ * display type (brand.css picks one per element and breakpoint).
  */
 const INK = [
-  { id: "mn-ink-l", dilate: 0.5, wobble: 2, edge: 0.035, rough: 6, px: 9, round: 2 },
-  { id: "mn-ink-m", dilate: 0, wobble: 1.5, edge: 0.05, rough: 4.5, px: 6, round: 1.4 },
-  { id: "mn-ink-s", dilate: 0, wobble: 1, edge: 0.09, rough: 1.5, px: 2, round: 0.5 },
+  { id: "mn-ink-l", dilate: 0, wobble: 0, edge: 0.06, rough: 1.5, px: 6, round: 2 },
+  { id: "mn-ink-m", dilate: 0, wobble: 0, edge: 0.08, rough: 1, px: 4, round: 1.4 },
+  { id: "mn-ink-s", dilate: 0, wobble: 0, edge: 0.1, rough: 0.5, px: 2, round: 0.6 },
 ];
 
 /** Grid shift per seed, as fractions of a block: a different pixel phase on every frame. */

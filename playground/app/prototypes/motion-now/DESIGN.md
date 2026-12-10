@@ -124,11 +124,12 @@ so lines boil like re-traced drawings (2 px on text, charts and art). Under redu
 stops on one seed: rough, still.
 
 Titles (cover and poster titles, chapter titles, numbers, question headlines) get the ink
-treatment of the "What the tech!" marker pieces: letters bitten by coarse noise, then sampled
-on a block grid so the edge steps in chunky pixels (9 / 6 / 2 px), with the corners of the steps
-slightly rounded (light blur + hard alpha threshold). Solid letters, open counters, no fuzz. Three
-strengths sized to the type (l / m / s, chosen per element and breakpoint) and three seeds at
-12 fps; each seed also shifts the pixel grid, so the pixels shake while the letters stay still.
+treatment of the "What the tech!" marker pieces: the letters are sampled on a block grid so the
+edge steps in small pixels (6 / 4 / 2 px) that hug the glyph, with the corners of the steps rounded
+(light blur + hard alpha threshold). Solid letters, open counters, no bites or bending. Three
+strengths sized to the type (l / m / s, chosen per element and breakpoint) and three seeds, each
+held for 3 frames (4 swaps a second); each seed shifts the pixel grid, so the pixels flicker while
+the letters stay still.
 
 ## Index
 

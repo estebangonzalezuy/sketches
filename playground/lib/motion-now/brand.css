@@ -175,11 +175,11 @@
   filter: url(#mn-boil-s0);
   animation: mn-boil-s 250ms step-end infinite;
 }
-/* Titles: the ink treatment, its pixels boiling at 12 fps, sized to the type. */
+/* Titles: the ink treatment, its pixel grid shifting every 3 frames (4 times a second), sized to the type. */
 .mn-root :is(.mn-display-xl, .mn-display-l, .mn-number, .mn-headline, .mn-poster p:not(.mn-outline-text), .mn-boil) {
   --ink0: url(#mn-ink-s0); --ink1: url(#mn-ink-s1); --ink2: url(#mn-ink-s2);
   filter: var(--ink0);
-  animation: mn-ink 250ms step-end infinite;
+  animation: mn-ink 750ms step-end infinite;
 }
 .mn-root :is(.mn-display-xl, .mn-cover-poster p:not(.mn-outline-text)) {
   --ink0: url(#mn-ink-m0); --ink1: url(#mn-ink-m1); --ink2: url(#mn-ink-m2);
