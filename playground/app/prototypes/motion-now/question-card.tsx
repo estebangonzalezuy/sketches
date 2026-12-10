@@ -36,7 +36,7 @@ export function QuestionCard({ q, index, total, className = "" }: { q: Question;
           A scale from 1 to 5: 1 is {q.scale[0].toLowerCase()}, 5 is {q.scale[1].toLowerCase()}.
         </p>
       )}
-      <div className="flex items-end gap-2.5">
+      <div className="flex items-center gap-5 sm:gap-6">
         <span className="mn-number relative px-1">
           <CountUp value={top.pct} run={active} suffix="%" />
           <Handles />

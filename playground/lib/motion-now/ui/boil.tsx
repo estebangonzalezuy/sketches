@@ -43,7 +43,7 @@ export function BoilFilters() {
         {INK.flatMap((k) =>
           [0, 1, 2].map((i) => (
             <filter key={k.id + i} id={`${k.id}${i}`} x="-6%" y="-10%" width="112%" height="120%" colorInterpolationFilters="sRGB">
-              <feMorphology in="SourceGraphic" operator="dilate" radius={k.dilate} result="fat" />
+              <feMorphology in="SourceGraphic" operator={k.dilate < 0 ? "erode" : "dilate"} radius={Math.abs(k.dilate)} result="fat" />
               <feTurbulence type="fractalNoise" baseFrequency={0.012} numOctaves={1} seed={i * 11 + 5} result="slow" />
               <feDisplacementMap in="fat" in2="slow" scale={k.wobble} xChannelSelector="R" yChannelSelector="G" result="bent" />
               <feTurbulence type="fractalNoise" baseFrequency={k.edge} numOctaves={2} seed={i * 13 + 2} result="grain" />

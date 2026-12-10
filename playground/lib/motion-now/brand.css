@@ -109,8 +109,8 @@
 .mn-display-l { font-weight: 700; font-size: clamp(3.5rem, 11vw, 10rem); line-height: 0.82; letter-spacing: -0.05em; }
 .mn-number { font-weight: 400; font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 0.85; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .mn-headline { font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1; letter-spacing: -0.03em; }
-/* The top answer beside its number: second in rank after the number, bottom-aligned to it. */
-.mn-answer { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 0.95; letter-spacing: -0.015em; padding-bottom: 0.1em; }
+/* The top answer beside its number: second in rank after the number, centred on it. */
+.mn-answer { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 0.95; letter-spacing: -0.015em; }
 .mn-body { font-family: "MN Lora", Georgia, serif; font-weight: 400; font-size: 1.0625rem; line-height: 1.35; }
 .mn-label {
   font-weight: 600;
@@ -167,9 +167,6 @@
   33.333% { filter: url(#mn-boil-s1); }
   66.667% { filter: url(#mn-boil-s2); }
 }
-/* A block painted by pointing at the cover: it fills from the bottom-left, on the 12 fps clock. */
-@keyframes mn-paint { from { transform: scaleY(0); } to { transform: none; } }
-.mn-paint { transform-box: fill-box; transform-origin: left bottom; animation: mn-paint 300ms var(--mn-f300) both; }
 /* The ink set (l / m / s) comes from --ink0…2 on each element, so one animation serves all. */
 @keyframes mn-ink {
   0% { filter: var(--ink0); }
@@ -189,8 +186,10 @@
 .mn-root :is(.mn-display-xl, .mn-cover-poster p:not(.mn-outline-text)) {
   --ink0: url(#mn-ink-m0); --ink1: url(#mn-ink-m1); --ink2: url(#mn-ink-m2);
 }
+/* Regular-weight headlines and numbers take the thin sets (eroded before pixelating). */
+.mn-root :is(.mn-headline, .mn-number) { --ink0: url(#mn-ink-ts0); --ink1: url(#mn-ink-ts1); --ink2: url(#mn-ink-ts2); }
 @media (min-width: 1024px) {
-  .mn-root .mn-number { --ink0: url(#mn-ink-m0); --ink1: url(#mn-ink-m1); --ink2: url(#mn-ink-m2); }
+  .mn-root .mn-number { --ink0: url(#mn-ink-tm0); --ink1: url(#mn-ink-tm1); --ink2: url(#mn-ink-tm2); }
   .mn-root :is(.mn-display-xl, .mn-display-l, .mn-cover-poster p:not(.mn-outline-text)) {
     --ink0: url(#mn-ink-l0); --ink1: url(#mn-ink-l1); --ink2: url(#mn-ink-l2);
   }

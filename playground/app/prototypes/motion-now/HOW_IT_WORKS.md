@@ -65,8 +65,8 @@ runs the same validation.
   are full-bleed pieces.
 - **Cover**: its block layout comes from a seed picked once per load in the browser
   (`ui/use-random-seed.ts`; the server renders a fixed seed, so hydration matches). Pointing
-  at or tapping a block paints it, repaints it or clears it (`repaint` in `poster-layout.ts`,
-  `interactive` on `Poster`).
+  at or tapping a cell of the module grid paints it, repaints it or clears it, instantly
+  (`ui/use-cell-paint.tsx`, `repaint` in `poster-layout.ts`, `interactive` on `Poster`).
 - **Contents posters** glide to their chapter (`ui/scroll-to.ts`, smooth scroll, instant under
   reduced motion) and keep the hash in the address bar.
 - **Sticky index** (`chapter-nav.tsx`): on phones, a bar of 44 px chapter numbers (current one
