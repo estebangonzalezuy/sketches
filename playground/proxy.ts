@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { gateEnabled, isValidSession, SESSION_COOKIE } from "@/lib/auth";
 import publicSlugs from "@/lib/generated/public-slugs.json";
+import { SHORT_LINKS } from "@/lib/short-links";
 
 /**
  * Optional password gate for the whole site. Off unless PLAYGROUND_PASSWORD is set
@@ -13,6 +14,7 @@ import publicSlugs from "@/lib/generated/public-slugs.json";
  *   /api/<slug>/*                 API routes of public prototypes
  *   /prototype-assets/<slug>/*    static files of public prototypes
  *   /shared/*                     static files several prototypes share (fonts…); nothing private
+ *   /<alias>                      short links of public prototypes (lib/short-links.ts)
  *
  * For a non-public slug those paths answer 404, never a login redirect, so private
  * names do not leak.
@@ -33,6 +35,9 @@ export async function proxy(request: NextRequest) {
   // shared static assets (OFL fonts used by several prototypes): public prototypes need them too
   if (first === "shared") return NextResponse.next();
   const slug = (second ?? "").replace(/\.[a-z0-9]+$/i, "");
+  if (!second && first in SHORT_LINKS) {
+    return PUBLIC.has(SHORT_LINKS[first]) ? NextResponse.next() : notFound();
+  }
   if (first === "p" || first === "og") {
     return PUBLIC.has(slug) ? NextResponse.next() : notFound();
   }
