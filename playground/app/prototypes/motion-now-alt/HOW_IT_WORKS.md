@@ -3,6 +3,13 @@
 A copy of `motion-now` to try micro-interactions; the original stays as it is. Shared code
 (`lib/motion-now`) is the same; only this folder differs.
 
+## Where it lives
+
+Public: served without login at `/p/motion-now-alt` and the short link `/motionnow`
+(`lib/short-links.ts`). themotionsocial.club/motionnow shows it too: the club site
+(repo `tmsc`) rewrites `/motionnow`, `/playground-static/*` (the playground's asset prefix)
+and `/shared/fonts/mb/*` to the playground, so the address stays on the club's domain.
+
 ## Micro-interactions (ALT only)
 
 All in `alt.css`, stepped on the 12 fps clock. On touch, a tap on a card or a chapter title

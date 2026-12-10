@@ -64,7 +64,7 @@ playground/
   `/prototype-assets/<slug>/*`. Unknown or private slugs on those paths return 404, never a
   login redirect, so private names don't leak. `/p/<slug>` with og:image and og:video is
   the share link for a public prototype, gate or not. A public prototype can also get a short
-  root path (`/motionnow` → `/p/motion-now`) in `lib/short-links.ts`, e.g. for a custom domain.
+  root path (`/motionnow` → `/p/motion-now-alt`) in `lib/short-links.ts`, e.g. for a custom domain.
 - **Gallery** is built at build time from metadata, sorted by `updatedAt`. Cards show
   static thumbnails (light and dark, switched by CSS). Never embed live iframes.
 - **Next.js 16 is newer than your training data.** `middleware.ts` is now `proxy.ts`;
@@ -406,3 +406,6 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - To pixelate an edge in an SVG filter (chunky stepped type), sample the shape on a grid: `feFlood` a
   1×1 dot, crop it to one cell with `feOffset width/height`, `feTile` it, `feComposite in` with the shape,
   then `feMorphology dilate` by half a cell. A light blur + steep alpha threshold rounds the steps.
+- A rewrite keeps the browser's URL, so `usePathname()` on a rewritten page (`/motionnow` → `/p/<slug>`)
+  is the short path on the client and the target on the server: anything derived from it mismatches
+  and breaks hydration (React #418). Resolve aliases (`lib/short-links.ts`) before using the path.

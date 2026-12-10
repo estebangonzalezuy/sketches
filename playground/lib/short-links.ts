@@ -4,5 +4,5 @@
  * prototypes belong here; the proxy lets these paths through without login.
  */
 export const SHORT_LINKS: Record<string, string> = {
-  motionnow: "motion-now",
+  motionnow: "motion-now-alt",
 };
