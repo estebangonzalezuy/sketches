@@ -5,7 +5,7 @@ one brand. `survey.json` is generated from the Tally export with
 `npm run motion-now:survey -- <csv>` (`tally.ts` counts, `survey-plan.ts` maps columns).
 
 - `survey.json`, `types.ts`, `survey.ts` (validation, shares), `data.ts` (parsed survey),
-  `tally.ts` + `survey-plan.ts` (Tally CSV → survey.json).
+  `tally.ts` + `survey-plan.ts` + `money.ts` (Tally CSV → survey.json).
 - Pure logic, tested in `survey.test.ts`:
   - `pixel-charts.ts`: the charts, on a grid of cells. `ridges` (one answer: layers stacked
     from the bottom, wavy, area by share), `bars` (ranges and scales: stepped columns,

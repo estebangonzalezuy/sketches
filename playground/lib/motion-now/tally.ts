@@ -1,3 +1,4 @@
+import { convertBand, moneyNote, topCurrency, type Band } from "./money";
 import type { Chapter, ChartKind, Meta, Option, PairName, Question, Survey } from "./types";
 
 /** One Tally export row: column title → cell text. */
@@ -46,29 +47,20 @@ export type Spec = {
   /** Only rows that pass count (e.g. a follow-up shown to some). */
   where?: (r: Row) => boolean;
   /**
-   * Money questions: the column holding each answer's currency. Only the currency most
-   * respondents picked (of EUR, USD, GBP) is counted, and the question says so.
+   * Money questions: the column holding each answer's currency and the ranges with their
+   * bounds. Answers are put in the currency most respondents picked (see money.ts).
    */
-  currency?: string;
+  money?: { currency: string; bands: Band[] };
   /** Maps a raw cell to an export value before counting (e.g. numbers → bands). */
   bin?: (cell: string) => string;
 };
 
 export type ChapterSpec = { id: string; title: string; pair: PairName; questions: Spec[] };
 
-export const CURRENCIES = ["EUR", "USD", "GBP"];
-
-/** The currency most respondents picked in `column` (ties: the first in CURRENCIES). */
-export function topCurrency(rows: Row[], column: string): string {
-  const n = CURRENCIES.map((c) => rows.filter((r) => (r[column] ?? "").trim() === c).length);
-  return CURRENCIES[n.indexOf(Math.max(...n))];
-}
-
 function count(rows: Row[], s: Spec, id: string): Question {
-  const ccy = s.currency ? topCurrency(rows, s.currency) : null;
-  const pool = rows.filter((r) => (s.where ? s.where(r) : true) && (!ccy || (r[s.currency as string] ?? "").trim() === ccy));
-  const others = CURRENCIES.filter((c) => c !== ccy).join(" and ");
-  const note = ccy ? `In ${ccy}, the currency most people chose, used as the general reference. Answers in ${others} aren't counted here.` : null;
+  const to = s.money ? topCurrency(rows, s.money.currency) : null;
+  const pool = rows.filter((r) => (s.where ? s.where(r) : true));
+  const note = to ? moneyNote(to) : null;
   const opts = s.options.map((o) => (Array.isArray(o) ? { keys: [o[0]].flat(), label: o[1] } : { keys: [o], label: o }));
   let n = 0;
   const value = opts.map(() => 0);
@@ -80,7 +72,8 @@ function count(rows: Row[], s: Spec, id: string): Question {
       hit.forEach((h, i) => h && value[i]++);
     } else {
       const raw = (r[s.column] ?? "").trim();
-      const cell = raw && s.bin ? s.bin(raw) : raw;
+      const binned = raw && s.bin ? s.bin(raw) : raw;
+      const cell = s.money && to ? convertBand(binned, (r[s.money.currency] ?? "").trim(), to, s.money.bands) : binned;
       const at = opts.findIndex((o) => o.keys.includes(cell));
       if (at < 0) continue;
       n++;

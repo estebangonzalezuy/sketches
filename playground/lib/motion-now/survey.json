@@ -266,32 +266,32 @@
           "id": "q09",
           "text": "What's your usual day rate?",
           "chart": "columns",
-          "n": 39,
-          "note": "In EUR, the currency most people chose, used as the general reference. Answers in USD and GBP aren't counted here.",
+          "n": 75,
+          "note": "In EUR, the currency most people chose. Answers in USD and GBP are converted (1 USD = 0.86 EUR, 1 GBP = 1.15 EUR) by the middle of their range.",
           "options": [
             {
               "label": "< 150",
-              "value": 3
+              "value": 7
             },
             {
               "label": "150–249",
-              "value": 5
+              "value": 11
             },
             {
               "label": "250–349",
-              "value": 6
+              "value": 11
             },
             {
               "label": "350–449",
-              "value": 6
+              "value": 8
             },
             {
               "label": "450–549",
-              "value": 7
+              "value": 17
             },
             {
               "label": "550–699",
-              "value": 7
+              "value": 16
             },
             {
               "label": "700+",
@@ -303,32 +303,32 @@
           "id": "q10",
           "text": "What's your gross annual salary?",
           "chart": "columns",
-          "n": 31,
-          "note": "In EUR, the currency most people chose, used as the general reference. Answers in USD and GBP aren't counted here.",
+          "n": 53,
+          "note": "In EUR, the currency most people chose. Answers in USD and GBP are converted (1 USD = 0.86 EUR, 1 GBP = 1.15 EUR) by the middle of their range.",
           "options": [
             {
               "label": "< 25k",
-              "value": 4
+              "value": 8
             },
             {
               "label": "25–40k",
-              "value": 11
+              "value": 15
             },
             {
               "label": "40–55k",
-              "value": 5
+              "value": 12
             },
             {
               "label": "55–70k",
-              "value": 5
+              "value": 9
             },
             {
               "label": "70–90k",
-              "value": 4
+              "value": 5
             },
             {
               "label": "90k+",
-              "value": 2
+              "value": 4
             }
           ]
         },

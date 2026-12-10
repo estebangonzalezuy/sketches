@@ -40,9 +40,10 @@ personal fields leave the CSV; never commit the CSV). `lib/motion-now/survey-pla
 which export columns become which chapter, question, chart and labels:
 
 - multi-select questions count the export's `<question> (<option>)` true/false columns;
-- day rate and salary count only the currency most respondents picked (of EUR, USD and GBP;
-  `topCurrency` in `tally.ts`, re-picked on every export), and the card says so under the
-  question (`note`);
+- day rate and salary are put in the currency most respondents picked (`topCurrency` in
+  `money.ts`, re-picked on every export): USD and GBP answers are converted at fixed rates
+  (`EUR_PER`) by the middle of their range and re-banded; "Other" is not counted. The card
+  states the currency and rates under the question (`note`);
 - billed days are banded (0–5 … 21+); "How often?" counts only people who use AI;
 - `respondents` is the row count, `cities` the distinct cities named (aliases in the plan),
   `fieldwork` the months between the first and last submission.
@@ -141,7 +142,7 @@ Shared code lives in `lib/motion-now/` (see its README):
 | --- | --- |
 | `survey.json`, `types.ts`, `survey.ts`, `data.ts` | Survey counts, validation, percentages |
 | `frames.ts` | Pure: the 12 fps clock, stepped CSS easing curves |
-| `tally.ts`, `survey-plan.ts` | Pure: CSV parsing and counting; which export columns make the report |
+| `tally.ts`, `survey-plan.ts`, `money.ts` | Pure: CSV parsing and counting; which export columns make the report; currency conversion of the money ranges |
 | `pixel-charts.ts` | Pure: ridges, bars, wave on a grid of cells |
 | `kv-motif.ts`, `kv-outline.ts`, `kv-scene.ts` | Pure: motif shapes, outlines with anchors, build timeline, scene layout |
 | `kv-construct.ts`, `kv-paint.ts` | Canvas: construct marks, pixel blocks with palette snap, crisp motif |

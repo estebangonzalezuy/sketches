@@ -1,3 +1,4 @@
+import type { Band } from "./money";
 import type { ChapterSpec } from "./tally";
 
 /**
@@ -17,6 +18,9 @@ function dayBand(cell: string): string {
   if (d <= 20) return "16–20";
   return "21+";
 }
+
+const DAY_RATE: Band[] = [["Under 150", 0, 150], ["150–249", 150, 250], ["250–349", 250, 350], ["350–449", 350, 450], ["450–549", 450, 550], ["550–699", 550, 700], ["700+", 700, Infinity]];
+const SALARY: Band[] = [["Under 25,000", 0, 25000], ["25,000–39,999", 25000, 40000], ["40,000–54,999", 40000, 55000], ["55,000–69,999", 55000, 70000], ["70,000–89,999", 70000, 90000], ["90,000–119,999", 90000, 120000], ["120,000+", 120000, Infinity]];
 
 const GOT_WORK = "How did you get your last three projects, or your current job?";
 const TOOLS = "Which tools do you use most?";
@@ -49,8 +53,8 @@ export const PLAN: ChapterSpec[] = [
     title: "Money",
     pair: "sun",
     questions: [
-      { text: "What's your usual day rate?", chart: "columns", column: "What's your usual day rate?", currency: "Currency", options: [["Under 150", "< 150"], "150–249", "250–349", "350–449", "450–549", "550–699", "700+"] },
-      { text: "What's your gross annual salary?", chart: "columns", column: "What's your gross annual salary?", currency: "Currency (2)", options: [["Under 25,000", "< 25k"], ["25,000–39,999", "25–40k"], ["40,000–54,999", "40–55k"], ["55,000–69,999", "55–70k"], ["70,000–89,999", "70–90k"], [["90,000–119,999", "120,000+"], "90k+"]] },
+      { text: "What's your usual day rate?", chart: "columns", column: "What's your usual day rate?", money: { currency: "Currency", bands: DAY_RATE }, options: [["Under 150", "< 150"], "150–249", "250–349", "350–449", "450–549", "550–699", "700+"] },
+      { text: "What's your gross annual salary?", chart: "columns", column: "What's your gross annual salary?", money: { currency: "Currency (2)", bands: SALARY }, options: [["Under 25,000", "< 25k"], ["25,000–39,999", "25–40k"], ["40,000–54,999", "40–55k"], ["55,000–69,999", "55–70k"], ["70,000–89,999", "70–90k"], [["90,000–119,999", "120,000+"], "90k+"]] },
       { text: "In the past year, did your rate or salary…", chart: "waffle", column: "In the past year, did your rate or salary…", options: ["Go up", "Stay the same", "Go down"] },
       { text: "Have your clients' motion budgets…", chart: "waffle", column: "Have your clients' motion budgets…", options: ["Gone up", "Stayed the same", "Gone down"] },
     ],
