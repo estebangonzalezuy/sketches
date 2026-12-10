@@ -14,6 +14,8 @@ const INK = [
   { id: "mn-ink-l", dilate: 0, wobble: 0, edge: 0.06, rough: 1.5, px: 6, round: 2 },
   { id: "mn-ink-m", dilate: 0, wobble: 0, edge: 0.08, rough: 1, px: 4, round: 1.4 },
   { id: "mn-ink-s", dilate: 0, wobble: 0, edge: 0.1, rough: 0.5, px: 2, round: 0.6 },
+  // small labels set in bold: a finer pixel than `s`
+  { id: "mn-ink-xs", dilate: 0, wobble: 0, edge: 0.1, rough: 0.4, px: 1.4, round: 0.5 },
 ];
 
 /** Grid shift per seed, as fractions of a block: a different pixel phase on every frame. */

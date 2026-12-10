@@ -15,6 +15,7 @@ const SIZE = 120;
 /** The construction steps at 12 frames per second, like hand-made stop motion. */
 const FPS = 12;
 const NONE: string[][] = [];
+const TURN_MS = 700;
 type El = { box: Box; strokes: Stroke[]; block: number | null; note?: string[] };
 
 /**
@@ -23,8 +24,9 @@ type El = { box: Box; strokes: Stroke[]; block: number | null; note?: string[] }
  * drawing on with anchors and handles (in 12 fps steps), then snaps in while the marks fade:
  * blocks as pixels, the motif crisp. Then the motif turns slowly. Blocks are coloured by the answer shares. Leans toward the pointer,
  * or with `cells`: pointing at (or tapping) a module cell paints, repaints or clears it instead.
+ * With `turn`, a click or tap turns the motif a further 30°, eased in and out.
  */
-export function KvPixel({ pcts, seed, kind, notes = NONE, cells = false, className = "" }: { pcts: number[]; seed: number; kind: MotifKind; notes?: string[][]; cells?: boolean; className?: string }) {
+export function KvPixel({ pcts, seed, kind, notes = NONE, cells = false, turn = false, className = "" }: { pcts: number[]; seed: number; kind: MotifKind; notes?: string[][]; cells?: boolean; turn?: boolean; className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
   const pix = useRef<HTMLCanvasElement>(null);
   const vec = useRef<HTMLCanvasElement>(null);
@@ -33,10 +35,10 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, cells = false, classNa
   useTilt(wrap, 10, !cells);
 
   // props arrive as fresh arrays from the server; restart only when their content changes
-  const sig = JSON.stringify([pcts, seed, kind, notes, cells]);
+  const sig = JSON.stringify([pcts, seed, kind, notes, cells, turn]);
 
   useEffect(() => {
-    const [pcts, seed, kind, notes, cells] = JSON.parse(sig) as [number[], number, MotifKind, string[][], boolean];
+    const [pcts, seed, kind, notes, cells, turn] = JSON.parse(sig) as [number[], number, MotifKind, string[][], boolean, boolean];
     const el = wrap.current;
     const pc = pix.current?.getContext("2d", { willReadFrequently: true });
     const oc = over.current?.getContext("2d");
@@ -60,6 +62,9 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, cells = false, classNa
     // painted cells (module grid): "x,y" → tone index, or null for cleared to the paper
     const painted = new Map<string, number | null>();
     let built = false;
+    // `turn`: whole 30° steps done, and when the current one started (ms, 0 = none running)
+    let turns = 0;
+    let turnAt = 0;
 
     let raf = 0;
     let visible = false;
@@ -74,7 +79,12 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, cells = false, classNa
       const t = Math.floor(elapsed * FPS) / FPS;
       const ks = els.map((_, i) => progress(t, tl.starts[i], tl.durs[i]));
       const after = Math.max(0, t - tl.total);
-      const spin = reduced ? 0 : 0.12 * (after - (1 - Math.exp(-after)));
+      // the turn steps at 12 fps like everything else
+      const u0 = turnAt ? Math.min(1, (Math.floor(((now - turnAt) / 1000) * FPS) / FPS) * (1000 / TURN_MS)) : 0;
+      const eased = u0 < 0.5 ? 4 * u0 ** 3 : 1 - (-2 * u0 + 2) ** 3 / 2;
+      if (u0 === 1) { turns++; turnAt = 0; }
+      const kick = ((turns + (turnAt ? eased : 0)) * Math.PI) / 6;
+      const spin = (reduced ? 0 : 0.12 * (after - (1 - Math.exp(-after)))) + kick;
       const state = {
         lines: Math.min(1, t / 1.4),
         blocks: sc.blocks.map((_, i) => {
@@ -136,6 +146,14 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, cells = false, classNa
       el.addEventListener("pointermove", poke);
       el.addEventListener("pointerdown", poke);
     }
+    const twist = () => {
+      if (!built) return;
+      if (turnAt) turns++; // a click mid-turn finishes the last one and starts the next
+      if (reduced) { turns++; frame(performance.now()); return; }
+      turnAt = performance.now();
+      if (!visible) frame(turnAt);
+    };
+    if (turn) el.addEventListener("click", twist);
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(el);
@@ -152,6 +170,7 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, cells = false, classNa
       cancelAnimationFrame(raf);
       el.removeEventListener("pointermove", poke);
       el.removeEventListener("pointerdown", poke);
+      el.removeEventListener("click", twist);
       io.disconnect();
       ro.disconnect();
     };

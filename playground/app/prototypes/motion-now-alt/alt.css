@@ -55,3 +55,6 @@
 /* The chapter rail sticks under the prototype bar, or at the top where there is none (/motionnow). */
 :root { --mn-bar-h: 0px; }
 :root:has([data-prototype-bar]) { --mn-bar-h: calc(3rem + env(safe-area-inset-top)); }
+
+/* Colophon: bold with a finer pixel ink than the titles (specific enough to beat the title rule in brand.css, whose :is() list carries 0,3,1). */
+.mn-root.mn-alt .mn-label.mn-boil.mn-colophon { --ink0: url(#mn-ink-xs0); --ink1: url(#mn-ink-xs1); --ink2: url(#mn-ink-xs2); }
