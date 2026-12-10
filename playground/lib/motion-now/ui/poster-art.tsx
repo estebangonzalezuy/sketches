@@ -1,3 +1,4 @@
+import { frameDelay } from "../frames";
 import { FlowerMarks } from "./flower";
 import { posterBlocks, toneBlocks } from "../poster-layout";
 import { tone } from "./tone";
@@ -35,7 +36,7 @@ export function PosterArt({ cols, rows, seed, flower, active, wire = false, dens
               height={b.h}
               fill={tones && tones[i] !== null ? tone(tones[i] as number) : FILL[b.fill]}
               className="transition-transform duration-700"
-              style={{ transformBox: "fill-box", transformOrigin: "left bottom", transform: active ? "none" : "scaleY(0)", transitionDelay: `${150 + b.t * 800}ms` }}
+              style={{ transformBox: "fill-box", transformOrigin: "left bottom", transform: active ? "none" : "scaleY(0)", transitionDelay: `${frameDelay(150 + b.t * 800)}ms` }}
             />
           ) : null,
         )}

@@ -2,11 +2,11 @@
 
 import { useMemo, useRef, type PointerEvent } from "react";
 import { columns, INK, type PixelGrid } from "../pixel-charts";
+import { frameDelay } from "../frames";
 import { tone } from "./tone";
 import { useInView } from "./use-in-view";
 
 const HAIR = { vectorEffect: "non-scaling-stroke" } as const;
-const EASE = "var(--ease-out-smooth)";
 
 /**
  * A chart straight on the section: a faint grid of cells and the answers painted as cells.
@@ -66,7 +66,7 @@ export function PixelSheet({
             transformBox: "view-box",
             transformOrigin: `${x + 0.5}px ${originY + 0.5}px`,
             transform: active ? "scaleY(1)" : "scaleY(0)",
-            transition: `transform 900ms ${EASE} ${x * 22}ms`,
+            transition: `transform 900ms var(--mn-f900) ${frameDelay(x * 22)}ms`,
           }}
         >
           {stack.map((s) => (
@@ -77,7 +77,7 @@ export function PixelSheet({
               width={1.02}
               height={s.h + 0.02}
               fill={s.c === INK ? "var(--mn-fg)" : tone(s.c)}
-              style={{ opacity: focus === null || s.c === focus || s.c === INK ? 1 : 0.22, transition: `opacity 350ms ${EASE}` }}
+              style={{ opacity: focus === null || s.c === focus || s.c === INK ? 1 : 0.22, transition: "opacity 350ms var(--mn-f350)" }}
             />
           ))}
         </g>

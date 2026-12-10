@@ -36,7 +36,7 @@ export function Poster({ cols, rows, seed, title, titleSize, flower, compact = f
       <p
         aria-hidden
         className={`absolute leading-[0.8] font-bold tracking-[-0.05em] transition-opacity duration-700 ${wire ? "mn-outline-text" : ""}`}
-        style={{ left: unit(1.4, cols), top: unit(1.5, rows), fontSize: `${titleSize}cqw`, opacity: active ? 1 : 0, transitionDelay: "200ms" }}
+        style={{ left: unit(1.4, cols), top: unit(1.5, rows), fontSize: `${titleSize}cqw`, opacity: active ? 1 : 0, transitionDelay: "167ms" }}
       >
         {title.map((t, i) => (
           <span key={t} className="block" style={{ paddingLeft: i === title.length - 1 && i > 0 ? "0.9em" : 0 }}>

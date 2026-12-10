@@ -18,6 +18,8 @@ one brand. `survey.json` is generated from the Tally export with
 - `brand.css`: fonts (Archivo Narrow and Lora only), palette pairs, answer tones
   (`--mn-t0…6`), answer colours per section (never the section's field colour), a motif accent per pair
   (`--mn-bla`), blueprint grid (8 %), type (letter spacing −0.05em everywhere).
+- `frames.ts`: the 12 fps clock (stepped `--mn-f*` curves in brand.css, kept in sync by
+  `frames.test.ts`). `ui/boil.tsx`: the boil filters (marker look) used by brand.css.
 - `ui/`: `PixelChart` (+ `PixelSheet`: grid on the section colour, columns grow, focus by
   pointer), `KvPixel` (construct illustration, + `use-tilt`, `read-inks`), `Legend` (focusable rows),
   poster, line flower, print marks, count-up and in-view hooks.

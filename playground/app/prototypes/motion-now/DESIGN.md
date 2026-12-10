@@ -63,17 +63,13 @@ rearranging motion lives on inside each chart.
 
 ## Palette (from the moodboard)
 
-Pairs: a field colour, a type colour and an accent. Blue and green never meet, so there are
-no green pairs.
+Pairs: three field colours, always black type (from the "What the tech!" marker reference).
 
 | Pair | Field | Type | Accent | Used for |
 | --- | --- | --- | --- | --- |
-| cream | #F3EDDB | #0C0C0C | #4B4BF0 | Cover, cards, footnote |
-| lilac | #D6A6DD | #3D3DE6 | #3D3DE6 | 01 Who we are |
-| orange | #FF6B2C | #0C0C0C | #0C0C0C | 02 How we work |
-| yellow | #FFF01F | #2E3192 | #2E3192 | 03 Money |
-| maroon | #7B1F24 | #FFFFFF | #5B5BF6 | 04 Tools & AI |
-| salmon | #F58F73 | #4A1216 | #7B1F24 | 05 What comes next |
+| red | #EF5B32 | #0C0C0C | #0C0C0C | 01 Who we are, 04 Tools & AI |
+| sky | #BFE6F2 | #0C0C0C | #4B4BF0 | Contents band, 02 How we work, 05 What comes next |
+| sun | #FFD94B | #0C0C0C | #0C0C0C | Cover, 03 Money, footnote |
 
 Answer tones (option 1…7): #4B4BF0, #FF6B2C, #CC84FC, #7B1F24, #F58F73, #0C0C0C, #FFF01F.
 
@@ -82,8 +78,7 @@ Answer tones (option 1…7): #4B4BF0, #FF6B2C, #CC84FC, #7B1F24, #F58F73, #0C0C0
 Every chart sits straight on its section's colour: no frame, no paper card. A faint grid of
 cells (36 × 26, hairlines in the section's type colour at 14 %) and the answers painted as
 cells. Each section has its own seven answer colours that never include its field colour
-(cream: #4B4BF0, #FF6B2C, #CC84FC, #7B1F24, #F58F73, #0C0C0C, #FFF01F; the others in
-`brand.css`). Cards are separated by a hairline rule in the type colour.
+(per pair in `brand.css`). Cards are separated by a hairline rule in the type colour.
 
 - **Ridges** (one answer allowed): layers stacked from the bottom in option order, each with
   a wavy thickness; its area on the sheet is its share. Key underneath.
@@ -114,6 +109,18 @@ canvas at device resolution, and the marks on another. A chapter builds in about
 colours are the section's answer tones (never its field colour) and block sizes follow the
 first question's answer shares. After building, the motif keeps turning slowly and the
 picture leans toward the pointer. Under reduced motion only the finished picture shows.
+
+## Motion at 12 fps, with a boil
+
+Everything moves at 12 frames per second, like hand-made stop motion (`lib/motion-now/frames.ts`):
+CSS transitions use stepped ease-out curves (`--mn-f150 … --mn-f900`, `linear()` with held
+values), staggered delays snap to whole frames, the marquee and spins use `steps()`, and JS
+loops (count-up, tilt, illustrations) quantize their time.
+
+Type, charts, posters and illustrations share a marker look: an SVG turbulence displacement
+(`ui/boil.tsx`) roughens every edge, and its seed changes every frame (three seeds at 12 fps),
+so lines boil like re-traced drawings. Display type boils stronger (4 px) than text, charts and
+art (2 px). Under reduced motion it stops on one seed: rough, still.
 
 ## Index
 

@@ -9,7 +9,7 @@ import { PixelChart } from "@/lib/motion-now/ui/pixel-chart";
 import { useInView } from "@/lib/motion-now/ui/use-in-view";
 
 /**
- * One survey question as a cream sheet in the bento grid: label slug, the question as
+ * One survey question as a sheet on the section colour in the bento grid: label slug, the question as
  * asked, the lead answer counting up (with selection handles), and the pixel chart,
  * one colour per answer.
  */

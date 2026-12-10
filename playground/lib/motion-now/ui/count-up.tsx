@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatNumber } from "../survey";
+import { onFrame } from "../frames";
 import { useReducedMotion } from "./use-reduced-motion";
 
 const DURATION = 1400;
@@ -16,7 +17,7 @@ export function CountUp({ value, run, suffix = "" }: { value: number; run: boole
     let frame = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / DURATION);
+      const p = Math.min(1, onFrame(now - t0) / DURATION); // 12 fps steps
       setShown(value * (1 - Math.pow(1 - p, 4)));
       if (p < 1) frame = requestAnimationFrame(tick);
     };

@@ -27,7 +27,7 @@ export const PLAN: ChapterSpec[] = [
   {
     id: "who",
     title: "Who we are",
-    pair: "lilac",
+    pair: "red",
     questions: [
       { text: "What's your main role?", chart: "waffle", column: "What's your main role?", options: ["Motion designer", ["Director or AD", "Director / AD"], "3D artist", "Studio owner", [["Animator", "Student"], "Other"]] },
       { text: "How many years have you been working in motion?", chart: "columns", column: "How many years have you been working in motion?", options: ["0–2", "3–7", "8–15", "15+"] },
@@ -38,7 +38,7 @@ export const PLAN: ChapterSpec[] = [
   {
     id: "work",
     title: "How we work",
-    pair: "orange",
+    pair: "sky",
     questions: [
       { text: "How do you work today?", chart: "waffle", column: "How do you work today?", options: ["Freelance", "At a studio", ["In-house at a brand", "In-house"], "Mixed"] },
       { text: "How did you get your last three projects, or your current job?", chart: "rows", column: GOT_WORK, multi: true, options: ["Network or referrals", "LinkedIn", ["A studio or agency reached out", "A studio reached out"], ["Instagram or another social network", "Social media"], "Cold outreach", "Job applications", "Website or portfolio", "Recruiter", ["Platforms (Malt or others)", "Platforms"]] },
@@ -49,7 +49,7 @@ export const PLAN: ChapterSpec[] = [
   {
     id: "money",
     title: "Money",
-    pair: "yellow",
+    pair: "sun",
     questions: [
       { text: "What's your usual day rate? (EUR, USD or GBP)", chart: "columns", column: "What's your usual day rate?", where: RATE_CCY, options: [["Under 150", "< 150"], "150–249", "250–349", "350–449", "450–549", "550–699", "700+"] },
       { text: "What's your gross annual salary? (EUR, USD or GBP)", chart: "columns", column: "What's your gross annual salary?", where: SALARY_CCY, options: [["Under 25,000", "< 25k"], ["25,000–39,999", "25–40k"], ["40,000–54,999", "40–55k"], ["55,000–69,999", "55–70k"], ["70,000–89,999", "70–90k"], [["90,000–119,999", "120,000+"], "90k+"]] },
@@ -60,7 +60,7 @@ export const PLAN: ChapterSpec[] = [
   {
     id: "tools",
     title: "Tools & AI",
-    pair: "maroon",
+    pair: "red",
     questions: [
       { text: "Which tools do you use most?", chart: "rows", column: TOOLS, multi: true, options: ["After Effects", "Figma", "AI tools", "Cavalry", "Cinema 4D", "Blender", "Rive", "Unreal", "Other"] },
       { text: "How often do you use AI in your work?", chart: "waffle", column: "How often?", where: (r) => r["Do you use AI in your work?"] === "Yes", options: ["Every day", "Several times a week", "About once a week", "Now and then"] },
@@ -71,7 +71,7 @@ export const PLAN: ChapterSpec[] = [
   {
     id: "next",
     title: "What comes next",
-    pair: "salmon",
+    pair: "sky",
     questions: [
       { text: "Over the next 3 to 5 years, the craft of motion will be…", chart: "waffle", column: "Over the next 3 to 5 years, the craft of motion will be…", options: [["Growing: more demand and more room for craft", "Growing"], ["Stable: similar to today", "Stable"], ["Challenged: under pressure, but it will adapt", "Challenged"], ["Shrinking: less work for motion designers", "Shrinking"]] },
       { text: "How do you see the next 6 months of work?", chart: "columns", column: "How do you see the next 6 months of work?", scale: ["Worse", "Better"], options: ["1", "2", "3", "4", "5"] },

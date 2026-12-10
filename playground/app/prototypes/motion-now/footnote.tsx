@@ -19,7 +19,7 @@ export function Footnote({ meta, questions }: { meta: Meta; questions: number })
     ["Published by", meta.publisher],
   ];
   return (
-    <section id={FOOTNOTE_ID} aria-labelledby="mn-footnote-title" className="mn-pair-cream mn-blueprint relative scroll-mt-28 px-4 pt-10 pb-16 sm:px-8 lg:scroll-mt-12 lg:px-10 lg:pt-14 lg:pb-24">
+    <section id={FOOTNOTE_ID} aria-labelledby="mn-footnote-title" className="mn-pair-sun mn-blueprint relative scroll-mt-28 px-4 pt-10 pb-16 sm:px-8 lg:scroll-mt-12 lg:px-10 lg:pt-14 lg:pb-24">
       <div className="grid items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <p aria-hidden className="text-[clamp(9rem,26vw,20rem)] leading-[0.62] font-bold">*</p>

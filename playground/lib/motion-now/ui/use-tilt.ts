@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import { FRAME_MS } from "../frames";
 import { useReducedMotion } from "./use-reduced-motion";
 
 /**
- * Leans an element toward the pointer in 3D, eased: writes the transform straight to the
+ * Leans an element toward the pointer in 3D, eased and stepped at 12 fps: writes the transform straight to the
  * element (no re-render). Touch: a tap gives a short lean toward the finger. Off under
  * reduced motion.
  */
@@ -13,8 +14,12 @@ export function useTilt(ref: RefObject<HTMLElement | null>, max = 10) {
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced) return;
-    el.style.transition = "transform 700ms var(--ease-out-smooth)";
+    el.style.transition = "transform 700ms var(--mn-f700)";
+    let last = 0;
     const lean = (e: PointerEvent) => {
+      // a new lean at most once a frame (12 fps)
+      if (e.timeStamp - last < FRAME_MS) return;
+      last = e.timeStamp;
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;

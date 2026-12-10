@@ -15,7 +15,7 @@
       "id": "who",
       "number": "01",
       "title": "Who we are",
-      "pair": "lilac",
+      "pair": "red",
       "questions": [
         {
           "id": "q01",
@@ -131,7 +131,7 @@
       "id": "work",
       "number": "02",
       "title": "How we work",
-      "pair": "orange",
+      "pair": "sky",
       "questions": [
         {
           "id": "q05",
@@ -260,7 +260,7 @@
       "id": "money",
       "number": "03",
       "title": "Money",
-      "pair": "yellow",
+      "pair": "sun",
       "questions": [
         {
           "id": "q09",
@@ -376,7 +376,7 @@
       "id": "tools",
       "number": "04",
       "title": "Tools & AI",
-      "pair": "maroon",
+      "pair": "red",
       "questions": [
         {
           "id": "q13",
@@ -497,7 +497,7 @@
       "id": "next",
       "number": "05",
       "title": "What comes next",
-      "pair": "salmon",
+      "pair": "sky",
       "questions": [
         {
           "id": "q17",

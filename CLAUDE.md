@@ -396,3 +396,6 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - A small canvas scaled up with `image-rendering: pixelated` still blurs its own anti-aliased edges into
   in-between colours. Snap every pixel to the nearest palette colour after painting, and draw thin
   marks and text on a separate crisp overlay canvas at device resolution.
+- To keep easing but play it at a low frame rate (12 fps), use a stepped CSS `linear()` curve (pairs of
+  equal values that jump at each frame) per duration; `steps()` alone loses the easing. A `filter: url(#id)`
+  swapped by `@keyframes` with `step-end` gives a cheap per-frame "boil" without JS.

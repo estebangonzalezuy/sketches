@@ -23,7 +23,7 @@ export function posterLines(title: string): string[] {
 export function PosterStrip({ chapters }: { chapters: Chapter[] }) {
   const items: { id: string; pair: PairName; title: string[]; wire?: boolean; pcts?: number[] }[] = [
     ...chapters.map((c) => ({ id: c.id, pair: c.pair, title: posterLines(c.title), pcts: shares(c.questions[0]).map((s) => s.pct) })),
-    { id: FOOTNOTE_ID, pair: "yellow", title: ["Not", "counted yet"], wire: true },
+    { id: FOOTNOTE_ID, pair: "sun", title: ["Not", "counted yet"], wire: true },
   ];
   const track = (copy: boolean) =>
     items.map((it, i) => (
@@ -40,7 +40,7 @@ export function PosterStrip({ chapters }: { chapters: Chapter[] }) {
       </li>
     ));
   return (
-    <section aria-label="Contents" className="mn-pair-cream overflow-hidden py-6 lg:py-10">
+    <section aria-label="Contents" className="mn-pair-sky overflow-hidden py-6 lg:py-10">
       <ol className="mn-marquee flex w-max gap-6 px-3 sm:gap-10">
         {track(false)}
         {track(true)}

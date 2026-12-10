@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { flower } from "../flower-geometry";
+import { frameDelay } from "../frames";
 import { useInView } from "./use-in-view";
 
 const F = flower();
@@ -14,7 +15,7 @@ const HAIR_STYLE = { vectorEffect: "non-scaling-stroke" } as const;
  * squares and centre circles fill with paper. `wire` leaves them unfilled.
  */
 export function FlowerMarks({ active, wire = false, delay = 0 }: { active: boolean; wire?: boolean; delay?: number }) {
-  const show = (i: number) => ({ ...HAIR_STYLE, opacity: active ? 1 : 0, transition: "opacity 700ms var(--ease-out-smooth)", transitionDelay: `${delay + i}ms` });
+  const show = (i: number) => ({ ...HAIR_STYLE, opacity: active ? 1 : 0, transition: "opacity 700ms var(--mn-f700)", transitionDelay: `${frameDelay(delay + i)}ms` });
   const fill = wire ? "none" : "var(--mn-paper)";
   return (
     <g stroke="var(--mn-ink)" strokeWidth={1}>

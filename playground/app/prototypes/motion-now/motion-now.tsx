@@ -1,5 +1,6 @@
 "use client";
 
+import { BoilFilters } from "@/lib/motion-now/ui/boil";
 import "@/lib/motion-now/brand.css";
 import { ChapterNav } from "./chapter-nav";
 import { ChapterSection } from "./chapter-section";
@@ -13,6 +14,7 @@ export function MotionNow() {
   const { meta, chapters } = survey;
   return (
     <div className="mn-root flex flex-1 flex-col overflow-x-clip">
+      <BoilFilters />
       <Cover meta={meta} questions={questionCount} />
       <PosterStrip chapters={chapters} />
       <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">

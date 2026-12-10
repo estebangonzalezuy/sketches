@@ -1,4 +1,5 @@
-export type PairName = "cream" | "lilac" | "maroon" | "orange" | "salmon" | "yellow";
+/** The site's three field colours: red, sky blue, sun yellow (type is always black). */
+export type PairName = "red" | "sky" | "sun";
 export type ChartKind = "waffle" | "rows" | "columns";
 
 export type Option = { label: string; value: number };

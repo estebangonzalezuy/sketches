@@ -49,8 +49,7 @@ The JSON's shape, if edited by hand:
 
 - `meta`: `respondents`, `cities`, `fieldwork`, `launch`, `surveyUrl`, `squareValue`
   (respondents per cover square).
-- `chapters[]`: `id`, `number`, `title`, `pair` (`cream | lilac | maroon | orange |
-  salmon | yellow`), `questions[]`.
+- `chapters[]`: `id`, `number`, `title`, `pair` (`red | sky | sun`), `questions[]`.
 - `questions[]`: `id`, `text`, `chart` (`waffle | rows | columns`), `n` (who answered),
   `options[]` of `{ label, value }`, where `value` is a **count**. Add `multi: true` when
   several answers were allowed, and `scale: ["low end", "high end"]` for 1–5 scales.
@@ -66,6 +65,9 @@ runs the same validation.
 - **Sticky index** (`chapter-nav.tsx`): on phones, a bar of 44 px chapter numbers (current one
   underlined) under the prototype bar with the current chapter name; on ≥ lg, a left rail whose line marker draws longer for the current chapter. The active section comes
   from an IntersectionObserver band in the middle of the viewport.
+- **12 fps + boil**: every animation steps at 12 fps (`frames.ts`: stepped `linear()` curves
+  in brand.css, frame-snapped delays, quantized rAF loops) and type, charts and art boil
+  through SVG displacement filters (`ui/boil.tsx`, swapped by a CSS animation). See DESIGN.md.
 - **Motion**: posters draw in three steps when in view: wireframe lines, then blocks fill
   from the bottom-left (`scaleY`), then the flower lines draw (`stroke-dashoffset` with
   `pathLength=1`) and its circles fill. The contents band drifts sideways (CSS marquee on
@@ -129,6 +131,7 @@ Shared code lives in `lib/motion-now/` (see its README):
 | File | What |
 | --- | --- |
 | `survey.json`, `types.ts`, `survey.ts`, `data.ts` | Survey counts, validation, percentages |
+| `frames.ts` | Pure: the 12 fps clock, stepped CSS easing curves |
 | `tally.ts`, `survey-plan.ts` | Pure: CSV parsing and counting; which export columns make the report |
 | `pixel-charts.ts` | Pure: ridges, bars, wave on a grid of cells |
 | `kv-motif.ts`, `kv-outline.ts`, `kv-scene.ts` | Pure: motif shapes, outlines with anchors, build timeline, scene layout |

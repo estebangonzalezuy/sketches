@@ -65,8 +65,8 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, className = "" }: { pc
     const frame = (now: number) => {
       if (last) elapsed += Math.min(0.1, (now - last) / 1000);
       last = now;
-      // construction moves in 12 fps steps; the slow turn after it stays smooth
-      const t = elapsed < tl.total ? Math.floor(elapsed * FPS) / FPS : elapsed;
+      // everything moves in 12 fps steps, the slow turn after the build too
+      const t = Math.floor(elapsed * FPS) / FPS;
       const ks = els.map((_, i) => progress(t, tl.starts[i], tl.durs[i]));
       const after = Math.max(0, t - tl.total);
       const spin = reduced ? 0 : 0.12 * (after - (1 - Math.exp(-after)));

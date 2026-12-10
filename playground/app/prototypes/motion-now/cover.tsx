@@ -21,7 +21,7 @@ export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
   const active = useInView(ref, 0.1);
 
   return (
-    <section ref={ref} aria-labelledby="mn-title" className="mn-pair-cream px-3 pt-3 pb-10 sm:px-6 sm:pt-6 lg:px-10">
+    <section ref={ref} aria-labelledby="mn-title" className="mn-pair-sun px-3 pt-3 pb-10 sm:px-6 sm:pt-6 lg:px-10">
       <h1 id="mn-title" className="sr-only">
         {meta.title}, {meta.publisher}
       </h1>

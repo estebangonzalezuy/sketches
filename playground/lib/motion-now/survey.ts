@@ -1,6 +1,6 @@
 import type { ChartKind, PairName, Question, Share, Survey } from "./types";
 
-const PAIRS: PairName[] = ["cream", "lilac", "maroon", "orange", "salmon", "yellow"];
+const PAIRS: PairName[] = ["red", "sky", "sun"];
 const CHARTS: ChartKind[] = ["waffle", "rows", "columns"];
 
 /** Validates the survey JSON so a bad swap fails loudly instead of drawing nonsense. */

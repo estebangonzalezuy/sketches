@@ -12,7 +12,7 @@ const PLAN: ChapterSpec[] = [
   {
     id: "who",
     title: "Who",
-    pair: "lilac",
+    pair: "red",
     questions: [
       { text: "Role", chart: "waffle", column: "Role", options: ["Motion designer", ["Director or AD", "Director"]] },
       { text: "Tools", chart: "rows", column: "Tools", multi: true, options: [["Figma", "Figma"], ["AE", "After Effects"]] },
