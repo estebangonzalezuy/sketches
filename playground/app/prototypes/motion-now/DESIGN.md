@@ -56,9 +56,9 @@ rearranging motion lives on inside each chart.
 | --- | --- | --- | --- |
 | Cover title | Archivo Narrow 700 | clamp(4.5rem, 26vw, 17rem) | 0.8 |
 | Chapter number/title | Archivo Narrow 700 | clamp(3.5rem, 11vw, 10rem) | 0.82 |
-| Numbers | Archivo Narrow 700, tabular | clamp(3.5rem, 8vw, 6.5rem) | 0.85 |
+| Numbers | Archivo Narrow 400, tabular | clamp(3.5rem, 8vw, 6.5rem) | 0.85 |
 | Top answer (beside its number, bottom-aligned) | Archivo Narrow 700 | clamp(1.5rem, 2.6vw, 2.125rem) | 0.95 |
-| Question | Archivo Narrow 700 | clamp(1.5rem, 2.6vw, 2.25rem) | 1.0 |
+| Question | Archivo Narrow 400 | clamp(1.5rem, 2.6vw, 2.25rem) | 1.0 |
 | Body / labels of answers | Lora 400 | 17 px | 1.35 |
 | Technical labels | Archivo Narrow 600, uppercase | 12 px | 1.25 |
 

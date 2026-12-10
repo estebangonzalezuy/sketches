@@ -1,6 +1,7 @@
 import { FOOTNOTE_ID } from "./chapter-nav";
 import { shares } from "@/lib/motion-now/survey";
 import { Poster } from "@/lib/motion-now/ui/poster";
+import { scrollToSection } from "@/lib/motion-now/ui/scroll-to";
 import type { Chapter, PairName } from "@/lib/motion-now/types";
 
 const TILT = [-4, 3, -2, 5, -3, 2];
@@ -16,7 +17,7 @@ export function posterLines(title: string): string[] {
 /**
  * Contents as a band of tilted posters drifting sideways, as in the Motion, Now motion
  * pieces: one poster per chapter, its blocks coloured by the chapter's first question,
- * plus the asterisk. Each links to its
+ * plus the asterisk. Each glides to its
  * chapter. The track is doubled for a seamless loop; the copy is hidden from assistive
  * tech and the tab order. Hover or focus pauses it.
  */
@@ -30,6 +31,10 @@ export function PosterStrip({ chapters }: { chapters: Chapter[] }) {
       <li key={`${copy}${it.id}`} className="w-48 shrink-0 py-8 sm:w-60" style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}>
         <a
           href={`#${it.id}`}
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection(it.id);
+          }}
           aria-hidden={copy || undefined}
           tabIndex={copy ? -1 : undefined}
           aria-label={copy ? undefined : it.title.join(" ")}

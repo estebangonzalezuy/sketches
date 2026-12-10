@@ -57,3 +57,13 @@ export function toneBlocks(blocks: Block[], pcts: number[]): (number | null)[] {
   }
   return out;
 }
+
+/**
+ * What a block becomes when pointed at: an empty block takes a colour, a painted one is
+ * cleared (2 times in 5) or takes another colour. `r1`, `r2` are random numbers in [0, 1).
+ */
+export function repaint(current: number | null, tones: number, r1: number, r2: number): number | null {
+  if (current === null) return Math.floor(r1 * tones);
+  if (r1 < 0.4) return null;
+  return (current + 1 + Math.floor(r2 * (tones - 1))) % tones;
+}

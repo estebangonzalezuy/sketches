@@ -6,6 +6,7 @@ import { pctsOf } from "@/lib/motion-now/data";
 import { Poster } from "@/lib/motion-now/ui/poster";
 import type { Meta } from "@/lib/motion-now/types";
 import { useInView } from "@/lib/motion-now/ui/use-in-view";
+import { useRandomSeed } from "@/lib/motion-now/ui/use-random-seed";
 
 const TITLE = ["Motion,", "Now"];
 /** The cover is coloured by who answered: how they describe what they do. */
@@ -14,11 +15,13 @@ const COVER_PCTS = pctsOf("q01");
 /**
  * Cover: the Motion, Now poster. Its wireframe appears first, then the blocks fill, each
  * colour an answer to "How do you describe what you do?" by area, and the flower appears:
- * a document being made. Landscape from lg, portrait below.
+ * a document being made. Landscape from lg, portrait below. The block layout is new on
+ * every load, and pointing at (or tapping) a block paints, repaints or clears it.
  */
 export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
   const ref = useRef<HTMLElement>(null);
   const active = useInView(ref, 0.1);
+  const seed = useRandomSeed(4);
 
   return (
     <section ref={ref} aria-labelledby="mn-title" className="mn-pair-sun px-3 pt-3 pb-10 sm:px-6 sm:pt-6 lg:px-10">
@@ -26,8 +29,8 @@ export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
         {meta.title}, {meta.publisher}
       </h1>
       <div className="mn-poster mn-cover-poster">
-        <Poster className="hidden lg:block" cols={32} rows={18} seed={4} title={TITLE} titleSize={14} flower={{ x: 21.5, y: 9.4, size: 14.5 }} pcts={COVER_PCTS} />
-        <Poster className="lg:hidden" cols={18} rows={26} seed={9} title={TITLE} titleSize={22} flower={{ x: 9, y: 14.6, size: 15.5 }} pcts={COVER_PCTS} />
+        <Poster className="hidden lg:block" cols={32} rows={18} seed={seed} title={TITLE} titleSize={14} interactive flower={{ x: 21.5, y: 9.4, size: 14.5 }} pcts={COVER_PCTS} />
+        <Poster className="lg:hidden" cols={18} rows={26} seed={seed + 5} title={TITLE} titleSize={22} interactive flower={{ x: 9, y: 14.6, size: 15.5 }} pcts={COVER_PCTS} />
       </div>
       <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 px-1 sm:grid-cols-4 lg:mt-10">
         <Stat label="Respondents">

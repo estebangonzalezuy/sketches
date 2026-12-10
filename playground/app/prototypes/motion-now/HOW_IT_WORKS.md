@@ -61,7 +61,14 @@ runs the same validation.
 
 ## Frontend
 
-- One long page, no client state beyond animation. Chapters are full-bleed pieces.
+- One long page, no client state beyond animation and the cover's painted blocks. Chapters
+  are full-bleed pieces.
+- **Cover**: its block layout comes from a seed picked once per load in the browser
+  (`ui/use-random-seed.ts`; the server renders a fixed seed, so hydration matches). Pointing
+  at or tapping a block paints it, repaints it or clears it (`repaint` in `poster-layout.ts`,
+  `interactive` on `Poster`).
+- **Contents posters** glide to their chapter (`ui/scroll-to.ts`, smooth scroll, instant under
+  reduced motion) and keep the hash in the address bar.
 - **Sticky index** (`chapter-nav.tsx`): on phones, a bar of 44 px chapter numbers (current one
   underlined) under the prototype bar with the current chapter name; on ≥ lg, a left rail whose line marker draws longer for the current chapter. The active section comes
   from an IntersectionObserver band in the middle of the viewport.
@@ -79,8 +86,8 @@ runs the same validation.
   transitions and the marquee/spin animations, so everything appears in its final state.
 - **Responsive**: one column on phones, 12-column bento from lg. No horizontal scroll (the
   root clips the crop marks that sit outside sheets).
-- **Theme**: the brand pieces keep their colours in both themes. Only the nav rail uses the
-  theme tokens.
+- **Theme**: the brand pieces keep their colours in both themes. The nav rail takes the
+  colour pair of the section in view.
 
 ## Brand colours (exception to the token rule)
 
