@@ -31,12 +31,17 @@ export function QuestionCard({ q, index, total, className = "" }: { q: Question;
         </span>
       </div>
       <h3 className="mn-headline max-w-[22ch] text-balance">{q.text}</h3>
-      <div className="flex items-end gap-3">
+      {q.scale && (
+        <p className="mn-body -mt-2">
+          A scale from 1 to 5: 1 is {q.scale[0].toLowerCase()}, 5 is {q.scale[1].toLowerCase()}.
+        </p>
+      )}
+      <div className="flex items-end gap-2.5">
         <span className="mn-number relative px-1">
           <CountUp value={top.pct} run={active} suffix="%" />
           <Handles />
         </span>
-        <span className="mn-body pb-1.5 font-bold">{top.label}</span>
+        <span className="mn-answer min-w-0 text-balance">{top.label}</span>
       </div>
       <div className="mt-auto">
         <PixelChart q={q} seed={index + 1} />

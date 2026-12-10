@@ -57,6 +57,7 @@ rearranging motion lives on inside each chart.
 | Cover title | Archivo Narrow 700 | clamp(4.5rem, 26vw, 17rem) | 0.8 |
 | Chapter number/title | Archivo Narrow 700 | clamp(3.5rem, 11vw, 10rem) | 0.82 |
 | Numbers | Archivo Narrow 700, tabular | clamp(3.5rem, 8vw, 6.5rem) | 0.85 |
+| Top answer (beside its number, bottom-aligned) | Archivo Narrow 700 | clamp(1.5rem, 2.6vw, 2.125rem) | 0.95 |
 | Question | Archivo Narrow 700 | clamp(1.5rem, 2.6vw, 2.25rem) | 1.0 |
 | Body / labels of answers | Lora 400 | 17 px | 1.35 |
 | Technical labels | Archivo Narrow 600, uppercase | 12 px | 1.25 |
@@ -84,7 +85,8 @@ cells. Each section has its own seven answer colours that never include its fiel
 - **Ridges** (one answer allowed): layers stacked from the bottom in option order, each with
   a wavy thickness; its area on the sheet is its share. Key underneath.
 - **Bars** (ordered ranges, 1–5 scales): one band of columns per answer, height by share,
-  tops broken into steps. Labels under the bars.
+  tops broken into steps. Labels under the bars. A 1–5 scale also gets a line under its
+  question that says what 1 and 5 mean.
 - **Wave** (several answers): answers side by side, each a burst mirrored around an ink line,
   height by share, spiky. Key underneath.
 - Charts grow column by column when they scroll in (from the bottom, or from the centre
@@ -123,7 +125,7 @@ Type, charts, posters and illustrations share a marker look: an SVG turbulence d
 so lines boil like re-traced drawings (2 px on text, charts and art). Under reduced motion it
 stops on one seed: rough, still.
 
-Titles (cover and poster titles, chapter titles, numbers, question headlines) get the ink
+Titles (cover and poster titles, chapter titles, numbers, top answers, question headlines) get the ink
 treatment of the "What the tech!" marker pieces: the letters are sampled on a block grid so the
 edge steps in small pixels (6 / 4 / 2 px) that hug the glyph, with the corners of the steps rounded
 (light blur + hard alpha threshold). Solid letters, open counters, no bites or bending. Three

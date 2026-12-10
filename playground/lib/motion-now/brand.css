@@ -109,6 +109,8 @@
 .mn-display-l { font-weight: 700; font-size: clamp(3.5rem, 11vw, 10rem); line-height: 0.82; letter-spacing: -0.05em; }
 .mn-number { font-weight: 700; font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 0.85; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .mn-headline { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1; letter-spacing: -0.05em; }
+/* The top answer beside its number: second in rank after the number, bottom-aligned to it. */
+.mn-answer { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 0.95; letter-spacing: -0.015em; padding-bottom: 0.1em; }
 .mn-body { font-family: "MN Lora", Georgia, serif; font-weight: 400; font-size: 1.0625rem; line-height: 1.35; }
 .mn-label {
   font-weight: 600;
@@ -176,7 +178,7 @@
   animation: mn-boil-s 250ms step-end infinite;
 }
 /* Titles: the ink treatment, its pixel grid shifting every 3 frames (4 times a second), sized to the type. */
-.mn-root :is(.mn-display-xl, .mn-display-l, .mn-number, .mn-headline, .mn-poster p:not(.mn-outline-text), .mn-boil) {
+.mn-root :is(.mn-display-xl, .mn-display-l, .mn-number, .mn-headline, .mn-answer, .mn-poster p:not(.mn-outline-text), .mn-boil) {
   --ink0: url(#mn-ink-s0); --ink1: url(#mn-ink-s1); --ink2: url(#mn-ink-s2);
   filter: var(--ink0);
   animation: mn-ink 750ms step-end infinite;
