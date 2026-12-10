@@ -28,7 +28,9 @@ switches its hover look on for 1.5 s, then off again (`use-tap-toggle.ts`, `[dat
   The ink boil on titles runs at 500 ms here (2 frames a swap) instead of 750 ms.
 - **Cover flower**: a click or tap on it turns it 30° (eased in and out, 700 ms); every
   press adds another 30° (`Poster spin`). Cells under it still paint.
-- **Colophon line** ("Motion, Now — the Motion Social Club"): bold, with the pixel ink.
+- **Colophon line** ("the Motion Social Club"): bold, with a finer pixel ink (`mn-ink-xs`).
+- **Chapter and footnote flowers**: a click or tap turns the motif a further 30°, eased in
+  and out over 700 ms in 12 fps steps (`KvPixel turn`).
 - **Illustrations**: no tilt. Pointing at (or tapping) a module cell of the chapter and
   footnote illustrations paints, repaints or clears it, like the cover (`KvPixel cells`).
 - **Top answer**: inverts into a tag (type colour field, section colour type).

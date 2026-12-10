@@ -35,6 +35,7 @@ export function ChapterSection({ chapter, sheet, total }: { chapter: Chapter; sh
             kind={sheet % 2 === 1 ? "spiral" : "flower"}
             notes={chapter.questions.map((q) => [`${q.id.toUpperCase()} / ${total}`, q.text])}
             cells
+            turn
             className="w-full max-w-md cursor-crosshair"
           />
         </div>
