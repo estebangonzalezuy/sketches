@@ -67,7 +67,7 @@ runs the same validation.
   from an IntersectionObserver band in the middle of the viewport.
 - **12 fps + boil**: every animation steps at 12 fps (`frames.ts`: stepped `linear()` curves
   in brand.css, frame-snapped delays, quantized rAF loops) and type, charts and art boil
-  through SVG displacement filters (`ui/boil.tsx`, swapped by a CSS animation). See DESIGN.md.
+  (titles with a marker-ink filter and a per-frame jiggle) through SVG filters (`ui/boil.tsx`, swapped by a CSS animation). See DESIGN.md.
 - **Motion**: posters draw in three steps when in view: wireframe lines, then blocks fill
   from the bottom-left (`scaleY`), then the flower lines draw (`stroke-dashoffset` with
   `pathLength=1`) and its circles fill. The contents band drifts sideways (CSS marquee on

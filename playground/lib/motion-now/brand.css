@@ -164,23 +164,43 @@
  * drawn lines re-traced on every frame). Filters live in ui/boil.tsx. Under reduced
  * motion the animation stops on the first seed: rough edges, no movement.
  */
-@keyframes mn-boil {
-  0% { filter: url(#mn-boil-0); }
-  33.333% { filter: url(#mn-boil-1); }
-  66.667% { filter: url(#mn-boil-2); }
-}
 @keyframes mn-boil-s {
   0% { filter: url(#mn-boil-s0); }
   33.333% { filter: url(#mn-boil-s1); }
   66.667% { filter: url(#mn-boil-s2); }
 }
-.mn-root :is(.mn-headline, .mn-label, .mn-body, svg:not(.mn-boil-defs), canvas, dt, dd) {
+/* The ink set (l / m / s) comes from --ink0…2 on each element, so one animation serves all. */
+@keyframes mn-ink {
+  0% { filter: var(--ink0); }
+  33.333% { filter: var(--ink1); }
+  66.667% { filter: var(--ink2); }
+}
+/* Titles jiggle: a small lean and nudge on every frame, never the same twice in a row. */
+@keyframes mn-jiggle {
+  0% { transform: rotate(-0.8deg) translate(0, 0); }
+  16.667% { transform: rotate(0.5deg) translate(1px, -1px); }
+  33.333% { transform: rotate(-0.3deg) translate(-1px, 1px); }
+  50% { transform: rotate(0.9deg) translate(0, 0); }
+  66.667% { transform: rotate(-0.6deg) translate(1px, 1px); }
+  83.333% { transform: rotate(0.2deg) translate(-1px, 0); }
+}
+.mn-root :is(.mn-label, .mn-body, .mn-outline-text, svg:not(.mn-boil-defs), canvas, dt, dd) {
   filter: url(#mn-boil-s0);
   animation: mn-boil-s 250ms step-end infinite;
 }
-/* after the soft rule, so display type wins when both match */
-.mn-root :is(.mn-display-xl, .mn-display-l, .mn-number, .mn-poster p, .mn-boil) {
-  filter: url(#mn-boil-0);
-  animation: mn-boil 250ms step-end infinite;
+/* Titles: the ink treatment, boiling and jiggling at 12 fps, sized to the type. */
+.mn-root :is(.mn-display-xl, .mn-display-l, .mn-number, .mn-headline, .mn-poster p:not(.mn-outline-text), .mn-boil) {
+  --ink0: url(#mn-ink-s0); --ink1: url(#mn-ink-s1); --ink2: url(#mn-ink-s2);
+  filter: var(--ink0);
+  transform-origin: 15% 60%;
+  animation: mn-ink 250ms step-end infinite, mn-jiggle 500ms step-end infinite;
 }
-
+.mn-root :is(.mn-display-xl, .mn-cover-poster p:not(.mn-outline-text)) {
+  --ink0: url(#mn-ink-m0); --ink1: url(#mn-ink-m1); --ink2: url(#mn-ink-m2);
+}
+@media (min-width: 1024px) {
+  .mn-root .mn-number { --ink0: url(#mn-ink-m0); --ink1: url(#mn-ink-m1); --ink2: url(#mn-ink-m2); }
+  .mn-root :is(.mn-display-xl, .mn-display-l, .mn-cover-poster p:not(.mn-outline-text)) {
+    --ink0: url(#mn-ink-l0); --ink1: url(#mn-ink-l1); --ink2: url(#mn-ink-l2);
+  }
+}

@@ -119,8 +119,15 @@ loops (count-up, tilt, illustrations) quantize their time.
 
 Type, charts, posters and illustrations share a marker look: an SVG turbulence displacement
 (`ui/boil.tsx`) roughens every edge, and its seed changes every frame (three seeds at 12 fps),
-so lines boil like re-traced drawings. Display type boils stronger (4 px) than text, charts and
-art (2 px). Under reduced motion it stops on one seed: rough, still.
+so lines boil like re-traced drawings (2 px on text, charts and art). Under reduced motion it
+stops on one seed: rough, still.
+
+Titles (cover and poster titles, chapter titles, numbers, question headlines) get the ink
+treatment of the "What the tech!" marker pieces: letters thickened a touch, bent by a slow
+wobble, edges bitten by coarse noise, then blurred and cut back to a hard edge (alpha
+threshold), so they read as blobby marker ink. Three strengths sized to the type (l / m / s,
+chosen per element and breakpoint), three seeds at 12 fps, and a small lean and nudge on
+every frame (jiggle).
 
 ## Index
 

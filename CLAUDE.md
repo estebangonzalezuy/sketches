@@ -399,3 +399,6 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - To keep easing but play it at a low frame rate (12 fps), use a stepped CSS `linear()` curve (pairs of
   equal values that jump at each frame) per duration; `steps()` alone loses the easing. A `filter: url(#id)`
   swapped by `@keyframes` with `step-end` gives a cheap per-frame "boil" without JS.
+- SVG filter amounts (`scale`, `radius`, `stdDeviation`) are in CSS px, so one filter looks fine on huge type
+  and smudges small type. Keep a set per size and pick it with a custom property (`filter: var(--ink0)` inside
+  `@keyframes` resolves per element), switched at breakpoints.
