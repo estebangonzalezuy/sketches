@@ -45,14 +45,30 @@ export type Spec = {
   scale?: [string, string];
   /** Only rows that pass count (e.g. a follow-up shown to some). */
   where?: (r: Row) => boolean;
+  /**
+   * Money questions: the column holding each answer's currency. Only the currency most
+   * respondents picked (of EUR, USD, GBP) is counted, and the question says so.
+   */
+  currency?: string;
   /** Maps a raw cell to an export value before counting (e.g. numbers → bands). */
   bin?: (cell: string) => string;
 };
 
 export type ChapterSpec = { id: string; title: string; pair: PairName; questions: Spec[] };
 
+export const CURRENCIES = ["EUR", "USD", "GBP"];
+
+/** The currency most respondents picked in `column` (ties: the first in CURRENCIES). */
+export function topCurrency(rows: Row[], column: string): string {
+  const n = CURRENCIES.map((c) => rows.filter((r) => (r[column] ?? "").trim() === c).length);
+  return CURRENCIES[n.indexOf(Math.max(...n))];
+}
+
 function count(rows: Row[], s: Spec, id: string): Question {
-  const pool = rows.filter((r) => (s.where ? s.where(r) : true));
+  const ccy = s.currency ? topCurrency(rows, s.currency) : null;
+  const pool = rows.filter((r) => (s.where ? s.where(r) : true) && (!ccy || (r[s.currency as string] ?? "").trim() === ccy));
+  const others = CURRENCIES.filter((c) => c !== ccy).join(" and ");
+  const note = ccy ? `In ${ccy}, the currency most people chose, used as the general reference. Answers in ${others} aren't counted here.` : null;
   const opts = s.options.map((o) => (Array.isArray(o) ? { keys: [o[0]].flat(), label: o[1] } : { keys: [o], label: o }));
   let n = 0;
   const value = opts.map(() => 0);
@@ -74,7 +90,7 @@ function count(rows: Row[], s: Spec, id: string): Question {
   let options: Option[] = opts.map((o, i) => ({ label: o.label, value: value[i] }));
   // several answers: most picked first, "Other" last
   if (s.multi) options = [...options].sort((a, b) => Number(a.label === "Other") - Number(b.label === "Other") || b.value - a.value);
-  return { id, text: s.text, chart: s.chart, n: Math.max(1, n), ...(s.multi ? { multi: true } : {}), ...(s.scale ? { scale: s.scale } : {}), options };
+  return { id, text: s.text, chart: s.chart, n: Math.max(1, n), ...(s.multi ? { multi: true } : {}), ...(s.scale ? { scale: s.scale } : {}), ...(note ? { note } : {}), options };
 }
 
 /** Distinct cities, loosely normalised (case, accents, "City, Country", known aliases). */

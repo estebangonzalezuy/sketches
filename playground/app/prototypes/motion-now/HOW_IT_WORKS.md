@@ -40,7 +40,9 @@ personal fields leave the CSV; never commit the CSV). `lib/motion-now/survey-pla
 which export columns become which chapter, question, chart and labels:
 
 - multi-select questions count the export's `<question> (<option>)` true/false columns;
-- day rate and salary count EUR, USD and GBP answers only (bands are comparable);
+- day rate and salary count only the currency most respondents picked (of EUR, USD and GBP;
+  `topCurrency` in `tally.ts`, re-picked on every export), and the card says so under the
+  question (`note`);
 - billed days are banded (0–5 … 21+); "How often?" counts only people who use AI;
 - `respondents` is the row count, `cities` the distinct cities named (aliases in the plan),
   `fieldwork` the months between the first and last submission.

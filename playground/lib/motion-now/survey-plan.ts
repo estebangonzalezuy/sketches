@@ -1,4 +1,4 @@
-import type { ChapterSpec, Row } from "./tally";
+import type { ChapterSpec } from "./tally";
 
 /**
  * Which Tally questions the report shows, in which chapter, with which chart and labels.
@@ -6,8 +6,6 @@ import type { ChapterSpec, Row } from "./tally";
  * after a new export; edit this file to change the report's questions.
  */
 
-const RATE_CCY = (r: Row) => ["EUR", "USD", "GBP"].includes(r["Currency"]);
-const SALARY_CCY = (r: Row) => ["EUR", "USD", "GBP"].includes(r["Currency (2)"]);
 
 /** Billed days a month → bands. */
 function dayBand(cell: string): string {
@@ -51,8 +49,8 @@ export const PLAN: ChapterSpec[] = [
     title: "Money",
     pair: "sun",
     questions: [
-      { text: "What's your usual day rate? (EUR, USD or GBP)", chart: "columns", column: "What's your usual day rate?", where: RATE_CCY, options: [["Under 150", "< 150"], "150–249", "250–349", "350–449", "450–549", "550–699", "700+"] },
-      { text: "What's your gross annual salary? (EUR, USD or GBP)", chart: "columns", column: "What's your gross annual salary?", where: SALARY_CCY, options: [["Under 25,000", "< 25k"], ["25,000–39,999", "25–40k"], ["40,000–54,999", "40–55k"], ["55,000–69,999", "55–70k"], ["70,000–89,999", "70–90k"], [["90,000–119,999", "120,000+"], "90k+"]] },
+      { text: "What's your usual day rate?", chart: "columns", column: "What's your usual day rate?", currency: "Currency", options: [["Under 150", "< 150"], "150–249", "250–349", "350–449", "450–549", "550–699", "700+"] },
+      { text: "What's your gross annual salary?", chart: "columns", column: "What's your gross annual salary?", currency: "Currency (2)", options: [["Under 25,000", "< 25k"], ["25,000–39,999", "25–40k"], ["40,000–54,999", "40–55k"], ["55,000–69,999", "55–70k"], ["70,000–89,999", "70–90k"], [["90,000–119,999", "120,000+"], "90k+"]] },
       { text: "In the past year, did your rate or salary…", chart: "waffle", column: "In the past year, did your rate or salary…", options: ["Go up", "Stay the same", "Go down"] },
       { text: "Have your clients' motion budgets…", chart: "waffle", column: "Have your clients' motion budgets…", options: ["Gone up", "Stayed the same", "Gone down"] },
     ],

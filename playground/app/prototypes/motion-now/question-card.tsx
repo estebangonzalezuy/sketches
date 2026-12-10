@@ -31,6 +31,7 @@ export function QuestionCard({ q, index, total, className = "" }: { q: Question;
         </span>
       </div>
       <h3 className="mn-headline max-w-[22ch] text-balance">{q.text}</h3>
+      {q.note && <p className="mn-body -mt-2 max-w-[44ch]">{q.note}</p>}
       {q.scale && (
         <p className="mn-body -mt-2">
           A scale from 1 to 5: 1 is {q.scale[0].toLowerCase()}, 5 is {q.scale[1].toLowerCase()}.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildSurvey, cityCount, fieldwork, parseCsv, type ChapterSpec } from "./tally";
+import { buildSurvey, cityCount, fieldwork, parseCsv, topCurrency, type ChapterSpec } from "./tally";
 
 const CSV = `﻿Submitted at,Role,City,Tools,Tools (AE),Tools (Figma),Note
 2026-11-12 10:00:00,Motion designer,"Barcelona, Spain","AE, Figma",true,true,"said ""hi""
@@ -39,5 +39,12 @@ describe("tally export", () => {
   it("counts cities with aliases and finds the fieldwork months", () => {
     expect(cityCount(rows, "City", { bcn: "barcelona" })).toBe(2);
     expect(fieldwork(rows)).toBe("Nov – Dec");
+  });
+});
+
+describe("topCurrency", () => {
+  it("picks the currency most rows chose, ignoring Other and blanks", () => {
+    const rows = [{ C: "USD" }, { C: "EUR" }, { C: "USD" }, { C: "Other" }, { C: "Other" }, { C: "Other" }, { C: "" }];
+    expect(topCurrency(rows, "C")).toBe("USD");
   });
 });

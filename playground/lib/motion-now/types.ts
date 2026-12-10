@@ -14,6 +14,8 @@ export type Question = {
   multi?: boolean;
   /** Labels for the two ends of a 1–5 scale. */
   scale?: [string, string];
+  /** A line under the question (e.g. which currency the answers are in). */
+  note?: string;
   options: Option[];
 };
 
