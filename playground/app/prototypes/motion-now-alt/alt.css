@@ -1,0 +1,53 @@
+/*
+ * Motion, Now ALT: micro-interactions on top of the shared brand.css. Everything steps on
+ * the 12 fps clock (--mn-f* curves, step-end keyframes). On touch, a tap on a card or a
+ * chapter title switches its hover look on and off (`[data-on]`, use-tap-toggle.ts).
+ */
+
+/* Loose specks: on for a few frames, then gone. */
+@keyframes mn-blink {
+  0%, 100% { opacity: 0; }
+  6% { opacity: 1; }
+  14% { opacity: 0; }
+  20% { opacity: 1; }
+  24% { opacity: 0; }
+}
+.mn-alt .mn-speck { opacity: 0; animation: mn-blink 3000ms step-end infinite; }
+
+/* Number: a block of colour wipes in behind it and the handles open out a step. */
+.mn-alt .mn-hl { cursor: default; isolation: isolate; }
+.mn-alt .mn-hl::before {
+  content: ""; position: absolute; inset: 0.08em -0.06em 0.02em; z-index: -1;
+  background: var(--mn-t0); transform: scaleX(0); transform-origin: left;
+  transition: transform 300ms var(--mn-f300);
+}
+.mn-alt .mn-hl > .mn-handle { transition: translate 150ms var(--mn-f150); }
+.mn-alt :is(.mn-hl:hover, [data-on] .mn-hl)::before { transform: none; }
+.mn-alt :is(.mn-hl:hover, [data-on] .mn-hl) > .mn-handle:nth-child(2) { translate: -4px -4px; }
+.mn-alt :is(.mn-hl:hover, [data-on] .mn-hl) > .mn-handle:nth-child(3) { translate: 4px -4px; }
+.mn-alt :is(.mn-hl:hover, [data-on] .mn-hl) > .mn-handle:nth-child(4) { translate: 4px 4px; }
+.mn-alt :is(.mn-hl:hover, [data-on] .mn-hl) > .mn-handle:nth-child(5) { translate: -4px 4px; }
+
+/* Titles: black at rest. On hover (or a tap) a colour runs through the words, one frame
+   after another, each word holding it for two frames and going back to black. */
+@keyframes mn-word-0 { 0% { color: var(--mn-t0); } 100% { color: inherit; } }
+@keyframes mn-word-1 { 0% { color: var(--mn-t3); } 100% { color: inherit; } }
+@keyframes mn-word-2 { 0% { color: var(--mn-t1); } 100% { color: inherit; } }
+.mn-alt :is(h2:hover, h3:hover, h2[data-on], [data-on] h3) .mn-words > span {
+  animation: mn-word-0 167ms step-end; animation-delay: calc(var(--i) * 83ms);
+}
+.mn-alt :is(h2:hover, h3:hover, h2[data-on], [data-on] h3) .mn-words > span:nth-child(3n + 2) { animation-name: mn-word-1; }
+.mn-alt :is(h2:hover, h3:hover, h2[data-on], [data-on] h3) .mn-words > span:nth-child(3n) { animation-name: mn-word-2; }
+/* The ink boil on the titles a frame quicker than the main site (2 frames a swap, not 3). */
+.mn-root.mn-alt :is(.mn-display-xl, .mn-display-l, .mn-number, .mn-headline, .mn-answer, .mn-poster p:not(.mn-outline-text), .mn-boil) { animation-duration: 500ms; }
+
+/* Top answer: inverts into a tag (type colour field, section colour type). */
+.mn-alt .mn-answer { padding: 0.1em 0.2em; margin-left: -0.2em; background: transparent; transition: background-color 150ms step-end, color 150ms step-end; }
+.mn-alt :is(.mn-answer:hover, [data-on] .mn-answer) { background: var(--mn-fg); color: var(--mn-bg); }
+
+/* Index labels: a square ticks in before the slug. */
+.mn-alt article .mn-label > span:first-child::before {
+  content: ""; display: inline-block; width: 0; height: 0.6em; margin-right: 0; background: var(--mn-sq);
+  transition: width 150ms step-end, margin 150ms step-end;
+}
+.mn-alt article:is(:hover, [data-on]) .mn-label > span:first-child::before { width: 0.6em; margin-right: 0.4em; }

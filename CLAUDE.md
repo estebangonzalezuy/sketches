@@ -63,7 +63,8 @@ playground/
   without login, together with `/og/<slug>.*`, `/api/<slug>/*` and
   `/prototype-assets/<slug>/*`. Unknown or private slugs on those paths return 404, never a
   login redirect, so private names don't leak. `/p/<slug>` with og:image and og:video is
-  the share link for a public prototype, gate or not.
+  the share link for a public prototype, gate or not. A public prototype can also get a short
+  root path (`/motionnow` → `/p/motion-now`) in `lib/short-links.ts`, e.g. for a custom domain.
 - **Gallery** is built at build time from metadata, sorted by `updatedAt`. Cards show
   static thumbnails (light and dark, switched by CSS). Never embed live iframes.
 - **Next.js 16 is newer than your training data.** `middleware.ts` is now `proxy.ts`;
@@ -381,3 +382,27 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - In cloud sessions outbound traffic goes through a proxy that Node's built-in `fetch` ignores, so
   server routes that call external APIs fail locally with "fetch failed". Run the dev server (and
   `npm run thumbnails`) with `NODE_USE_ENV_PROXY=1`. Deployed builds don't need it.
+- Never name a prototype file `layout.ts(x)`, `page`, `loading`, `error`, `template` or `route`: in
+  `app/` Next reads them as route files (`layout.ts` with a non-component export breaks the page with a
+  500). Use a specific name (`grid-layout.ts`).
+- SVG geometry computed with `Math.sin`/`Math.cos` can differ in the last digit between Node and the
+  browser, which breaks hydration (`x2="26.436908003502744"` vs `26.43690800350274`). Round coordinates
+  (e.g. to 2 decimals) in the pure geometry function.
+- An illustration coloured from a shared palette vanishes where a colour matches the section it sits
+  on (an orange sector on an orange chapter). Give each section's pair its own illustration palette
+  that excludes its field colour (`--mn-t0…6` in `lib/motion-now/brand.css`).
+- To grow SVG chart columns from their base, give each column `<g>` `transform-box: view-box` and a
+  `transform-origin` in viewBox units (`${x}px ${rows}px`); with the default box the origin is the
+  group's own bounds and every column scales from a different line.
+- A small canvas scaled up with `image-rendering: pixelated` still blurs its own anti-aliased edges into
+  in-between colours. Snap every pixel to the nearest palette colour after painting, and draw thin
+  marks and text on a separate crisp overlay canvas at device resolution.
+- To keep easing but play it at a low frame rate (12 fps), use a stepped CSS `linear()` curve (pairs of
+  equal values that jump at each frame) per duration; `steps()` alone loses the easing. A `filter: url(#id)`
+  swapped by `@keyframes` with `step-end` gives a cheap per-frame "boil" without JS.
+- SVG filter amounts (`scale`, `radius`, `stdDeviation`) are in CSS px, so one filter looks fine on huge type
+  and smudges small type. Keep a set per size and pick it with a custom property (`filter: var(--ink0)` inside
+  `@keyframes` resolves per element), switched at breakpoints.
+- To pixelate an edge in an SVG filter (chunky stepped type), sample the shape on a grid: `feFlood` a
+  1×1 dot, crop it to one cell with `feOffset width/height`, `feTile` it, `feComposite in` with the shape,
+  then `feMorphology dilate` by half a cell. A light blur + steep alpha threshold rounds the steps.
