@@ -10,7 +10,11 @@ const nextConfig: NextConfig = {
   // Pages here are statically prerendered with the classic model.
   cacheComponents: false,
   outputFileTracingRoot: root,
-  // `/motionnow` → `/p/motion-now` (lib/short-links.ts)
+  // A zone of its own: JS, CSS and fonts load from /playground-static/_next/…, so another
+  // site can serve a playground page under its own domain (themotionsocial.club/motionnow
+  // rewrites /motionnow and /playground-static/* here) without clashing with its own /_next.
+  assetPrefix: "/playground-static",
+  // `/motionnow` → `/p/motion-now-alt` (lib/short-links.ts)
   async rewrites() {
     return Object.entries(SHORT_LINKS).map(([alias, slug]) => ({ source: `/${alias}`, destination: `/p/${slug}` }));
   },

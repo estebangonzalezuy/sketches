@@ -59,7 +59,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Everything except Next's build output and the favicon.
-    "/((?!_next/static|_next/webpack-hmr|favicon.ico).*)",
+    // Everything except Next's build output (also under the asset prefix) and the favicon.
+    "/((?!_next/static|_next/webpack-hmr|playground-static/_next/static|favicon.ico).*)",
   ],
 };
