@@ -29,8 +29,8 @@ export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
         {meta.title}, {meta.publisher}
       </h1>
       <div className="mn-poster mn-cover-poster">
-        <Poster className="hidden lg:block" cols={32} rows={18} seed={seed} title={TITLE} titleSize={14} interactive flower={{ x: 21.5, y: 9.4, size: 14.5 }} pcts={COVER_PCTS} />
-        <Poster className="lg:hidden" cols={18} rows={26} seed={seed + 5} title={TITLE} titleSize={22} interactive flower={{ x: 9, y: 14.6, size: 15.5 }} pcts={COVER_PCTS} />
+        <Poster className="hidden lg:block" cols={32} rows={18} seed={seed} title={TITLE} titleSize={14} interactive spin flower={{ x: 21.5, y: 9.4, size: 14.5 }} pcts={COVER_PCTS} />
+        <Poster className="lg:hidden" cols={18} rows={26} seed={seed + 5} title={TITLE} titleSize={22} interactive spin flower={{ x: 9, y: 14.6, size: 15.5 }} pcts={COVER_PCTS} />
       </div>
       <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 px-1 sm:grid-cols-4 lg:mt-10">
         <Stat label="Respondents">

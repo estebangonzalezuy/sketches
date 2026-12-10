@@ -45,7 +45,7 @@ export function Footnote({ meta, questions }: { meta: Meta; questions: number })
         ))}
       </dl>
       <div className="mt-14 flex items-center justify-between gap-4">
-        <span className="mn-label">
+        <span className="mn-label mn-boil font-bold">
           {meta.title} — {meta.publisher}
         </span>
         <RegistrationMark />
