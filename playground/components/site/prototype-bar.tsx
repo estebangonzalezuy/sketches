@@ -22,7 +22,7 @@ export function PrototypeBar({
   const [, first = "", second = ""] = usePathname().split("/");
   const slug = SHORT_LINKS[first] ?? second;
   return (
-    <header className="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-1 border-b border-border bg-background/80 px-2 backdrop-blur pt-[env(safe-area-inset-top)] box-content">
+    <header data-prototype-bar className="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-1 border-b border-border bg-background/80 px-2 backdrop-blur pt-[env(safe-area-inset-top)] box-content">
       {backHref && (
         <Button asChild variant="ghost" size="icon" className="sm:w-auto sm:px-2.5">
           <Link href={backHref} aria-label="All prototypes">
