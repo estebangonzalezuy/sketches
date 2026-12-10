@@ -4,7 +4,7 @@ export function Handles() {
   return (
     <>
       {at.map((p) => (
-        <span key={p} aria-hidden className={`absolute size-3 bg-(--mn-sq) ${p}`} />
+        <span key={p} aria-hidden className={`mn-handle absolute size-3 bg-(--mn-sq) ${p}`} />
       ))}
     </>
   );
