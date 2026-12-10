@@ -21,7 +21,7 @@ export function ChapterNav({ chapters }: { chapters: Chapter[] }) {
   return (
     <nav
       aria-label="Chapters"
-      className={`${current ? `mn-pair-${current.pair}` : ""} sticky top-[calc(3rem+env(safe-area-inset-top))] z-30 bg-[var(--mn-bg,var(--background))] text-[var(--mn-fg,var(--foreground))] transition-colors duration-300 lg:h-[calc(100dvh-3rem)] lg:self-start`}
+      className={`${current ? `mn-pair-${current.pair}` : ""} sticky top-[calc(3rem+env(safe-area-inset-top))] z-30 bg-[var(--mn-bg,var(--background))] text-[var(--mn-fg,var(--foreground))] transition-colors duration-300 lg:h-dvh lg:self-start`}
     >
       <ol className="flex items-center lg:flex-col lg:items-stretch lg:gap-1 lg:px-6 lg:pt-10">
         {items.map((it) => {
