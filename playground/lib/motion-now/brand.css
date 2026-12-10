@@ -82,9 +82,10 @@
 .mn-pair-red { --mn-t0: #0c0c0c; --mn-t1: #4b4bf0; --mn-t2: #ffd94b; --mn-t3: #7b1f24; --mn-t4: #cc84fc; --mn-t5: #f3eddb; --mn-t6: #bfe6f2; }
 .mn-pair-sky { --mn-t0: #4b4bf0; --mn-t1: #ef5b32; --mn-t2: #0c0c0c; --mn-t3: #ffd94b; --mn-t4: #7b1f24; --mn-t5: #cc84fc; --mn-t6: #f58f73; }
 .mn-pair-sun { --mn-t0: #0c0c0c; --mn-t1: #ef5b32; --mn-t2: #4b4bf0; --mn-t3: #7b1f24; --mn-t4: #cc84fc; --mn-t5: #bfe6f2; --mn-t6: #f58f73; }
-.mn-poster {
-  --mn-t0: #4b4bf0; --mn-t1: #ff6b2c; --mn-t2: #cc84fc; --mn-t3: #7b1f24; --mn-t4: #f58f73; --mn-t5: #0c0c0c; --mn-t6: #fff01f;
-}
+/* Posters: no black blocks (the title is black) and never the field colour. */
+:is(.mn-pair-red.mn-poster, .mn-pair-red .mn-poster) { --mn-t0: #4b4bf0; --mn-t1: #ffd94b; --mn-t2: #cc84fc; --mn-t3: #7b1f24; --mn-t4: #bfe6f2; --mn-t5: #f58f73; --mn-t6: #f3eddb; }
+:is(.mn-pair-sky.mn-poster, .mn-pair-sky .mn-poster) { --mn-t0: #4b4bf0; --mn-t1: #ef5b32; --mn-t2: #ffd94b; --mn-t3: #7b1f24; --mn-t4: #cc84fc; --mn-t5: #f58f73; --mn-t6: #f3eddb; }
+:is(.mn-pair-sun.mn-poster, .mn-pair-sun .mn-poster) { --mn-t0: #4b4bf0; --mn-t1: #ef5b32; --mn-t2: #7b1f24; --mn-t3: #cc84fc; --mn-t4: #bfe6f2; --mn-t5: #f58f73; --mn-t6: #f3eddb; }
 
 /* Motif accent per pair: never the pair's own field colour. */
 .mn-pair-red { --mn-bla: #4b4bf0; }
@@ -128,17 +129,17 @@
 }
 
 /*
- * Posters (after the brand posters): cream paper, ink lines, blocks in two colours of a
- * pair: --mn-a its field colour, --mn-b its squares.
+ * Posters (after the brand posters): printed on their section's own field colour (no
+ * cream), ink lines, blocks in two of the pair's answer tones (never the field colour).
  */
 .mn-poster {
-  --mn-a: var(--mn-bg);
-  --mn-b: var(--mn-sq);
-  background-color: var(--mn-paper);
+  --mn-paper: var(--mn-bg);
+  --mn-a: var(--mn-t1);
+  --mn-b: var(--mn-t0);
+  background-color: var(--mn-bg);
   color: var(--mn-ink);
   container-type: inline-size;
 }
-.mn-cover-poster { --mn-a: #4b4bf0; --mn-b: #ff6b2c; }
 .mn-outline-text {
   color: transparent;
   -webkit-text-stroke: 1px var(--mn-ink);

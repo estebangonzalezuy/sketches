@@ -25,7 +25,7 @@ export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
       <h1 id="mn-title" className="sr-only">
         {meta.title}, {meta.publisher}
       </h1>
-      <div className="mn-poster mn-cover-poster">
+      <div className="mn-poster">
         <Poster className="hidden lg:block" cols={32} rows={18} seed={4} title={TITLE} titleSize={14} flower={{ x: 21.5, y: 9.4, size: 14.5 }} pcts={COVER_PCTS} />
         <Poster className="lg:hidden" cols={18} rows={26} seed={9} title={TITLE} titleSize={22} flower={{ x: 9, y: 14.6, size: 15.5 }} pcts={COVER_PCTS} />
       </div>

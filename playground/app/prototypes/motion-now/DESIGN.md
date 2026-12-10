@@ -28,7 +28,7 @@ rearranging motion lives on inside each chart.
 
 ## Brand graphics (from the Motion, Now posters and motion pieces)
 
-- **Poster**: cream paper sheet, "+" marks in the margin, no slug or reference labels,
+- **Poster**: a sheet in its section's field colour (never cream), "+" marks in the margin, no slug or reference labels,
   blocks cut on the module grid in two colours (some with table hairlines), the title
   in black with its last line set a step right, "the Motion Social Club" in outline type,
   the asterisk bottom-right. The cover is the big poster (landscape ≥ lg, portrait
