@@ -6,20 +6,24 @@ A copy of `motion-now` to try micro-interactions; the original stays as it is. S
 ## Micro-interactions (ALT only)
 
 All in `alt.css`, stepped on the 12 fps clock. On touch, a tap on a card or a chapter title
-switches its hover look on and off (`use-tap-toggle.ts`, `[data-on]`).
+switches its hover look on for 1.5 s, then off again (`use-tap-toggle.ts`, `[data-on]`).
 
 - **Specks** (`specks.tsx`): 2 loose selection squares per card and 3 per chapter, placed
   from a hash of the id (same on server and client), each blinking on for a few frames on
   its own beat (`mn-blink`, step-end).
 - **Number**: a block of the section's first answer colour wipes in behind it from the left
   (`::before`, `scaleX`, `--mn-f300`) and the four handles open out 4 px.
-- **Titles and question headlines** (`hover-words.tsx`): words take three answer colours,
-  one frame after another.
+- **Titles and question headlines** (`hover-words.tsx`): black at rest. On hover a colour
+  runs through the words (three answer colours in turn), each word starting a frame after
+  the last, holding it 2 frames and going back to black (`mn-word-*` keyframes, step-end).
+  The ink boil on titles runs at 500 ms here (2 frames a swap) instead of 750 ms.
+- **Illustrations**: no tilt. Pointing at (or tapping) a module cell of the chapter and
+  footnote illustrations paints, repaints or clears it, like the cover (`KvPixel cells`).
 - **Top answer**: inverts into a tag (type colour field, section colour type).
 - **Index slug**: a square ticks in before "Q01 / 20" while the card is hovered.
-- **Pixel trail** (`pixel-trail.tsx`): a fixed canvas draws the last 7 pointer positions,
-  snapped to a 14 px grid, newest biggest, at 12 fps. Mouse and pen only; off under reduced
-  motion.
+- **Pointer specks** (`pixel-trail.tsx`): while the pointer moves, now and then (22% of
+  12 fps frames) a 6–10 px black square turns up at a random point 22–44 px around it, never
+  under it, and goes after 2–5 frames. Mouse and pen only; off under reduced motion.
 
 ## What It Does
 
@@ -156,7 +160,7 @@ Prototype folder:
 | `chapter-section.tsx`, `question-card.tsx` | Chapter and its cards |
 | `footnote.tsx` | The asterisk, method and colophon |
 | `alt.css` | ALT micro-interactions |
-| `specks.tsx`, `hover-words.tsx`, `pixel-trail.tsx`, `use-tap-toggle.ts` | ALT: blinking specks, word-by-word colour, pointer trail, tap stand-in for hover |
+| `specks.tsx`, `hover-words.tsx`, `pixel-trail.tsx`, `use-tap-toggle.ts` | ALT: blinking specks, word-by-word colour run, pointer specks, tap pulse for hover |
 | `../motion-now/DESIGN.md` | Structure options and visual system (shared with the original) |
 
 Shared code lives in `lib/motion-now/` (see its README):

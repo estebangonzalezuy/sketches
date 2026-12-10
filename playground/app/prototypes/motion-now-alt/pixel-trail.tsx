@@ -3,13 +3,17 @@
 import { useEffect, useRef } from "react";
 import { FRAME_MS } from "@/lib/motion-now/frames";
 
-const CELL = 14;
-const KEEP = 7;
+/** Chance per 12 fps frame (while the pointer moves) that a square turns up. */
+const CHANCE = 0.22;
+const SIDES = [6, 8, 10];
+
+type Sq = { x: number; y: number; s: number; life: number };
 
 /**
- * A short trail of black squares behind the pointer, snapped to a 14 px grid and redrawn at
- * 12 fps: the newest is full size, older ones shrink away. Mouse and pen only (no touch),
- * and off under reduced motion. Drawn on a fixed canvas that never takes pointer events.
+ * Now and then a small black square turns up somewhere on a ring around the pointer (never
+ * under it), holds for a few frames at 12 fps and goes. Only while the pointer moves, mouse
+ * and pen only (no touch), off under reduced motion. Drawn on a fixed canvas that never takes
+ * pointer events.
  */
 export function PixelTrail() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -17,13 +21,16 @@ export function PixelTrail() {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx || !matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const trail: { x: number; y: number }[] = [];
+    const squares: Sq[] = [];
     let last = 0;
     let raf = 0;
-    let target: { x: number; y: number } | null = null;
+    let at: { x: number; y: number } | null = null;
+    let moved = false;
     const ink = getComputedStyle(canvas).color;
     const move = (e: PointerEvent) => {
-      if (e.pointerType !== "touch") target = { x: Math.floor(e.clientX / CELL) * CELL, y: Math.floor(e.clientY / CELL) * CELL };
+      if (e.pointerType === "touch") return;
+      at = { x: e.clientX, y: e.clientY };
+      moved = true;
     };
     const draw = (t: number) => {
       raf = requestAnimationFrame(draw);
@@ -34,17 +41,19 @@ export function PixelTrail() {
         canvas.width = innerWidth * dpr;
         canvas.height = innerHeight * dpr;
       }
-      const head = trail[0];
-      if (target && (!head || head.x !== target.x || head.y !== target.y)) trail.unshift(target);
-      else trail.pop();
-      trail.length = Math.min(trail.length, KEEP);
+      for (const q of squares) q.life--;
+      for (let i = squares.length - 1; i >= 0; i--) if (squares[i].life <= 0) squares.splice(i, 1);
+      if (at && moved && Math.random() < CHANCE) {
+        const a = Math.random() * Math.PI * 2;
+        const r = 22 + Math.random() * 22;
+        const s = SIDES[Math.floor(Math.random() * SIDES.length)];
+        squares.push({ x: Math.round(at.x + Math.cos(a) * r - s / 2), y: Math.round(at.y + Math.sin(a) * r - s / 2), s, life: 2 + Math.floor(Math.random() * 4) });
+      }
+      moved = false;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       ctx.fillStyle = ink;
-      trail.forEach((p, i) => {
-        const s = Math.max(2, CELL * 0.6 * (1 - i / KEEP));
-        ctx.fillRect(p.x + (CELL - s) / 2, p.y + (CELL - s) / 2, s, s);
-      });
+      for (const q of squares) ctx.fillRect(q.x, q.y, q.s, q.s);
     };
     addEventListener("pointermove", move, { passive: true });
     raf = requestAnimationFrame(draw);

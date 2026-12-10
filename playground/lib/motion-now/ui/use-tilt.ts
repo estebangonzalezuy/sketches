@@ -9,11 +9,11 @@ import { useReducedMotion } from "./use-reduced-motion";
  * element (no re-render). Touch: a tap gives a short lean toward the finger. Off under
  * reduced motion.
  */
-export function useTilt(ref: RefObject<HTMLElement | null>, max = 10) {
+export function useTilt(ref: RefObject<HTMLElement | null>, max = 10, on = true) {
   const reduced = useReducedMotion();
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduced) return;
+    if (!el || reduced || !on) return;
     el.style.transition = "transform 700ms var(--mn-f700)";
     let last = 0;
     const lean = (e: PointerEvent) => {
@@ -45,5 +45,5 @@ export function useTilt(ref: RefObject<HTMLElement | null>, max = 10) {
       el.removeEventListener("pointerdown", tap);
       window.clearTimeout(timer);
     };
-  }, [ref, reduced, max]);
+  }, [ref, reduced, max, on]);
 }

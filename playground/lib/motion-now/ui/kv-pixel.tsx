@@ -5,6 +5,7 @@ import { construct, type Pen } from "../kv-construct";
 import type { MotifKind } from "../kv-motif";
 import { boxOf, progress, rectStroke, strokesOf, timeline, type Box, type Stroke } from "../kv-outline";
 import { motifShapes, paint, paintMotif, snap, type Inks } from "../kv-paint";
+import { repaint } from "../poster-layout";
 import { scene } from "../kv-scene";
 import { readInks, toRgb } from "./read-inks";
 import { useReducedMotion } from "./use-reduced-motion";
@@ -20,21 +21,22 @@ type El = { box: Box; strokes: Stroke[]; block: number | null; note?: string[] }
  * A pixel illustration built like a kv-posters Construct: each colour block, then the
  * motif, gets a dashed box with its size, typed notes (the chapter's questions), outlines
  * drawing on with anchors and handles (in 12 fps steps), then snaps in while the marks fade:
- * blocks as pixels, the motif crisp. Then the motif turns slowly. Blocks are coloured by the answer shares. Leans toward the pointer.
+ * blocks as pixels, the motif crisp. Then the motif turns slowly. Blocks are coloured by the answer shares. Leans toward the pointer,
+ * or with `cells`: pointing at (or tapping) a module cell paints, repaints or clears it instead.
  */
-export function KvPixel({ pcts, seed, kind, notes = NONE, className = "" }: { pcts: number[]; seed: number; kind: MotifKind; notes?: string[][]; className?: string }) {
+export function KvPixel({ pcts, seed, kind, notes = NONE, cells = false, className = "" }: { pcts: number[]; seed: number; kind: MotifKind; notes?: string[][]; cells?: boolean; className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
   const pix = useRef<HTMLCanvasElement>(null);
   const vec = useRef<HTMLCanvasElement>(null);
   const over = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
-  useTilt(wrap);
+  useTilt(wrap, 10, !cells);
 
   // props arrive as fresh arrays from the server; restart only when their content changes
-  const sig = JSON.stringify([pcts, seed, kind, notes]);
+  const sig = JSON.stringify([pcts, seed, kind, notes, cells]);
 
   useEffect(() => {
-    const [pcts, seed, kind, notes] = JSON.parse(sig) as [number[], number, MotifKind, string[][]];
+    const [pcts, seed, kind, notes, cells] = JSON.parse(sig) as [number[], number, MotifKind, string[][], boolean];
     const el = wrap.current;
     const pc = pix.current?.getContext("2d", { willReadFrequently: true });
     const oc = over.current?.getContext("2d");
@@ -55,6 +57,9 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, className = "" }: { pc
     const ms = strokesOf(motifShapes(sc));
     els.push({ box: boxOf(ms), strokes: ms, block: null });
     const tl = timeline(els.length - 1);
+    // painted cells (module grid): "x,y" → tone index, or null for cleared to the paper
+    const painted = new Map<string, number | null>();
+    let built = false;
 
     let raf = 0;
     let visible = false;
@@ -77,10 +82,16 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, className = "" }: { pc
           return at >= 0 && ks[at] >= 0.55;
         }),
       };
-      const k = `${state.lines.toFixed(2)}${state.blocks.join()}`;
+      built = state.blocks.every((b, i) => b || sc.tones[i] === null);
+      const k = `${state.lines.toFixed(2)}${state.blocks.join()}${[...painted].join()}`;
       if (k !== key) {
         key = k;
         paint(pc, sc, inks, state);
+        for (const [c, tone] of painted) {
+          const [x, y] = c.split(",").map(Number);
+          pc.fillStyle = tone === null ? inks.bg : inks.tones[tone % inks.tones.length];
+          pc.fillRect(x * u, y * u, u, u);
+        }
         snap(pc, SIZE, palette);
       }
       const W = over.current!.width;
@@ -104,6 +115,27 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, className = "" }: { pc
       for (const c of [over.current, vec.current, lc.canvas]) if (c && c.width !== W) c.width = c.height = W;
       vkey = "";
     };
+    const toneAt = (x: number, y: number) => {
+      const i = sc.blocks.findIndex((b) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
+      return i >= 0 ? sc.tones[i] : null;
+    };
+    let lastCell = "";
+    const poke = (e: PointerEvent) => {
+      if (!built) return;
+      const r = el.getBoundingClientRect();
+      const x = Math.floor(((e.clientX - r.left) / r.width) * sc.modules);
+      const y = Math.floor(((e.clientY - r.top) / r.height) * sc.modules);
+      const c = `${x},${y}`;
+      if (c === lastCell || x < 0 || y < 0 || x >= sc.modules || y >= sc.modules) return;
+      lastCell = c;
+      const now = painted.has(c) ? (painted.get(c) as number | null) : toneAt(x, y);
+      painted.set(c, repaint(now, inks.tones.length, Math.random(), Math.random()));
+      if (!visible || reduced) frame(performance.now());
+    };
+    if (cells) {
+      el.addEventListener("pointermove", poke);
+      el.addEventListener("pointerdown", poke);
+    }
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(el);
@@ -118,6 +150,8 @@ export function KvPixel({ pcts, seed, kind, notes = NONE, className = "" }: { pc
     frame(performance.now());
     return () => {
       cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", poke);
+      el.removeEventListener("pointerdown", poke);
       io.disconnect();
       ro.disconnect();
     };

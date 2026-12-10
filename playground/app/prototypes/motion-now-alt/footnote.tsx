@@ -34,7 +34,7 @@ export function Footnote({ meta, questions }: { meta: Meta; questions: number })
             <span aria-hidden className="inline-block size-3 bg-current" />
           </a>
         </div>
-        <KvPixel pcts={pctsOf("q17")} seed={23} kind="flower" className="mx-auto w-full max-w-md lg:col-span-6" />
+        <KvPixel pcts={pctsOf("q17")} seed={23} kind="flower" cells className="cursor-crosshair mx-auto w-full max-w-md lg:col-span-6" />
       </div>
       <dl className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map(([k, v]) => (

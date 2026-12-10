@@ -28,11 +28,18 @@
 .mn-alt :is(.mn-hl:hover, [data-on] .mn-hl) > .mn-handle:nth-child(4) { translate: 4px 4px; }
 .mn-alt :is(.mn-hl:hover, [data-on] .mn-hl) > .mn-handle:nth-child(5) { translate: -4px 4px; }
 
-/* Titles: words take the answer colours one frame after another. */
-.mn-alt .mn-words > span { transition: color 83ms step-end; transition-delay: calc(var(--i) * 83ms); }
-.mn-alt :is(h2:hover, h3:hover, h2[data-on], [data-on] h3) .mn-words > span:nth-child(3n + 1) { color: var(--mn-t0); }
-.mn-alt :is(h2:hover, h3:hover, h2[data-on], [data-on] h3) .mn-words > span:nth-child(3n + 2) { color: var(--mn-t3); }
-.mn-alt :is(h2:hover, h3:hover, h2[data-on], [data-on] h3) .mn-words > span:nth-child(3n) { color: var(--mn-t1); }
+/* Titles: black at rest. On hover (or a tap) a colour runs through the words, one frame
+   after another, each word holding it for two frames and going back to black. */
+@keyframes mn-word-0 { 0% { color: var(--mn-t0); } 100% { color: inherit; } }
+@keyframes mn-word-1 { 0% { color: var(--mn-t3); } 100% { color: inherit; } }
+@keyframes mn-word-2 { 0% { color: var(--mn-t1); } 100% { color: inherit; } }
+.mn-alt :is(h2:hover, h3:hover, h2[data-on], [data-on] h3) .mn-words > span {
+  animation: mn-word-0 167ms step-end; animation-delay: calc(var(--i) * 83ms);
+}
+.mn-alt :is(h2:hover, h3:hover, h2[data-on], [data-on] h3) .mn-words > span:nth-child(3n + 2) { animation-name: mn-word-1; }
+.mn-alt :is(h2:hover, h3:hover, h2[data-on], [data-on] h3) .mn-words > span:nth-child(3n) { animation-name: mn-word-2; }
+/* The ink boil on the titles a frame quicker than the main site (2 frames a swap, not 3). */
+.mn-root.mn-alt :is(.mn-display-xl, .mn-display-l, .mn-number, .mn-headline, .mn-answer, .mn-poster p:not(.mn-outline-text), .mn-boil) { animation-duration: 500ms; }
 
 /* Top answer: inverts into a tag (type colour field, section colour type). */
 .mn-alt .mn-answer { padding: 0.1em 0.2em; margin-left: -0.2em; background: transparent; transition: background-color 150ms step-end, color 150ms step-end; }

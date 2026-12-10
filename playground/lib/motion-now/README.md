@@ -21,5 +21,5 @@ one brand. `survey.json` is generated from the Tally export with
 - `frames.ts`: the 12 fps clock (stepped `--mn-f*` curves in brand.css, kept in sync by
   `frames.test.ts`). `ui/boil.tsx`: the boil filters (marker look) used by brand.css.
 - `ui/`: `PixelChart` (+ `PixelSheet`: grid on the section colour, columns grow, focus by
-  pointer), `KvPixel` (construct illustration, + `use-tilt`, `read-inks`), `Legend` (focusable rows),
+  pointer), `KvPixel` (construct illustration, + `use-tilt` or `cells` painting, `read-inks`), `Legend` (focusable rows),
   poster, line flower, print marks, count-up and in-view hooks.
