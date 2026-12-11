@@ -159,7 +159,9 @@ MotionNow
 
 Bad data fails `parseSurvey` loudly at build or test time with the question id. Geometry is
 rounded to 2 decimals so server and browser render the same SVG attributes (no hydration
-mismatch).
+mismatch). Count-ups clamp their progress at 0 (`stepProgress` in `lib/motion-now/frames.ts`): the first
+animation-frame timestamp can be a little earlier than the start time, which used to flash a negative
+number for one frame.
 
 ## File Structure
 

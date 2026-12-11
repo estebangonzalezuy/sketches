@@ -18,6 +18,13 @@ export const onFrame = (t: number, unit: "s" | "ms" = "ms") => {
   return Math.floor(t / f + 1e-6) * f;
 };
 
+/**
+ * Progress (0…1) of a `duration` ms animation `elapsed` ms in, stepped to 12 fps. Never below 0: a
+ * requestAnimationFrame timestamp can be a little earlier than the start time read just before it.
+ */
+export const stepProgress = (elapsed: number, duration: number) =>
+  Math.min(1, Math.max(0, onFrame(elapsed) / duration));
+
 /** A delay rounded to whole frames, in ms. */
 export const frameDelay = (ms: number) => Math.round(ms / FRAME_MS) * FRAME_MS;
 
