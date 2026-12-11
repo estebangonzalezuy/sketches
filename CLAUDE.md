@@ -410,3 +410,6 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - A rewrite keeps the browser's URL, so `usePathname()` on a rewritten page (`/motionnow` → `/p/<slug>`)
   is the short path on the client and the target on the server: anything derived from it mismatches
   and breaks hydration (React #418). Resolve aliases (`lib/short-links.ts`) before using the path.
+- Thin outlines or stacked outlined copies inside type that carries the pixel ink filter (`mn-ink*`) dilate
+  into noise. For a 3D extrusion on filtered type use solid ink depth copies and one thick contrasting edge
+  on the face (`motion-now-morph/morph-letter.tsx`).
