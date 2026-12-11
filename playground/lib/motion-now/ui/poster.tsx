@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { PosterArt, type FlowerSpot } from "./poster-art";
 import { useInView } from "./use-in-view";
 
@@ -10,6 +10,8 @@ export type PosterProps = {
   seed: number;
   /** Title lines; the last one is set a step to the right, as on the brand posters. */
   title: string[];
+  /** Replaces the title lines with custom content (same box and type), e.g. animated type. */
+  titleSlot?: ReactNode;
   /** Title size in % of the poster's width. */
   titleSize: number;
   flower: FlowerSpot;
@@ -29,7 +31,7 @@ export type PosterProps = {
  * A Motion, Now poster: blocks, flower and type on a blueprint sheet. Colours come from
  * the parent's --mn-a / --mn-b (see .mn-poster). Draws when it scrolls into view.
  */
-export function Poster({ cols, rows, seed, title, titleSize, flower, compact = false, wire = false, pcts, interactive = false, spin = false, className = "" }: PosterProps) {
+export function Poster({ cols, rows, seed, title, titleSlot, titleSize, flower, compact = false, wire = false, pcts, interactive = false, spin = false, className = "" }: PosterProps) {
   const ref = useRef<HTMLDivElement>(null);
   const active = useInView(ref, 0.15);
   const unit = (n: number, of: number) => `${(n / of) * 100}%`;
@@ -42,7 +44,8 @@ export function Poster({ cols, rows, seed, title, titleSize, flower, compact = f
         className={`pointer-events-none absolute leading-[0.8] font-bold tracking-[-0.05em] transition-opacity duration-700 ${wire ? "mn-outline-text" : ""}`}
         style={{ left: unit(1.4, cols), top: unit(1.5, rows), fontSize: `${titleSize}cqw`, opacity: active ? 1 : 0, transitionDelay: "167ms" }}
       >
-        {title.map((t, i) => (
+        {titleSlot ??
+          title.map((t, i) => (
           <span key={t} className="block" style={{ paddingLeft: i === title.length - 1 && i > 0 ? "0.9em" : 0 }}>
             {t}
           </span>
