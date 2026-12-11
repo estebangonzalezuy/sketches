@@ -410,3 +410,5 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - A rewrite keeps the browser's URL, so `usePathname()` on a rewritten page (`/motionnow` → `/p/<slug>`)
   is the short path on the client and the target on the server: anything derived from it mismatches
   and breaks hydration (React #418). Resolve aliases (`lib/short-links.ts`) before using the path.
+- SVG hit areas sized in viewBox units shrink with the SVG: a handle that is 48px on desktop was 42px at 375px.
+  Measure the rendered box (`boundingBox()`) at 375px and size it so it stays ≥ 44px there.
