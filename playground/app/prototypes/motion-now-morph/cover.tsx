@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { CountUp } from "@/lib/motion-now/ui/count-up";
 import { pctsOf } from "@/lib/motion-now/data";
 import { Poster } from "@/lib/motion-now/ui/poster";
 import type { Meta } from "@/lib/motion-now/types";
+import { MetaTable } from "./meta-table";
 import { MorphTitle } from "./morph-title";
 import { useInView } from "@/lib/motion-now/ui/use-in-view";
 import { useRandomSeed } from "@/lib/motion-now/ui/use-random-seed";
@@ -33,29 +33,9 @@ export function Cover({ meta, questions }: { meta: Meta; questions: number }) {
         <Poster className="hidden lg:block" cols={32} rows={18} seed={seed} title={TITLE} titleSlot={<MorphTitle />} titleSize={14} interactive spin flower={{ x: 21.5, y: 9.4, size: 14.5 }} pcts={COVER_PCTS} />
         <Poster className="lg:hidden" cols={18} rows={26} seed={seed + 5} title={TITLE} titleSlot={<MorphTitle />} titleSize={22} interactive spin flower={{ x: 9, y: 14.6, size: 15.5 }} pcts={COVER_PCTS} />
       </div>
-      <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 px-1 sm:grid-cols-4 lg:mt-10">
-        <Stat label="Respondents">
-          <CountUp value={meta.respondents} run={active} />
-        </Stat>
-        <Stat label="Cities">
-          <CountUp value={meta.cities} run={active} />
-        </Stat>
-        <Stat label="Questions">
-          <CountUp value={questions} run={active} />
-        </Stat>
-        <Stat label={`Fieldwork · launch ${meta.launch}`}>
-          <span className="text-[0.6em] whitespace-nowrap">{meta.fieldwork}</span>
-        </Stat>
-      </dl>
+      <div className="mt-8 px-1 lg:mt-10">
+        <MetaTable meta={meta} questions={questions} run={active} large />
+      </div>
     </section>
-  );
-}
-
-function Stat({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col-reverse gap-2">
-      <dt className="mn-label">{label}</dt>
-      <dd className="mn-number text-[clamp(3rem,7vw,6.5rem)]">{children}</dd>
-    </div>
   );
 }

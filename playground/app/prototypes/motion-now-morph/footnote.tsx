@@ -2,22 +2,14 @@ import { FOOTNOTE_ID } from "./chapter-nav";
 import { pctsOf } from "@/lib/motion-now/data";
 import { KvPixel } from "@/lib/motion-now/ui/kv-pixel";
 import { CropMarks, RegistrationMark } from "@/lib/motion-now/ui/print-marks";
-import { formatNumber } from "@/lib/motion-now/survey";
 import type { Meta } from "@/lib/motion-now/types";
+import { MetaTable } from "./meta-table";
 
 /**
  * The asterisk: a footnote for everyone not counted yet. Paper and ink only, the flower
  * left as a wireframe (not filled in yet), the method as data, and the way in for next time.
  */
 export function Footnote({ meta, questions }: { meta: Meta; questions: number }) {
-  const rows: [string, string][] = [
-    ["Respondents", formatNumber(meta.respondents)],
-    ["Cities", formatNumber(meta.cities)],
-    ["Questions", String(questions)],
-    ["Fieldwork", meta.fieldwork],
-    ["Method", "Anonymous online survey"],
-    ["Published by", meta.publisher],
-  ];
   return (
     <section id={FOOTNOTE_ID} aria-labelledby="mn-footnote-title" className="mn-pair-sun mn-blueprint relative scroll-mt-28 px-4 pt-10 pb-16 sm:px-8 lg:scroll-mt-12 lg:px-10 lg:pt-14 lg:pb-24">
       <div className="grid items-center gap-10 lg:grid-cols-12">
@@ -36,14 +28,9 @@ export function Footnote({ meta, questions }: { meta: Meta; questions: number })
         </div>
         <KvPixel pcts={pctsOf("q17")} seed={23} kind="flower" cells turn className="cursor-crosshair mx-auto w-full max-w-md lg:col-span-6" />
       </div>
-      <dl className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-        {rows.map(([k, v]) => (
-          <div key={k} className="flex items-baseline justify-between gap-4 border-b border-current/30 py-2.5">
-            <dt className="mn-label">{k}</dt>
-            <dd className="mn-body text-right font-bold">{v}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="mt-14">
+        <MetaTable meta={meta} questions={questions} />
+      </div>
       <div className="mt-14 flex items-center justify-between gap-4">
         <span className="mn-label mn-boil mn-colophon font-bold">{meta.publisher}</span>
         <RegistrationMark />

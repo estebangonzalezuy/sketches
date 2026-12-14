@@ -4,6 +4,11 @@ A copy of `motion-now-alt` (itself a copy of `motion-now`) with one change: the 
 title morphs. Everything else, micro-interactions included, is the ALT as it was on
 2026-12-11. Shared code (`lib/motion-now`) is the same; only this folder differs. Private.
 
+Under the cover poster, the method table (respondents, cities, questions, fieldwork,
+method, publisher; `meta-table.tsx`) replaces ALT's row of big numbers so the report's
+context reads right after the title. Its numbers count up; the footnote uses the same table,
+compact and still.
+
 ## Morphing title
 
 "Motion," stays; the second line cycles through `WORDS` in `data.ts` (Now, Moves, Works,
@@ -162,7 +167,7 @@ None added. Fonts: Archivo Narrow (display, numbers, labels) and Lora (reading t
 
 ```
 MotionNow
-├─ Cover ─ Poster ─ PosterArt ─ FlowerMarks; MorphTitle ─ MorphLetter; CountUp
+├─ Cover ─ Poster ─ PosterArt ─ FlowerMarks; MorphTitle ─ MorphLetter; MetaTable ─ CountUp
 ├─ PosterStrip ─ Poster ×6 (doubled for the loop)
 ├─ ChapterNav
 └─ main
@@ -191,6 +196,7 @@ Prototype folder:
 | `footnote.tsx` | The asterisk, method and colophon |
 | `alt.css` | ALT micro-interactions and the morphing title's styles |
 | `morph-title.tsx`, `morph-letter.tsx` | Morphing cover title |
+| `meta-table.tsx` | Method table under the cover and in the footnote |
 | `morph-timeline.ts`, `pose.ts`, `ease.ts`, `data.ts` | Pure: the title's frame timeline, letter poses, cubic-bezier, words and timings (`morph-timeline.test.ts`) |
 | `specks.tsx`, `hover-words.tsx`, `pixel-trail.tsx`, `use-tap-toggle.ts`, `highlight.ts` | ALT: blinking specks, word-by-word colour run, pointer specks, tap pulse for hover |
 | `../motion-now/DESIGN.md` | Structure options and visual system (shared with the original) |
