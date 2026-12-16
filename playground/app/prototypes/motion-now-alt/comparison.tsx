@@ -1,10 +1,10 @@
-import { SOM } from "./takeaways-data";
+import type { TakeawaysCopy } from "./takeaways-data";
 
 /** Motion, Now against State of Motion '26: one row per topic. */
-export function Comparison() {
+export function Comparison({ label, som: SOM }: { label: string; som: TakeawaysCopy["som"] }) {
   return (
     <section aria-labelledby="mn-vs-title" className="mn-pair-sky mn-blueprint px-4 py-12 sm:px-8 lg:px-10 lg:py-16">
-      <p className="mn-label">Contra</p>
+      <p className="mn-label">{label}</p>
       <h2 id="mn-vs-title" className="mn-display-l mt-3">
         <a href={SOM.url} className="underline decoration-2 underline-offset-[0.12em]">
           {SOM.name}

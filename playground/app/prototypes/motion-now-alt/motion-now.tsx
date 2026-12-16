@@ -12,19 +12,19 @@ import { PixelTrail } from "./pixel-trail";
 import { PosterStrip } from "./poster-strip";
 import { ReportTabs } from "./report-tabs";
 import { Takeaways } from "./takeaways";
-import { useTab } from "./use-tab";
+import { useView } from "./use-tab";
 
-/** Motion, Now ALT (micro-interactions, see alt.css). Two tabs (use-tab.ts): the report (cover poster, a strip of chapter posters, five chapters and the footnote, with a sticky chapter index) and the takeaways for the talk. */
+/** Motion, Now ALT (micro-interactions, see alt.css). Two tabs (use-tab.ts): the report (cover poster, a strip of chapter posters, five chapters and the footnote, with a sticky chapter index) and the takeaways for the talk, in English or Spanish. */
 export function MotionNow() {
   const { meta, chapters } = survey;
-  const tab = useTab();
+  const { tab, lang } = useView();
   return (
     <div data-capture-nofilter className="mn-root mn-alt flex flex-1 flex-col overflow-x-clip">
       <BoilFilters />
       <PixelTrail />
-      <ReportTabs tab={tab} />
+      <ReportTabs tab={tab} lang={lang} />
       {tab === "takeaways" ? (
-        <Takeaways />
+        <Takeaways lang={lang} />
       ) : (
         <>
           <Cover meta={meta} questions={questionCount} />
