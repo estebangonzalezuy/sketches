@@ -11,6 +11,21 @@ rail sticks at `--mn-bar-h` (the bar's height, or 0 without it). themotionsocial
 (repo `tmsc`) rewrites `/motionnow`, `/playground-static/*` (the playground's asset prefix)
 and `/shared/fonts/mb/*` to the playground, so the address stays on the club's domain.
 
+## Tabs: Report and Takeaways
+
+A strip at the top switches between the report and **Takeaways**, a findings report for the
+talk (copy in Spanish, as written for it). The tab comes from the URL hash (`use-tab.ts`,
+`useSyncExternalStore` on `hashchange`; the server renders the report), so
+`/motionnow#takeaways` links straight to it and the browser's back button moves between tabs.
+
+- `takeaways-data.ts`: the content, as data: 7 findings (title, key figure, detail, colour
+  pair, "Para el escenario" on 1, 4, 5 and 6), the comparison with State of Motion '26, the
+  pattern across reports with links, what is Motion, Now's own, and the limit.
+- `takeaways.tsx`: header, `FindingCard` ×7 (figure counts up with the ALT highlight),
+  `Comparison`, pattern and the limit line.
+- A text block with the ink filter (`mn-headline`, `mn-display-*`) never carries its own pair
+  background: the filter would wash the field out too. The pair goes on a wrapper.
+
 ## Micro-interactions (ALT only)
 
 All in `alt.css`, stepped on the 12 fps clock. On touch, a tap on a card or a chapter title
@@ -174,6 +189,8 @@ Prototype folder:
 | `chapter-section.tsx`, `question-card.tsx` | Chapter and its cards |
 | `footnote.tsx` | The asterisk, method and colophon |
 | `alt.css` | ALT micro-interactions |
+| `report-tabs.tsx`, `use-tab.ts` | The Report / Takeaways tabs, from the URL hash |
+| `takeaways.tsx`, `finding-card.tsx`, `comparison.tsx`, `takeaways-data.ts` | The Takeaways tab |
 | `specks.tsx`, `hover-words.tsx`, `pixel-trail.tsx`, `use-tap-toggle.ts`, `highlight.ts` | ALT: blinking specks, word-by-word colour run, pointer specks, tap pulse for hover |
 | `../motion-now/DESIGN.md` | Structure options and visual system (shared with the original) |
 
