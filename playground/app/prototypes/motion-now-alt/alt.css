@@ -62,3 +62,5 @@
 /* Takeaways: the small text (body, labels) a step heavier, so it holds up under the boil filter on the coloured fields. */
 .mn-takeaways .mn-body { font-weight: 500; }
 .mn-takeaways .mn-label { font-weight: 700; }
+/* Takeaways titles: 75% of the report's display size; the sections keep their padding, so there is more air. */
+.mn-takeaways .mn-display-l { font-size: clamp(2.625rem, 8.25vw, 7.5rem); }

@@ -26,7 +26,8 @@ links straight to it and the browser's back button moves between views.
   future", 7 points) and the limit.
 - `takeaways.tsx`: header, `FindingCard` ×7 (figure counts up with the ALT highlight),
   `Comparison`, pattern, `Reading` and the limit line. Its small text (`mn-body`, `mn-label`)
-  is a step heavier (500 / 700, `.mn-takeaways` in `alt.css`) so it holds up under the boil filter.
+  is a step heavier (500 / 700, `.mn-takeaways` in `alt.css`) so it holds up under the boil filter, and its titles (`mn-display-l`) are 75% of the report's size
+  with the same section padding.
 - A text block with the ink filter (`mn-headline`, `mn-display-*`) never carries its own pair
   background: the filter would wash the field out too. The pair goes on a wrapper.
 
