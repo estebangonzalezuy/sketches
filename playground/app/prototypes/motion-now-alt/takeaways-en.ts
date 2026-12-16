@@ -43,7 +43,7 @@ export const EN: TakeawaysCopy = {
   ],
   reading: {
     label: "A reading",
-    title: "Reach is not the standard.",
+    title: "The near future.",
     intro: "Something having a lot of reach doesn\u2019t make it the standard. It\u2019s like a musician with a huge following who then can\u2019t sell that many tickets to a show.",
     items: [
       ["Viral AI demos", "Videos made \u201cin one prompt\u201d are impressive, and not long ago they couldn\u2019t be made. They\u2019re news: if the topic interests you, look into it with your own judgement."],

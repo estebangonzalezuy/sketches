@@ -11,7 +11,7 @@ const COPY = { en: EN, es: ES };
 export function Takeaways({ lang }: { lang: Lang }) {
   const t = COPY[lang];
   return (
-    <div lang={lang}>
+    <div lang={lang} className="mn-takeaways">
       <header className="mn-pair-sun mn-blueprint px-4 pt-12 pb-10 sm:px-8 lg:px-10 lg:pt-16">
         <h1 className="mn-display-l">Takeaways</h1>
         <p className="mn-headline mt-6">{t.summary}</p>

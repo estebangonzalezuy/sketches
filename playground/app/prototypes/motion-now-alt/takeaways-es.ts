@@ -43,7 +43,7 @@ export const ES: TakeawaysCopy = {
   ],
   reading: {
     label: "Lectura",
-    title: "El alcance no es el estándar.",
+    title: "El futuro cercano.",
     intro: "Que algo tenga mucho alcance no quiere decir que sea el estándar. Pasa como con un músico con muchísimos seguidores que después no vende esa cantidad de tickets para un show.",
     items: [
       ["Las demos virales de IA", "Los videos hechos \u201cen un prompt\u201d impresionan, y hace poco no se podían hacer. Son una noticia: si te interesa el tema, investigalo con tu propio criterio."],

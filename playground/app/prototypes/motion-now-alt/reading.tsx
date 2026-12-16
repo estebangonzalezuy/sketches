@@ -1,6 +1,6 @@
 import type { TakeawaysCopy } from "./takeaways-data";
 
-/** "Reach is not the standard": a reading of the moment around the data, as numbered points. */
+/** "The near future": a reading of the moment around the data, as numbered points. */
 export function Reading({ r }: { r: TakeawaysCopy["reading"] }) {
   return (
     <section aria-labelledby="mn-reading-title" className="mn-pair-sky mn-blueprint px-4 py-12 sm:px-8 lg:px-10 lg:py-16">

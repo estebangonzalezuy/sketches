@@ -22,10 +22,11 @@ links straight to it and the browser's back button moves between views.
 - `takeaways-data.ts`: the shape of the copy (`TakeawaysCopy`) and the report links.
   `takeaways-es.ts` holds the copy as written for the talk; `takeaways-en.ts` its translation.
   Both have 7 findings (title, key figure, detail, colour pair), the comparison with State of
-  Motion '26, the pattern across reports, what is Motion, Now's own, the reading ("Reach is
-  not the standard", 7 points) and the limit.
+  Motion '26, the pattern across reports, what is Motion, Now's own, the reading ("The near
+  future", 7 points) and the limit.
 - `takeaways.tsx`: header, `FindingCard` ×7 (figure counts up with the ALT highlight),
-  `Comparison`, pattern, `Reading` and the limit line.
+  `Comparison`, pattern, `Reading` and the limit line. Its small text (`mn-body`, `mn-label`)
+  is a step heavier (500 / 700, `.mn-takeaways` in `alt.css`) so it holds up under the boil filter.
 - A text block with the ink filter (`mn-headline`, `mn-display-*`) never carries its own pair
   background: the filter would wash the field out too. The pair goes on a wrapper.
 
