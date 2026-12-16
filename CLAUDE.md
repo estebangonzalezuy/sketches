@@ -410,3 +410,7 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - A rewrite keeps the browser's URL, so `usePathname()` on a rewritten page (`/motionnow` → `/p/<slug>`)
   is the short path on the client and the target on the server: anything derived from it mismatches
   and breaks hydration (React #418). Resolve aliases (`lib/short-links.ts`) before using the path.
+- A canvas `ctx.filter = "blur()"` drawn inside a `clip()` of the same shape loses its soft edge: the
+  clip shaves it off. Clip only the part that must be cut (a wipe line), with a margin of ~3× the blur.
+- Playwright's `page.clock.install()` alone lets time keep running during page load, so frame captures
+  drift. Follow it with `page.clock.pauseAt(...)`, then step with `runFor`.
