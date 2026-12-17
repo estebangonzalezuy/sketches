@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SHORT_LINKS } from "@/lib/short-links";
+import { SHORT_LINKS, shortLink } from "@/lib/short-links";
 import { ThemeToggle } from "./theme-toggle";
 
 /**
@@ -20,7 +20,7 @@ export function PrototypeBar({
 }) {
   // /prototypes/<slug>, /p/<slug>, or a short link (/motionnow), which the browser keeps in the URL
   const [, first = "", second = ""] = usePathname().split("/");
-  const slug = SHORT_LINKS[first] ?? second;
+  const slug = SHORT_LINKS[first] ? shortLink(first).slug : second;
   return (
     <header data-prototype-bar className="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-1 border-b border-border bg-background/80 px-2 backdrop-blur pt-[env(safe-area-inset-top)] box-content">
       {backHref && (

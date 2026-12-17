@@ -17,7 +17,9 @@ A strip at the top switches between the report and **Takeaways**, a findings rep
 English or Spanish (EN / ES at the right of the strip, only on the takeaways). The view comes
 from the URL hash (`use-tab.ts`, `useSyncExternalStore` on `hashchange`; the server renders
 the report): `#takeaways` is English, `#takeaways-es` Spanish, so `/motionnow#takeaways-es`
-links straight to it and the browser's back button moves between views.
+links straight to it and the browser's back button moves between views. `/mntakeaways` (a
+short link with `#takeaways`, `lib/initial-hash.tsx`) opens on the takeaways with no hash, on
+the server too; themotionsocial.club/mntakeaways rewrites to it.
 
 - `takeaways-data.ts`: the shape of the copy (`TakeawaysCopy`) and the report links.
   `takeaways-es.ts` holds the copy as written for the talk; `takeaways-en.ts` its translation.
