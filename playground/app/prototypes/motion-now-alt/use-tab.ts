@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useInitialHash } from "@/lib/initial-hash";
 import type { Lang } from "./takeaways-data";
 
 export type Tab = "report" | "takeaways";
@@ -18,14 +19,15 @@ function subscribe(cb: () => void) {
   return () => removeEventListener("hashchange", cb);
 }
 
-function read(): View {
-  if (location.hash === VIEW_HASH["takeaways-es"]) return "takeaways-es";
-  if (location.hash === VIEW_HASH["takeaways-en"]) return "takeaways-en";
+function viewOf(hash: string): View {
+  if (hash === VIEW_HASH["takeaways-es"]) return "takeaways-es";
+  if (hash === VIEW_HASH["takeaways-en"]) return "takeaways-en";
   return "report";
 }
 
-/** The open view, from the URL hash, so it can be linked; the server renders the report. */
+/** The open view, from the URL hash, so it can be linked. With no hash it is the page's initial hash (a short link like `/mntakeaways`), else the report; the server renders that too. */
 export function useView(): { tab: Tab; lang: Lang } {
-  const v = useSyncExternalStore(subscribe, read, () => "report" as View);
+  const initial = useInitialHash();
+  const v = useSyncExternalStore(subscribe, () => viewOf(location.hash || initial), () => viewOf(initial));
   return v === "report" ? { tab: "report", lang: "en" } : { tab: "takeaways", lang: v === "takeaways-es" ? "es" : "en" };
 }

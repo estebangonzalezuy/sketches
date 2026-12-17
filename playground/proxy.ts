@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { gateEnabled, isValidSession, SESSION_COOKIE } from "@/lib/auth";
 import publicSlugs from "@/lib/generated/public-slugs.json";
-import { SHORT_LINKS } from "@/lib/short-links";
+import { SHORT_LINKS, shortLink } from "@/lib/short-links";
 
 /**
  * Optional password gate for the whole site. Off unless PLAYGROUND_PASSWORD is set
@@ -36,7 +36,7 @@ export async function proxy(request: NextRequest) {
   if (first === "shared") return NextResponse.next();
   const slug = (second ?? "").replace(/\.[a-z0-9]+$/i, "");
   if (!second && first in SHORT_LINKS) {
-    return PUBLIC.has(SHORT_LINKS[first]) ? NextResponse.next() : notFound();
+    return PUBLIC.has(shortLink(first).slug) ? NextResponse.next() : notFound();
   }
   if (first === "p" || first === "og") {
     return PUBLIC.has(slug) ? NextResponse.next() : notFound();
