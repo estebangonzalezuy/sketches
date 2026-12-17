@@ -13,7 +13,8 @@ and `/shared/fonts/mb/*` to the playground, so the address stays on the club's d
 
 ## Tabs: Report and Takeaways
 
-A strip at the top switches between the report and **Takeaways**, a findings report, in
+Takeaways is reached only by link for now (`/mntakeaways`, `#takeaways`): the report shows no
+tab strip. On the takeaways a strip at the top switches back to the report and to **Takeaways**, a findings report, in
 English or Spanish (EN / ES at the right of the strip, only on the takeaways). The view comes
 from the URL hash (`use-tab.ts`, `useSyncExternalStore` on `hashchange`; the server renders
 the report): `#takeaways` is English, `#takeaways-es` Spanish, so `/motionnow#takeaways-es`
