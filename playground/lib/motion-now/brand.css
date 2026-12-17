@@ -186,10 +186,13 @@
 .mn-root :is(.mn-display-xl, .mn-cover-poster p:not(.mn-outline-text)) {
   --ink0: url(#mn-ink-m0); --ink1: url(#mn-ink-m1); --ink2: url(#mn-ink-m2);
 }
-/* Regular-weight headlines and numbers take the thin sets (eroded before pixelating). */
-.mn-root :is(.mn-headline, .mn-number) { --ink0: url(#mn-ink-ts0); --ink1: url(#mn-ink-ts1); --ink2: url(#mn-ink-ts2); }
+/* Below lg the questions and answers (~24px) are too small for the pixel ink: it smudges them into
+   blobs, and iOS Safari can drop them. They take the soft boil of the body text instead (`:not(#_)`
+   only lifts the rule over the title rule above and the ALT timing in alt.css). */
+@media (max-width: 1023px) {
+  .mn-root :is(.mn-headline, .mn-answer):not(#_) { filter: url(#mn-boil-s0); animation: mn-boil-s 250ms step-end infinite; }
+}
 @media (min-width: 1024px) {
-  .mn-root .mn-number { --ink0: url(#mn-ink-tm0); --ink1: url(#mn-ink-tm1); --ink2: url(#mn-ink-tm2); }
   .mn-root :is(.mn-display-xl, .mn-display-l, .mn-cover-poster p:not(.mn-outline-text)) {
     --ink0: url(#mn-ink-l0); --ink1: url(#mn-ink-l1); --ink2: url(#mn-ink-l2);
   }
