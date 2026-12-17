@@ -66,7 +66,8 @@ playground/
   the share link for a public prototype, gate or not. A public prototype can also get a short
   root path (`/motionnow`, served by `app/[alias]/page.tsx` without the prototype bar) in
   `lib/short-links.ts`, e.g. for a custom domain; `slug#hash` starts it on a hash view
-  (`/mntakeaways`, read with `useInitialHash()`).
+  (`/mntakeaways`, read with `useInitialHash()`). A `favicon.svg` in a prototype's folder becomes
+  its tab icon (`prototypeMetadata(meta, "<slug>")`, `/p/<slug>` and short links).
 - **Gallery** is built at build time from metadata, sorted by `updatedAt`. Cards show
   static thumbnails (light and dark, switched by CSS). Never embed live iframes.
 - **Next.js 16 is newer than your training data.** `middleware.ts` is now `proxy.ts`;

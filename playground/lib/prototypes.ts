@@ -11,10 +11,19 @@ export type Prototype = PrototypeMetadata & {
   thumbnail: { light: string; dark: string } | null;
   /** Social preview assets in public/og/ (public prototypes only). */
   og: { image: string | null; video: string | null };
+  /** `favicon.svg` in the prototype's folder, as a data URI (works on any host that rewrites to it), or null. */
+  icon: string | null;
 };
 
 const PROTOTYPES_DIR = join(process.cwd(), "app", "prototypes");
 const PUBLIC_DIR = join(process.cwd(), "public");
+
+/** A prototype's own favicon (`app/prototypes/<slug>/favicon.svg`) as a data URI, or null. */
+export function prototypeIcon(slug: string): string | null {
+  const path = join(PROTOTYPES_DIR, slug, "favicon.svg");
+  if (!existsSync(path)) return null;
+  return `data:image/svg+xml;base64,${readFileSync(path).toString("base64")}`;
+}
 
 function asset(path: string): string | null {
   return existsSync(join(PUBLIC_DIR, path)) ? `/${path}` : null;
@@ -39,6 +48,7 @@ export function listPrototypes(): Prototype[] {
       slug,
       thumbnail: light && dark ? { light, dark } : null,
       og: { image: asset(`og/${slug}.png`), video: asset(`og/${slug}.mp4`) },
+      icon: prototypeIcon(slug),
     });
   }
   return out.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
