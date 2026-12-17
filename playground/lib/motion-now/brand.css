@@ -173,6 +173,12 @@
   33.333% { filter: var(--ink1); }
   66.667% { filter: var(--ink2); }
 }
+/* Below lg the boil holds still: every frame is the first seed, so type, charts and the cover keep
+   their hand-drawn edge without shaking on a phone. */
+@media (max-width: 1023px) {
+  @keyframes mn-boil-s { 0%, 100% { filter: url(#mn-boil-s0); } }
+  @keyframes mn-ink { 0%, 100% { filter: var(--ink0); } }
+}
 .mn-root :is(.mn-label, .mn-body, .mn-outline-text, svg:not(.mn-boil-defs), canvas, dt, dd) {
   filter: url(#mn-boil-s0);
   animation: mn-boil-s 250ms step-end infinite;
