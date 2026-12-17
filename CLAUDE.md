@@ -419,3 +419,7 @@ Add to this list whenever something breaks and gets fixed. Newest last.
   sample to nothing and type vanishes. Mark such roots `data-capture-nofilter` (capture CSS turns filters off).
 - Stopping `npx next start` by its command line leaves its `next-server` child alive on the port, and the
   next capture silently serves that old build. Kill the `next-server` PID too.
+- The pixel ink filter turns ~24px text into unreadable blobs on phones (and a CSS rule meant to give it a thinner
+  set never applied: an `:is()` list takes its most specific member, here `.mn-poster p:not(…)`, 0,2,1). Below lg,
+  Motion, Now questions and answers use the soft boil; `lib/motion-now/ui/boil.test.ts` checks every `url(#mn-…)`
+  filter the CSS uses exists.

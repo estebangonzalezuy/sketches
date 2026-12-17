@@ -1,5 +1,5 @@
 /** Displacement amounts (px): soft boil for text, charts and art. */
-const SOFT = { id: "mn-boil-s", freq: 0.09, scale: 2 };
+export const SOFT = { id: "mn-boil-s", freq: 0.09, scale: 2 };
 
 /**
  * Ink: the title treatment (after the "What the tech!" marker pieces). The letters are
@@ -10,7 +10,7 @@ const SOFT = { id: "mn-boil-s", freq: 0.09, scale: 2 };
  * put. Sizes: `l` for type over ~100 px, `m` ~50–100 px, `s` for headlines and small
  * display type (brand.css picks one per element and breakpoint).
  */
-const INK = [
+export const INK = [
   { id: "mn-ink-l", dilate: 0, wobble: 0, edge: 0.06, rough: 1.5, px: 6, round: 2 },
   { id: "mn-ink-m", dilate: 0, wobble: 0, edge: 0.08, rough: 1, px: 4, round: 1.4 },
   { id: "mn-ink-s", dilate: 0, wobble: 0, edge: 0.1, rough: 0.5, px: 2, round: 0.6 },
