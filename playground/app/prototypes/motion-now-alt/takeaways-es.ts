@@ -2,22 +2,22 @@ import type { TakeawaysCopy } from "./takeaways-data";
 
 /** Takeaways in Spanish, as written for the talk. */
 export const ES: TakeawaysCopy = {
-  summary: "126 respuestas, 75 ciudades",
+  summary: "138 respuestas, 81 ciudades",
   findings: [
-    { title: "El trabajo llega por la gente que conocés.", stat: 68, pair: "red",
-      body: "El 68% consiguió sus últimos proyectos por contactos o referidos. LinkedIn queda en 34% y las plataformas en 3%." },
+    { title: "El trabajo llega por la gente que conocés.", stat: 66, pair: "red",
+      body: "El 66% consiguió sus últimos proyectos por contactos o referidos. LinkedIn queda en 34% y las plataformas en 3%." },
     { title: "Es un oficio de gente que trabaja sola.", stat: 55, pair: "sky",
       body: "El 55% trabaja solo y el 51% es freelance." },
-    { title: "Los baches son la norma.", stat: 63, pair: "sun",
-      body: "El 63% tuvo un hueco sin trabajo que no planeó el último año, y el 49% tuvo uno de un mes o más." },
-    { title: "Los presupuestos bajan, pero las tarifas aguantan.", stat: 41, pair: "red",
-      body: "El 41% dice que los presupuestos de sus clientes bajaron. Solo al 14% le bajó la tarifa, y al 42% le subió." },
-    { title: "La IA ya es del día a día, pero nadie sabe el daño.", stat: 41, pair: "sky",
-      body: "El 41% la usa todos los días. Ante \u201c¿perdiste algún proyecto por la IA?\u201d, la respuesta más común es \u201cno sé\u201d (48%)." },
+    { title: "Los baches son la norma.", stat: 65, pair: "sun",
+      body: "El 65% tuvo un hueco sin trabajo que no planeó el último año, y el 49% tuvo uno de un mes o más." },
+    { title: "Los presupuestos bajan, pero las tarifas aguantan.", stat: 40, pair: "red",
+      body: "El 40% dice que los presupuestos de sus clientes bajaron. Solo al 13% le bajó la tarifa, y al 42% le subió." },
+    { title: "La IA ya es del día a día, pero nadie sabe el daño.", stat: 42, pair: "sky",
+      body: "El 42% la usa todos los días. Ante \u201c¿perdiste algún proyecto por la IA?\u201d, la respuesta más común es \u201cno sé\u201d (46%)." },
     { title: "Human + Tool.", stat: 67, pair: "sun",
       body: "El 67% ya se armó herramientas propias con IA." },
-    { title: "Preocupa el oficio, no tanto lo propio.", stat: 77, pair: "red",
-      body: "El 77% cree que en 3 a 5 años el oficio va a estar desafiado o achicándose, pero para los próximos 6 meses solo el 28% espera que le vaya peor." },
+    { title: "Preocupa el oficio, no tanto lo propio.", stat: 78, pair: "red",
+      body: "El 78% cree que en 3 a 5 años el oficio va a estar desafiado o achicándose, pero para los próximos 6 meses solo el 28% espera que le vaya peor." },
   ],
   versus: "Contra",
   som: {
@@ -25,12 +25,12 @@ export const ES: TakeawaysCopy = {
     url: "https://report.mdmunich.de/",
     who: "Motion Design Munich, 170 personas, solo Alemania",
     rows: [
-      ["Muestra más veterana", "Allá el 74% lleva 8 años o más en el oficio, y solo el 8% lleva 3 años o menos. En Motion, Now el grupo más grande es el de 3 a 7 años (43%). Es otra generación."],
+      ["Muestra más veterana", "Allá el 74% lleva 8 años o más en el oficio, y solo el 8% lleva 3 años o menos. En Motion, Now el grupo más grande es el de 3 a 7 años (42%). Es otra generación."],
       ["El mismo modelo de trabajo", "El 54% es freelance y 3 de cada 4 trabajan por su cuenta. Coincide con nuestro 51%."],
-      ["Herramientas", "After Effects domina en las dos (96% allá, 90% acá). La diferencia está en 3D: allá Cinema 4D llega al 51%, acá al 21%, y en cambio aparece Cavalry con 25%. Lo que más quieren aprender allá es Blender, Rive y Houdini."],
-      ["IA", "Allá el 85% usa alguna herramienta de IA (Firefly 48%, Midjourney 45%) y el 61% cree que la IA va a bajar mucho los presupuestos de proyectos estándar. Acá el 41% dice que los presupuestos ya bajaron."],
+      ["Herramientas", "After Effects domina en las dos (96% allá, 90% acá). La diferencia está en 3D: allá Cinema 4D llega al 51%, acá al 19%, y en cambio aparece Cavalry con 25%. Lo que más quieren aprender allá es Blender, Rive y Houdini."],
+      ["IA", "Allá el 85% usa alguna herramienta de IA (Firefly 48%, Midjourney 45%) y el 61% cree que la IA va a bajar mucho los presupuestos de proyectos estándar. Acá el 40% dice que los presupuestos ya bajaron."],
       ["Ingresos", "Al 44% le subieron y al 28% le bajaron. Es el mismo patrón que el nuestro: más gente sube que baja."],
-      ["Futuro", "El 51% de los freelancers espera que el motion se valore menos. Acá el 77% ve el oficio desafiado o achicándose."],
+      ["Futuro", "El 51% de los freelancers espera que el motion se valore menos. Acá el 78% ve el oficio desafiado o achicándose."],
     ],
   },
   patternLabel: "Patrón con todos los reportes",
@@ -39,7 +39,7 @@ export const ES: TakeawaysCopy = {
   own: [
     "Es global y no de un solo país.",
     "Pregunta por las herramientas que la gente se arma con IA.",
-    "Deja ver la duda sobre la IA con ese 48% que dice \u201cno sé\u201d.",
+    "Deja ver la duda sobre la IA con ese 46% que dice \u201cno sé\u201d.",
   ],
   reading: {
     label: "Lectura",
@@ -55,5 +55,5 @@ export const ES: TakeawaysCopy = {
       ["El ritmo", "El cambio más grande son los tiempos de trabajo. Lo que antes tomaba dos días, hoy, si lleva más de uno, se siente como frenarse."],
     ],
   },
-  limit: { label: "El límite, en una línea", quote: "Es una foto, no un censo.", note: "126 respuestas y Europa es el 67%." },
+  limit: { label: "El límite, en una línea", quote: "Es una foto, no un censo.", note: "138 respuestas y Europa es el 63%." },
 };
