@@ -25,12 +25,14 @@ export function Takeaways({ lang }: { lang: Lang }) {
           {t.patternLabel}
         </h2>
         <p className="mn-headline mt-5 max-w-[40ch] text-balance">{t.pattern}</p>
-        <ul className="mn-body mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          {REPORTS.map((r) => (
-            <li key={r.name}>
-              <a href={r.url} className="inline-flex min-h-11 items-center underline underline-offset-4">
+        <ul className="mt-8 grid gap-x-10 lg:grid-cols-2">
+          {REPORTS.map((r, i) => (
+            <li key={r.name} className="border-t border-current pt-2 pb-6">
+              <a href={r.url} className="mn-label inline-flex min-h-11 items-center underline underline-offset-4">
                 {r.name}
               </a>
+              <p className="mn-body font-bold">{t.reports[i].who}</p>
+              <p className="mn-body mt-2 max-w-[60ch]">{t.reports[i].note}</p>
             </li>
           ))}
         </ul>

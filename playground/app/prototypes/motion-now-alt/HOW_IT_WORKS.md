@@ -30,7 +30,8 @@ the server too; themotionsocial.club/mntakeaways rewrites to it.
 - `takeaways-data.ts`: the shape of the copy (`TakeawaysCopy`) and the report links.
   `takeaways-es.ts` holds the copy as written for the talk; `takeaways-en.ts` its translation.
   Both have 7 findings (title, key figure, detail, colour pair), the comparison with State of
-  Motion '26, the pattern across reports, what is Motion, Now's own, the reading ("The near
+  Motion '26, the pattern across reports (each report linked with who it surveyed and
+  what it found: Major Players, GoodList, YunoJuno; figures read from their own reports), what is Motion, Now's own, the reading ("The near
   future", 7 points) and the limit.
 - `takeaways.tsx`: header, `FindingCard` ×7 (figure counts up with the ALT highlight),
   `Comparison`, pattern, `Reading` and the limit line. Its small text (`mn-body`, `mn-label`)
