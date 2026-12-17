@@ -1,4 +1,8 @@
-# Motion, Now ALT
+# Motion, Now (ALT)
+
+Titled "Motion, Now" (the folder keeps `-alt`). `favicon.svg` (the flower, sun on blue) is the
+tab icon on every route that shows it, inlined as a data URI so it also works through rewrites
+(themotionsocial.club/motionnow).
 
 A copy of `motion-now` to try micro-interactions; the original stays as it is. Shared code
 (`lib/motion-now`) is the same; only this folder differs.
@@ -197,6 +201,7 @@ Prototype folder:
 | `chapter-section.tsx`, `question-card.tsx` | Chapter and its cards |
 | `footnote.tsx` | The asterisk, method and colophon |
 | `alt.css` | ALT micro-interactions |
+| `favicon.svg` | Tab icon (`prototypeMetadata(meta, slug)`, `/p/<slug>`, short links) |
 | `report-tabs.tsx`, `use-tab.ts` | The Report / Takeaways tabs and EN / ES, from the URL hash |
 | `takeaways.tsx`, `finding-card.tsx`, `comparison.tsx`, `reading.tsx` | The Takeaways tab |
 | `takeaways-data.ts`, `takeaways-es.ts`, `takeaways-en.ts` | Its copy: shape, Spanish, English |

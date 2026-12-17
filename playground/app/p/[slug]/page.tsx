@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/p/[slug]">): Prom
     title: { absolute: p.title },
     description: p.description,
     alternates: { canonical: url },
+    icons: p.icon ? { icon: { url: p.icon, type: "image/svg+xml", sizes: "any" } } : undefined,
     openGraph: {
       type: "website",
       url,
