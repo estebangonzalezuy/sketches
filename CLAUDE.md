@@ -410,3 +410,10 @@ Add to this list whenever something breaks and gets fixed. Newest last.
 - A rewrite keeps the browser's URL, so `usePathname()` on a rewritten page (`/motionnow` → `/p/<slug>`)
   is the short path on the client and the target on the server: anything derived from it mismatches
   and breaks hydration (React #418). Resolve aliases (`lib/short-links.ts`) before using the path.
+- The Motion, Now ink filter (`mn-headline`, `mn-display-*`, `mn-number`) filters the whole element box, so a
+  pair class (`mn-pair-*`, which sets a background) on the same element washes the field and the type out.
+  Put the pair on a wrapper.
+- Thumbnails are captured at `deviceScaleFactor: 0.5`, where per-pixel SVG filters (the Motion, Now ink) can
+  sample to nothing and type vanishes. Mark such roots `data-capture-nofilter` (capture CSS turns filters off).
+- Stopping `npx next start` by its command line leaves its `next-server` child alive on the port, and the
+  next capture silently serves that old build. Kill the `next-server` PID too.

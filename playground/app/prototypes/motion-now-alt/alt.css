@@ -58,3 +58,9 @@
 
 /* Colophon: bold with a finer pixel ink than the titles (specific enough to beat the title rule in brand.css, whose :is() list carries 0,3,1). */
 .mn-root.mn-alt .mn-label.mn-boil.mn-colophon { --ink0: url(#mn-ink-xs0); --ink1: url(#mn-ink-xs1); --ink2: url(#mn-ink-xs2); }
+
+/* Takeaways: the small text (body, labels) a step heavier, so it holds up under the boil filter on the coloured fields. */
+.mn-takeaways .mn-body { font-weight: 500; }
+.mn-takeaways .mn-label { font-weight: 700; }
+/* Takeaways titles: 75% of the report's display size; the sections keep their padding, so there is more air. */
+.mn-takeaways .mn-display-l { font-size: clamp(2.625rem, 8.25vw, 7.5rem); }

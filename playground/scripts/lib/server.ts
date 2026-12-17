@@ -78,6 +78,8 @@ export async function startSession(port: number): Promise<Session> {
 export const CAPTURE_CSS = `
   body > header, header.sticky, [data-capture-hide] { display: none !important; }
   [data-capture-content] { padding-right: 0 !important; }
+  /* Captures run at half resolution, where per-pixel SVG filters (e.g. Motion, Now's ink) can sample to nothing. */
+  [data-capture-nofilter], [data-capture-nofilter] * { filter: none !important; }
 `;
 
 export async function hideChrome(ctx: import("playwright").BrowserContext) {

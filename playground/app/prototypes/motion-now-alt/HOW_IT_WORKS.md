@@ -11,6 +11,26 @@ rail sticks at `--mn-bar-h` (the bar's height, or 0 without it). themotionsocial
 (repo `tmsc`) rewrites `/motionnow`, `/playground-static/*` (the playground's asset prefix)
 and `/shared/fonts/mb/*` to the playground, so the address stays on the club's domain.
 
+## Tabs: Report and Takeaways
+
+A strip at the top switches between the report and **Takeaways**, a findings report, in
+English or Spanish (EN / ES at the right of the strip, only on the takeaways). The view comes
+from the URL hash (`use-tab.ts`, `useSyncExternalStore` on `hashchange`; the server renders
+the report): `#takeaways` is English, `#takeaways-es` Spanish, so `/motionnow#takeaways-es`
+links straight to it and the browser's back button moves between views.
+
+- `takeaways-data.ts`: the shape of the copy (`TakeawaysCopy`) and the report links.
+  `takeaways-es.ts` holds the copy as written for the talk; `takeaways-en.ts` its translation.
+  Both have 7 findings (title, key figure, detail, colour pair), the comparison with State of
+  Motion '26, the pattern across reports, what is Motion, Now's own, the reading ("The near
+  future", 7 points) and the limit.
+- `takeaways.tsx`: header, `FindingCard` ×7 (figure counts up with the ALT highlight),
+  `Comparison`, pattern, `Reading` and the limit line. Its small text (`mn-body`, `mn-label`)
+  is a step heavier (500 / 700, `.mn-takeaways` in `alt.css`) so it holds up under the boil filter, and its titles (`mn-display-l`) are 75% of the report's size
+  with the same section padding.
+- A text block with the ink filter (`mn-headline`, `mn-display-*`) never carries its own pair
+  background: the filter would wash the field out too. The pair goes on a wrapper.
+
 ## Micro-interactions (ALT only)
 
 All in `alt.css`, stepped on the 12 fps clock. On touch, a tap on a card or a chapter title
@@ -174,6 +194,9 @@ Prototype folder:
 | `chapter-section.tsx`, `question-card.tsx` | Chapter and its cards |
 | `footnote.tsx` | The asterisk, method and colophon |
 | `alt.css` | ALT micro-interactions |
+| `report-tabs.tsx`, `use-tab.ts` | The Report / Takeaways tabs and EN / ES, from the URL hash |
+| `takeaways.tsx`, `finding-card.tsx`, `comparison.tsx`, `reading.tsx` | The Takeaways tab |
+| `takeaways-data.ts`, `takeaways-es.ts`, `takeaways-en.ts` | Its copy: shape, Spanish, English |
 | `specks.tsx`, `hover-words.tsx`, `pixel-trail.tsx`, `use-tap-toggle.ts`, `highlight.ts` | ALT: blinking specks, word-by-word colour run, pointer specks, tap pulse for hover |
 | `../motion-now/DESIGN.md` | Structure options and visual system (shared with the original) |
 
