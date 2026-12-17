@@ -22,7 +22,7 @@ export function MotionNow() {
     <div data-capture-nofilter className="mn-root mn-alt flex flex-1 flex-col overflow-x-clip">
       <BoilFilters />
       <PixelTrail />
-      <ReportTabs tab={tab} lang={lang} />
+      {tab === "takeaways" && <ReportTabs tab={tab} lang={lang} />}
       {tab === "takeaways" ? (
         <Takeaways lang={lang} />
       ) : (

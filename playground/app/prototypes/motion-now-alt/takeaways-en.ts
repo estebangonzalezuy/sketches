@@ -2,22 +2,22 @@ import type { TakeawaysCopy } from "./takeaways-data";
 
 /** Takeaways in English, translated from the Spanish copy (takeaways-es.ts). */
 export const EN: TakeawaysCopy = {
-  summary: "126 responses, 75 cities",
+  summary: "138 responses, 81 cities",
   findings: [
-    { title: "Work comes through the people you know.", stat: 68, pair: "red",
-      body: "68% got their latest projects through contacts or referrals. LinkedIn sits at 34% and platforms at 3%." },
+    { title: "Work comes through the people you know.", stat: 66, pair: "red",
+      body: "66% got their latest projects through contacts or referrals. LinkedIn sits at 34% and platforms at 3%." },
     { title: "It\u2019s a craft of people working alone.", stat: 55, pair: "sky",
       body: "55% work alone and 51% are freelance." },
-    { title: "Dry spells are the norm.", stat: 63, pair: "sun",
-      body: "63% had an unplanned gap without work in the last year, and 49% had one of a month or more." },
-    { title: "Budgets drop, but rates hold.", stat: 41, pair: "red",
-      body: "41% say their clients\u2019 budgets went down. Only 14% saw their rate drop, and 42% saw it rise." },
-    { title: "AI is everyday now, but nobody knows the damage.", stat: 41, pair: "sky",
-      body: "41% use it every day. Asked \u201chave you lost a project to AI?\u201d, the most common answer is \u201cI don\u2019t know\u201d (48%)." },
+    { title: "Dry spells are the norm.", stat: 65, pair: "sun",
+      body: "65% had an unplanned gap without work in the last year, and 49% had one of a month or more." },
+    { title: "Budgets drop, but rates hold.", stat: 40, pair: "red",
+      body: "40% say their clients\u2019 budgets went down. Only 13% saw their rate drop, and 42% saw it rise." },
+    { title: "AI is everyday now, but nobody knows the damage.", stat: 42, pair: "sky",
+      body: "42% use it every day. Asked \u201chave you lost a project to AI?\u201d, the most common answer is \u201cI don\u2019t know\u201d (46%)." },
     { title: "Human + Tool.", stat: 67, pair: "sun",
       body: "67% have already built their own tools with AI." },
-    { title: "The worry is the craft, not so much oneself.", stat: 77, pair: "red",
-      body: "77% think that in 3 to 5 years the craft will be challenged or shrinking, but for the next 6 months only 28% expect to do worse." },
+    { title: "The worry is the craft, not so much oneself.", stat: 78, pair: "red",
+      body: "78% think that in 3 to 5 years the craft will be challenged or shrinking, but for the next 6 months only 28% expect to do worse." },
   ],
   versus: "Versus",
   som: {
@@ -25,12 +25,12 @@ export const EN: TakeawaysCopy = {
     url: "https://report.mdmunich.de/",
     who: "Motion Design Munich, 170 people, Germany only",
     rows: [
-      ["An older sample", "There, 74% have 8 or more years in the craft, and only 8% have 3 years or less. In Motion, Now the largest group is 3 to 7 years (43%). It\u2019s another generation."],
+      ["An older sample", "There, 74% have 8 or more years in the craft, and only 8% have 3 years or less. In Motion, Now the largest group is 3 to 7 years (42%). It\u2019s another generation."],
       ["The same way of working", "54% are freelance and 3 in 4 work on their own. It matches our 51%."],
-      ["Tools", "After Effects leads in both (96% there, 90% here). The difference is 3D: there Cinema 4D reaches 51%, here 21%, while Cavalry shows up with 25%. What they most want to learn there is Blender, Rive and Houdini."],
-      ["AI", "There, 85% use some AI tool (Firefly 48%, Midjourney 45%) and 61% think AI will cut budgets for standard projects a lot. Here, 41% say budgets have already gone down."],
+      ["Tools", "After Effects leads in both (96% there, 90% here). The difference is 3D: there Cinema 4D reaches 51%, here 19%, while Cavalry shows up with 25%. What they most want to learn there is Blender, Rive and Houdini."],
+      ["AI", "There, 85% use some AI tool (Firefly 48%, Midjourney 45%) and 61% think AI will cut budgets for standard projects a lot. Here, 40% say budgets have already gone down."],
       ["Income", "44% saw it rise and 28% saw it fall. Same pattern as ours: more people go up than down."],
-      ["Future", "51% of freelancers expect motion to be valued less. Here, 77% see the craft challenged or shrinking."],
+      ["Future", "51% of freelancers expect motion to be valued less. Here, 78% see the craft challenged or shrinking."],
     ],
   },
   patternLabel: "The pattern across every report",
@@ -39,7 +39,7 @@ export const EN: TakeawaysCopy = {
   own: [
     "It\u2019s global, not a single country.",
     "It asks about the tools people build with AI.",
-    "It shows the doubt about AI, with that 48% saying \u201cI don\u2019t know\u201d.",
+    "It shows the doubt about AI, with that 46% saying \u201cI don\u2019t know\u201d.",
   ],
   reading: {
     label: "A reading",
@@ -55,5 +55,5 @@ export const EN: TakeawaysCopy = {
       ["The pace", "The biggest change is how long work takes. What used to take two days now feels slow if it takes more than one."],
     ],
   },
-  limit: { label: "The limit, in one line", quote: "A snapshot, not a census.", note: "126 responses, and Europe is 67%." },
+  limit: { label: "The limit, in one line", quote: "A snapshot, not a census.", note: "138 responses, and Europe is 63%." },
 };
