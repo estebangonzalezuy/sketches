@@ -1,8 +1,7 @@
 # Motion, Now (ALT)
 
-Titled "Motion, Now" (the folder keeps `-alt`). Below lg, questions and answers drop the
-pixel ink for the soft boil (brand.css), so they stay readable on phones, and the boil holds
-still there (no frame-by-frame shake on the cover, type and charts). `favicon.svg` (the flower, sun on blue) is the
+Titled "Motion, Now" (the folder keeps `-alt`). Below lg (phones, tablets) the boil and
+ink filters are off (brand.css): type, charts and the cover are drawn clean, with no warp or shake. `favicon.svg` (the flower, sun on blue) is the
 tab icon on every route that shows it, inlined as a data URI so it also works through rewrites
 (themotionsocial.club/motionnow).
 

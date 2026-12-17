@@ -173,11 +173,13 @@
   33.333% { filter: var(--ink1); }
   66.667% { filter: var(--ink2); }
 }
-/* Below lg the boil holds still: every frame is the first seed, so type, charts and the cover keep
-   their hand-drawn edge without shaking on a phone. */
+/* Below lg there is no boil or ink at all: both animations run every element's filter, and here
+   they hold it at none, so type, charts and the cover are drawn clean, with no warp or shake. */
 @media (max-width: 1023px) {
-  @keyframes mn-boil-s { 0%, 100% { filter: url(#mn-boil-s0); } }
-  @keyframes mn-ink { 0%, 100% { filter: var(--ink0); } }
+  @keyframes mn-boil-s { 0%, 100% { filter: none; } }
+  @keyframes mn-ink { 0%, 100% { filter: none; } }
+  /* and with the animations off (reduced motion) the static filter goes too */
+  .mn-root :not(#_) { filter: none; }
 }
 .mn-root :is(.mn-label, .mn-body, .mn-outline-text, svg:not(.mn-boil-defs), canvas, dt, dd) {
   filter: url(#mn-boil-s0);
@@ -191,12 +193,6 @@
 }
 .mn-root :is(.mn-display-xl, .mn-cover-poster p:not(.mn-outline-text)) {
   --ink0: url(#mn-ink-m0); --ink1: url(#mn-ink-m1); --ink2: url(#mn-ink-m2);
-}
-/* Below lg the questions and answers (~24px) are too small for the pixel ink: it smudges them into
-   blobs, and iOS Safari can drop them. They take the soft boil of the body text instead (`:not(#_)`
-   only lifts the rule over the title rule above and the ALT timing in alt.css). */
-@media (max-width: 1023px) {
-  .mn-root :is(.mn-headline, .mn-answer):not(#_) { filter: url(#mn-boil-s0); animation: mn-boil-s 250ms step-end infinite; }
 }
 @media (min-width: 1024px) {
   .mn-root :is(.mn-display-xl, .mn-display-l, .mn-cover-poster p:not(.mn-outline-text)) {
