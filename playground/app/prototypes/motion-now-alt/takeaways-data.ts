@@ -12,6 +12,8 @@ export type TakeawaysCopy = {
   som: { name: string; url: string; who: string; rows: [string, string][] };
   patternLabel: string;
   pattern: string;
+  /** One entry per REPORTS item, same order: who it surveyed, and what it found. */
+  reports: { who: string; note: string }[];
   ownLabel: string;
   own: string[];
   reading: { label: string; title: string; intro: string; items: [string, string][] };

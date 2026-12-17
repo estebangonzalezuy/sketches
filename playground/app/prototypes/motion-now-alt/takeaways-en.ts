@@ -35,6 +35,12 @@ export const EN: TakeawaysCopy = {
   },
   patternLabel: "The pattern across every report",
   pattern: "Work comes through contacts, rates hold even as budgets drop, AI is daily for about 4 in 10, and people worry more about the craft\u2019s future than their own.",
+  reports: [
+    { who: "Germany, 170 people in motion.", note: "The one we compared above: the same freelance model, more people whose income rose than fell, and more pessimism about how much motion will be valued." },
+    { who: "UK, 4,024 people across the creative industries.", note: "78% use AI at least weekly and 44% every day, yet only 5% say it cut their workload significantly. Day rates rose 1.2%, the least since before Covid. And it says motion has gone from a specialism to a baseline expectation." },
+    { who: "Creative freelancers in Amsterdam, Berlin, London and Paris.", note: "Network and referrals are the first way to find work, ahead of LinkedIn and Instagram. AI is used to organise ideas and sketch directions, not to replace the craft. The underlying theme is pace: more output in less time. A senior motion designer charges \u20ac600\u2013700 a day in Amsterdam or Berlin." },
+    { who: "UK, 182,000+ freelance hiring data points from 2024 and 2025.", note: "More than 4 in 5 bookings come through the client\u2019s own network. Creatives\u2019 day rate rose from \u00a3397 to \u00a3417, about 5%, and a motion designer averages \u00a3385 a day. AI barely moves rates." },
+  ],
   ownLabel: "What only Motion, Now shows",
   own: [
     "It\u2019s global, not a single country.",

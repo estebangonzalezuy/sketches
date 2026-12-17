@@ -35,6 +35,12 @@ export const ES: TakeawaysCopy = {
   },
   patternLabel: "Patrón con todos los reportes",
   pattern: "El trabajo llega por contactos, las tarifas aguantan aunque los presupuestos bajen, la IA es diaria para más o menos 4 de cada 10, y preocupa más el futuro del oficio que el propio.",
+  reports: [
+    { who: "Alemania, 170 personas del motion.", note: "Es el que comparamos arriba: el mismo modelo freelance, más gente a la que le suben los ingresos que a la que le bajan, y más pesimismo sobre cuánto se va a valorar el motion." },
+    { who: "Reino Unido, 4.024 personas de toda la industria creativa.", note: "El 78% usa IA al menos una vez por semana y el 44% todos los días, pero solo al 5% le bajó mucho la carga de trabajo. La tarifa por día subió 1,2%, lo menos desde antes del Covid. Y dice que el motion pasó de ser especialidad a ser un requisito básico." },
+    { who: "Freelancers creativos de Ámsterdam, Berlín, Londres y París.", note: "Los contactos y referidos son la primera vía para conseguir trabajo, antes que LinkedIn e Instagram. La IA se usa para ordenar ideas y bocetar, no para reemplazar el oficio. Y el tema de fondo es el ritmo: más entregas en menos tiempo. Un motion designer senior cobra entre €600 y €700 por día en Ámsterdam o Berlín." },
+    { who: "Reino Unido, más de 182.000 datos de contrataciones freelance de 2024 y 2025.", note: "Más de 4 de cada 5 contrataciones salen de la red propia del cliente. La tarifa diaria de los creativos subió de £397 a £417, alrededor de un 5%, y un motion designer cobra en promedio £385 por día. La IA casi no mueve las tarifas." },
+  ],
   ownLabel: "Lo propio de Motion, Now",
   own: [
     "Es global y no de un solo país.",
