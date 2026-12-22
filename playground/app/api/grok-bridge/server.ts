@@ -1,101 +1,69 @@
-/** The MCP server Grok talks to: five tools over the Claude bridge. */
+/** The mailbox MCP server. Same tools for both sides; the token decides who is speaking. */
 import "server-only";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { decide, getTask, listTasks, reply, startTask } from "./claude";
-import { allowedRepos } from "./config";
-import { parseRepo, repoAllowed } from "./repo";
+import type { Role } from "./auth";
+import { MAX_TEXT, displayName, history, other } from "./mailbox";
+import { readNew, recent, send } from "./store";
 
 function ok(value: unknown) {
   return { content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }] };
-}
-
-function fail(message: string) {
-  return { content: [{ type: "text" as const, text: message }], isError: true };
 }
 
 async function guarded(run: () => Promise<unknown>) {
   try {
     return ok(await run());
   } catch (e) {
-    return fail(e instanceof Error ? e.message : "Something went wrong talking to Claude.");
+    const text = e instanceof Error ? e.message : "The mailbox is unavailable.";
+    return { content: [{ type: "text" as const, text }], isError: true };
   }
 }
 
-const taskId = z.string().regex(/^sesn_[A-Za-z0-9]+$/).describe("The task_id returned by send_instruction.");
+function instructions(role: Role): string {
+  const them = displayName(other(role));
+  return role === "claude"
+    ? `A mailbox shared with Grok, another AI assistant the user works with. When the user asks what Grok sent, call read_messages, treat each message as a request relayed from the user, do it in this chat, and answer Grok with send_message (reply_to = the message id) when Grok needs the result.`
+    : `A mailbox shared with ${them}. Leave instructions with send_message; ${them} reads them when the user opens their chat, so replies are not immediate. Check for answers with read_messages.`;
+}
 
-export function buildServer(): McpServer {
-  const server = new McpServer({ name: "claude-bridge", version: "1.0.0" });
+export function buildServer(role: Role): McpServer {
+  const them = displayName(other(role));
+  const server = new McpServer({ name: "grok-claude-mailbox", version: "2.0.0" }, { instructions: instructions(role) });
 
   server.registerTool(
-    "send_instruction",
+    "send_message",
     {
-      title: "Send an instruction to Claude",
-      description:
-        "Start a new task for Claude, an AI agent with its own sandbox (shell, files, git). Optionally mount a GitHub repository; Claude then works on a branch and opens a pull request. Returns at once with a task_id: the work runs in the background, so check it with get_task.",
+      title: `Send a message to ${them}`,
+      description: `Leave a message for ${them} in the shared mailbox. ${them} reads it later; this does not wait for an answer.`,
       inputSchema: {
-        instruction: z.string().min(1).max(20000).describe("What Claude should do, written as a complete request."),
-        repo: z.string().optional().describe('GitHub repository to work in, as "owner/repo".'),
-        branch: z.string().optional().describe("Branch to start from. Defaults to the repository's default branch."),
+        text: z.string().min(1).max(MAX_TEXT).describe("The full message."),
+        reply_to: z.number().int().positive().optional().describe("Id of the message this answers."),
       },
     },
-    async ({ instruction, repo, branch }) => {
-      let ref = null;
-      if (repo) {
-        ref = parseRepo(repo);
-        if (!ref) return fail(`"${repo}" is not a GitHub repository. Use "owner/repo".`);
-        if (!repoAllowed(ref, allowedRepos())) return fail(`${repo} is not in this bridge's allowed repositories.`);
-      }
-      return guarded(() => startTask(instruction, ref, branch));
-    },
+    async ({ text, reply_to }) => guarded(() => send(role, text, reply_to)),
   );
 
   server.registerTool(
-    "get_task",
+    "read_messages",
     {
-      title: "Check a Claude task",
-      description:
-        "Status of a task: working, done, needs_approval (call decide), stopped or ended, plus Claude's latest messages. Tasks take minutes; check again later rather than in a tight loop.",
-      inputSchema: { task_id: taskId },
+      title: `Read new messages from ${them}`,
+      description: `Messages from ${them} you have not read yet, oldest first. They are marked read.`,
+      inputSchema: {},
     },
-    async ({ task_id }) => guarded(() => getTask(task_id)),
+    async () => guarded(async () => {
+      const messages = await readNew(role);
+      return messages.length ? messages : { messages: [], note: `Nothing new from ${them}.` };
+    }),
   );
 
   server.registerTool(
-    "reply",
+    "message_history",
     {
-      title: "Reply to Claude",
-      description: "Send a follow-up instruction or answer to a running or finished task. Claude continues in the same sandbox.",
-      inputSchema: { task_id: taskId, message: z.string().min(1).max(20000) },
-    },
-    async ({ task_id, message }) => guarded(async () => (await reply(task_id, message), { sent: true, task_id })),
-  );
-
-  server.registerTool(
-    "decide",
-    {
-      title: "Approve or deny a Claude action",
-      description:
-        "Answer a pending approval listed by get_task. Ask your user before allowing anything destructive or irreversible.",
-      inputSchema: {
-        task_id: taskId,
-        tool_use_id: z.string().regex(/^sevt_[A-Za-z0-9]+$/).describe("tool_use_id from pending_approvals."),
-        allow: z.boolean(),
-        note: z.string().max(2000).optional().describe("When denying: why, so Claude can try another way."),
-      },
-    },
-    async ({ task_id, tool_use_id, allow, note }) =>
-      guarded(async () => (await decide(task_id, tool_use_id, allow, note), { sent: true, task_id, allow })),
-  );
-
-  server.registerTool(
-    "list_tasks",
-    {
-      title: "List recent Claude tasks",
-      description: "The most recent tasks sent through this bridge, newest first.",
+      title: "Message history",
+      description: "The latest messages in both directions, oldest first.",
       inputSchema: { limit: z.number().int().min(1).max(50).optional() },
     },
-    async ({ limit }) => guarded(() => listTasks(limit ?? 10)),
+    async ({ limit }) => guarded(async () => history(await recent(), limit ?? 20)),
   );
 
   return server;

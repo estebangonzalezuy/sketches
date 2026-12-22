@@ -14,17 +14,25 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+const Code = ({ children }: { children: React.ReactNode }) => <code className="font-mono break-all">{children}</code>;
+
 export function GrokBridge() {
   const origin = useOrigin();
   const url = origin && `${origin}${MCP_PATH}`;
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-10 px-4 py-10">
-      <Section title="Server URL">
-        <CopyField value={url} label="Copy server URL" />
+      <Section title="Grok">
+        <CopyField value={url} label="Copy Grok URL" />
         <p className="text-sm text-muted-foreground">
-          Add it to Grok as a remote MCP server with the header <code className="font-mono">Authorization: Bearer &lt;CLAUDE_BRIDGE_TOKEN&gt;</code>.
-          If the client can&apos;t set headers, append <code className="font-mono break-all">?token=&lt;CLAUDE_BRIDGE_TOKEN&gt;</code> to the URL.
+          Remote MCP server with the header <Code>Authorization: Bearer &lt;CLAUDE_BRIDGE_TOKEN&gt;</Code>.
+        </p>
+      </Section>
+      <Section title="Claude">
+        <CopyField value={url && `${url}?token=`} label="Copy Claude URL" />
+        <p className="text-sm text-muted-foreground">
+          Settings → Connectors → Add custom connector, with <Code>CLAUDE_INBOX_TOKEN</Code> pasted after <Code>?token=</Code>.
+          Then ask Claude in any chat to check Grok&apos;s messages.
         </p>
       </Section>
       <Section title="Tools">

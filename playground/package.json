@@ -21,7 +21,6 @@
     "motion-now:survey": "tsx scripts/motion-now-survey.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.24.0",
     "@base-ui/react": "^1.9.0",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
@@ -29,6 +28,7 @@
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@react-three/fiber": "^9.8.2",
     "@shadcn/react": "^0.3.1",
+    "@upstash/redis": "^1.41.1",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",

@@ -1,4 +1,6 @@
-/** Bearer-token check for the MCP endpoint. Pure, no I/O. */
+/** Who is calling the mailbox, from the token. Pure, no I/O. */
+
+export type Role = "grok" | "claude";
 
 /** The token from `Authorization: Bearer <t>` or, for clients that can't set headers, `?token=<t>`. */
 export function requestToken(request: Request): string | null {
@@ -15,10 +17,19 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-export type AuthResult = "ok" | "unconfigured" | "denied";
+const usable = (t: string | undefined): t is string => typeof t === "string" && t.length >= 16;
 
-export function checkToken(request: Request, expected: string | undefined): AuthResult {
-  if (!expected || expected.length < 16) return "unconfigured";
+/**
+ * Grok uses CLAUDE_BRIDGE_TOKEN, Claude (the claude.ai connector) uses CLAUDE_INBOX_TOKEN.
+ * "unconfigured" when either token is missing or shorter than 16 characters.
+ */
+export function roleFor(request: Request, env: Record<string, string | undefined> = process.env): Role | "unconfigured" | "denied" {
+  const grok = env.CLAUDE_BRIDGE_TOKEN;
+  const claude = env.CLAUDE_INBOX_TOKEN;
+  if (!usable(grok) || !usable(claude) || grok === claude) return "unconfigured";
   const given = requestToken(request);
-  return given && safeEqual(given, expected) ? "ok" : "denied";
+  if (!given) return "denied";
+  if (safeEqual(given, grok)) return "grok";
+  if (safeEqual(given, claude)) return "claude";
+  return "denied";
 }
