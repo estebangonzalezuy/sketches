@@ -1,0 +1,9 @@
+{
+  "title": "Grok → Claude",
+  "description": "An MCP server Grok can install to hand tasks to a Claude agent and check on them.",
+  "tags": ["ai", "tool"],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22T05:43:43.000Z",
+  "hidden": false,
+  "public": false
+}
