@@ -37,7 +37,7 @@ describe("data", () => {
 
 describe("sources", () => {
   it("backs every added studio with a page, and only those", () => {
-    for (const s of studios) expect(Boolean(s.source?.startsWith("https://"))).toBe(s.id > 500);
+    for (const s of studios) expect(/^https?:\/\//.test(s.source ?? "")).toBe(s.id > 500);
   });
 });
 

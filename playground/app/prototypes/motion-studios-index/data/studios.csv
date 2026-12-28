@@ -516,7 +516,7 @@ number,name,city,region,country,website,source
 515,Mind's Eye Creative,Johannesburg,,South Africa,,https://www.bizcommunity.com/Company/MindsEyeCreative
 516,AnimaxFYB Studios,Accra,,Ghana,animaxfybstudios.com,https://en.wikipedia.org/wiki/AnimaxFYB_Studios
 517,Orange VFX,Lagos,,Nigeria,orangevfx.com,https://www.krowdbase.com/service/orange-vfx
-518,Magic Carpet Studios,Lagos,,Nigeria,,https://www.finelib.com/listing/Magic-Carpet-Studios/66566
+518,Magic Carpet Studios,Lagos,,Nigeria,www.magiccarpet.studio,https://www.magiccarpet.studio/
 519,Fatboy Animations,Nairobi,,Kenya,,https://www.howwemadeitinafrica.com/kenyan-animator-makes-his-mark-on-the-advertising-industry/29328/
 520,Lebu Studio,Nairobi,,Kenya,lebustudio.com,https://www.designrush.com/agency/profile/lebu-studio
 521,Giraffics,Cairo,,Egypt,giraffics.com,https://www.signalhire.com/companies/giraffics
@@ -537,7 +537,7 @@ number,name,city,region,country,website,source
 536,Vibrant Studio,Jakarta,,Indonesia,,https://wpengine.com/agency-directory/vibrant-studio
 537,Rocketsheep Studio,,,Philippines,rocketsheepstudio.com,https://rocketsheepstudio.com/?p=18
 538,Top Draw Animation,Manila,,Philippines,www.topdrawanimation.com,https://www.topdrawanimation.com/about
-539,Finding Pictures,Singapore,,Singapore,findingpictures.squarespace.com,https://findingpictures.squarespace.com/services
+539,Finding Pictures,Singapore,,Singapore,www.finding.pictures,https://www.finding.pictures/
 540,eMotionLAB,Hong Kong,,Hong Kong,www.emotionlab.tv,https://designwanted.com/directory/emotionlab/
 541,WOW,Tokyo; Sendai; London,,Japan; Japan; United Kingdom,www.w0w.co.jp,https://w0w.co.jp/en/about
 542,Cirkus,Auckland,,New Zealand,cirkus.nz,https://cirkus.nz/about-us/
@@ -551,6 +551,175 @@ number,name,city,region,country,website,source
 550,Piranha Bar,Dublin,,Ireland,piranhabar.ie,https://village.ai/company/piranha-bar
 551,KEDD Animation Studio,,,Hungary,,https://ceeanimation.eu/studios-and-producers/kedd-animation-studio/
 552,Invida,,,Slovenia,www.invida.tv,https://culture.si/en/INVIDA_Internet_Video_Agency
-553,Kichl Studio,Zagreb,,Croatia,,https://www.behance.net/Kichl_Studio
+553,Kichl Studio,Zagreb,,Croatia,www.kichl.studio,https://www.kichl.studio/about
 554,Narrativium Design,Zagreb,,Croatia,,https://ceeanimation.eu/studios-and-producers/narrativium-design/
 555,A Film Estonia,Tallinn,,Estonia,www.afilm.ee,https://ceeanimation.eu/studios-and-producers/a-film-estonia/
+556,GNEMO Studio,Shanghai,,China,gnemo.net,https://gnemo.net/
+557,HowCan Studio,Shanghai,,China,howcanstudio.com,https://howcanstudio.com/en
+558,BTVS,Beijing,,China,www.btvs.cn,https://www.btvs.cn/services/3d-animation-motion-graphics/
+559,Gina,Shanghai,,China,gina.today,https://gina.today/
+560,STUDIO NA.EO,Beijing; Shanghai,,China; China,www.studionaeo.com,https://www.studionaeo.com/
+561,Studio NOWHERE,Shanghai,,China,studionowhere.com,https://studionowhere.com/about/
+562,AOKI Studio,Tokyo,,Japan,aokistudio.com,https://aokistudio.com/
+563,LiPOGRAM,Tokyo,,Japan,lipogram.jp,https://lipogram.jp/
+564,Fern,Atlanta; Tokyo,,United States; Japan,www.fern.team,https://www.fern.team/
+565,FRIENDZ Creative,Seoul,,South Korea,www.wearefriendz.com,https://www.wearefriendz.com/
+566,Airship Studio,Namyangju,,South Korea,www.airshipstudio.net,https://www.airshipstudio.net/en/index.html
+567,studio Lad,Seoul,,South Korea,www.studio-lad.com,https://www.studio-lad.com/about/
+568,We Are Alive,Dubai; London,,United Arab Emirates; United Kingdom,www.wearealive.com,https://www.wearealive.com/
+569,Animus Studio,Dubai; Cairo,,United Arab Emirates; Egypt,animus-agency.com,https://animus-agency.com/studio
+570,Viola TV,Riyadh,,Saudi Arabia,violatv.com,https://violatv.com/
+571,AMotion,Riyadh,,Saudi Arabia,a-motion.net,https://a-motion.net/
+572,Octosoup Studio,Riyadh; Jeddah,,Saudi Arabia; Saudi Arabia,www.octosoup.co,https://www.octosoup.co/home
+573,M. A. Chidiac Studio,Beirut,,Lebanon,machidiac.com,https://machidiac.com/
+574,Stroke Studio,Beirut,,Lebanon,stroke.studio,https://stroke.studio/
+575,Blackbird,Riyadh; Dubai; Beirut,,Saudi Arabia; United Arab Emirates; Lebanon,blackbird.ae,https://blackbird.ae/about
+576,L'Boita 36,,,Tunisia,lboita36.tn,https://lboita36.tn/video-motion-design/
+577,Tunetek Studio Design,,,Tunisia,tunetek.studio,https://tunetek.studio/
+578,CGS 3D,Tunis,,Tunisia,www.cgs3d.com,https://www.cgs3d.com/site/en/mobile/
+579,Dioufii,Dakar,,Senegal,dioufiimotion.com,https://dioufiimotion.com/
+580,Wemojoh,Dakar,,Senegal,wemojoh.com,https://wemojoh.com/
+581,Hats Off Animation,Kampala,,Uganda,hatsoffanimation.com,https://hatsoffanimation.com/
+582,Hiyaw Animations,Addis Ababa,,Ethiopia,www.hiyaw.studio,https://www.hiyaw.studio/
+583,Genna Studio,Addis Ababa,,Ethiopia,gennastudio.wixsite.com/genastudio,https://gennastudio.wixsite.com/genastudio
+584,Morphine Motion,Montevideo,,Uruguay,www.morphine.com.uy,https://www.morphine.com.uy/
+585,Átomo Animación,Montevideo,,Uruguay,atomoanimacion.com,https://atomoanimacion.com/
+586,Tatows Studio,Montevideo,,Uruguay,www.tatows.studio,https://www.tatows.studio/
+587,Chucho,Montevideo,,Uruguay,chucho.tv,https://chucho.tv/ESTUDIO
+588,ático,San José,,Costa Rica,www.atico.cr,https://www.atico.cr/es/
+589,Journey Animation Studio,San José,,Costa Rica,www.journeyanimation.com,https://www.journeyanimation.com/
+590,SHOUT,San José,,Costa Rica,www.estudioshout.com,https://www.estudioshout.com/
+591,Milà Animation,San José; Barcelona,,Costa Rica; Spain,milaanimation.com,https://milaanimation.com/
+592,Tropics Animation,,,Costa Rica,animation.wearetropics.com,https://animation.wearetropics.com/
+593,SCALAR,Asunción,,Paraguay,http://scalar.tv,http://scalar.tv/
+594,Play VFX,Caracas,,Venezuela,playvfxoficial.com,https://playvfxoficial.com/
+595,EyesOn Studio,Tbilisi,,Georgia,eyesonstudio.com,https://eyesonstudio.com/about/
+596,Teckel Design Studio,Tbilisi,,Georgia,www.teckel.ge,https://www.teckel.ge/home
+597,Autumn Lane Studio,Colombo,,Sri Lanka,www.autumnlanestudio.com,https://www.autumnlanestudio.com/
+598,Levelstair Studios,Colombo,,Sri Lanka,www.levelstair.com,https://www.levelstair.com/studio/animation/
+599,Mogo Studios,,,Sri Lanka,www.mogo.lk,https://www.mogo.lk/
+600,Ravine Studios,Kathmandu,,Nepal,ravinestudios.com.np,https://ravinestudios.com.np/
+601,Nepal Animation,Kathmandu,,Nepal,nepalanimation.com,https://nepalanimation.com/contact
+602,GunHil,Reykjavík,,Iceland,gunhil.com,https://gunhil.com/
+603,Poligonic,Mexico City,,Mexico,www.poligonic.com,https://www.poligonic.com/
+604,Creative Splash,Pune,,India,creativesplash.co.in,https://creativesplash.co.in/
+605,CLOUDZEE Animation Studio,Bhubaneswar,,India,cloudzeeanimation.com,https://cloudzeeanimation.com/
+606,Espora3D,Medellín,,Colombia,www.espora3d.com,https://www.espora3d.com/
+607,RHIVERS,Medellín,,Colombia,rhivers.com,https://rhivers.com/
+608,Lumora,Medellín; Barranquilla,,Colombia; Colombia,www.lumorastudio.com.co,https://www.lumorastudio.com.co/
+609,Pigmalion Animation Studio,Bogotá,,Colombia,www.pigmalionanimation.com,https://www.pigmalionanimation.com/
+610,Team Toon Animation Studio,,,Colombia,www.teamtoonstudio.com,https://www.teamtoonstudio.com/es/inicio
+611,Hi.End Studios,Bogotá,,Colombia,hiendstudios.com,https://hiendstudios.com/video_es.html
+612,Antídoto 56,Santiago,,Chile,www.antidoto56.com,https://www.antidoto56.com/nosotros
+613,Motion Studio,Santiago,,Chile,motions.graphics,https://motions.graphics/estudio/
+614,Gecko Animación,Santiago,,Chile,www.geckoanimacion.com,https://www.geckoanimacion.com/en/nosotros
+615,Burabo Studio,Santiago,,Chile,burabo.studio,https://burabo.studio/about
+616,Morrón Estudio,Santiago,,Chile,www.morronestudio.cl,https://www.morronestudio.cl/
+617,V-SENSE,,,Chile,www.v-sense.cl,https://www.v-sense.cl/index.html
+618,La Post-A Studio,Lima,,Peru,www.lapost-a.com,https://www.lapost-a.com/en
+619,Golem Studio,Lima,,Peru,golemstudio.net,https://golemstudio.net/en/
+620,Valtabohm,Lima,,Peru,valtabohm.com,https://valtabohm.com/
+621,Ilalo Studios,Quito,,Ecuador,www.ilalostudios.com,https://www.ilalostudios.com/
+622,Motion Studio EC,Quito,,Ecuador,motionstudioec.com,https://motionstudioec.com/
+623,Kiosko,Córdoba; Buenos Aires,,Argentina; Argentina,kiosko.ar,https://kiosko.ar/
+624,BRUTAL Studio,Buenos Aires,,Argentina,www.brutalstudio.com,https://www.brutalstudio.com/
+625,BOCHA Studio,Buenos Aires,,Argentina,www.bochastudio.com,https://www.bochastudio.com/
+626,DOOPLERSTUDIO,Buenos Aires,,Argentina,www.dooplerstudio.com,https://www.dooplerstudio.com/index.html
+627,Anima Studio,Buenos Aires,,Argentina,www.animastudio.tv,https://www.animastudio.tv/en
+628,Inland Studio,Buenos Aires,,Argentina,inlandstudio.tv,https://inlandstudio.tv/
+629,BONDI,Buenos Aires,,Argentina,www.bondistudio.com,https://www.bondistudio.com/
+630,Osa Estudio,Córdoba,,Argentina,osaestudio.com.ar,https://osaestudio.com.ar/hola/
+631,MonkeyMotion,São Paulo,,Brazil,monkeymotion.com.br,https://monkeymotion.com.br/
+632,Emotion Studio,Curitiba,,Brazil,www.emotionstudio.com.br,https://www.emotionstudio.com.br/
+633,ZNE Studio,Curitiba,,Brazil,znestudio.com,https://znestudio.com/animacao-e-motion-design-curitiba.html
+634,Lou Studio,Curitiba,,Brazil,www.loustudios.com.br,https://www.loustudios.com.br/post/lou-studio-produtora-de-motion-design-em-curitiba-que-transforma-ideias-em-movimento
+635,Norte Produtora,São Paulo,,Brazil,norteprodutora.com.br,https://norteprodutora.com.br/
+636,Ondre Studios,Lisbon,,Portugal,ondre.pt,https://ondre.pt/
+637,Easylab Animation,Lisbon,,Portugal,www.easylabanimation.com,https://www.easylabanimation.com/
+638,Koora,Bilbao,,Spain,koora.studio,https://koora.studio/en
+639,Bluemotion,Alicante,,Spain,bluemotion.es,https://bluemotion.es/nosotros/
+640,Morphic,Athens,,Greece,morphic.gr,https://morphic.gr/
+641,Bezier Motion Studio,Athens,,Greece,www.bezier.gr,https://www.bezier.gr/
+642,Yeti Pictures,Athens,,Greece,yetimotion.com,https://yetimotion.com/
+643,LoKey,Athens,,Greece,lokey.gr,https://lokey.gr/about-contact/
+644,Guerilla Motion Studio,Athens,,Greece,www.guerillamotion.com,https://www.guerillamotion.com/about
+645,OUT.THERE Collective,Athens,,Greece,www.outthere.gr,https://www.outthere.gr/
+646,Fox in the Box,Cluj-Napoca,,Romania,foxinthebox.ro,https://foxinthebox.ro/
+647,Reniform Studio,Bucharest,,Romania,reniform.ro,https://reniform.ro/
+648,DuoAnim,Bucharest,,Romania,http://duoanim.ro,http://duoanim.ro/
+649,Animashort,Bucharest,,Romania,www.animashort.com,https://www.animashort.com/
+650,Galera,Lviv,,Ukraine,galera.agency,https://galera.agency/about-us/
+651,Moonhauzen,Lviv,,Ukraine,moonhauzen.com,https://moonhauzen.com/en/about-us
+652,Fantik Studio,Kyiv,,Ukraine,fantik.studio,https://fantik.studio/
+653,Ragulka,Tallinn,,Estonia,ragulka.com,https://ragulka.com/
+654,Animācijas Brigāde,Riga,,Latvia,animacijasbrigade.jimdofree.com,https://animacijasbrigade.jimdofree.com/
+655,Dear Problem,Vilnius,,Lithuania,dearproblem.co,https://dearproblem.co/animation/
+656,Loopa,Ljubljana,,Slovenia,loopa.studio,https://loopa.studio/studio
+657,Animone,Zagreb,,Croatia,animone.studio,https://animone.studio/
+658,Poly Motion,Zagreb,,Croatia,www.polymotionstudio.eu,https://www.polymotionstudio.eu/
+659,Holographik,Zagreb,,Croatia,www.holographik.co,https://www.holographik.co/
+660,Celestial,Belgrade,,Serbia,www.celestial.rs,https://www.celestial.rs/
+661,Frame,Copenhagen,,Denmark,frame.dk,https://frame.dk/
+662,Benny Box,Copenhagen,,Denmark,bennybox.dk,https://bennybox.dk/
+663,Kühl & Han,Copenhagen,,Denmark,www.kuhlandhan.com,https://www.kuhlandhan.com/studio
+664,CHLE Motion,Copenhagen,,Denmark,www.chlemotion.com,https://www.chlemotion.com/yousee-motion-system
+665,RagingRam,Helsinki,,Finland,ragingram.com,https://ragingram.com/
+666,Replica Works,Tel Aviv,,Israel,www.replica.works,https://www.replica.works/
+667,Studio Poink,Tel Aviv,,Israel,studiopoink.com,https://studiopoink.com/
+668,Peanuts Studio,Tel Aviv,,Israel,www.peanuts-studio.com,https://www.peanuts-studio.com/
+669,Burakhan Studio,Istanbul,,Turkey,burakhan.studio,https://burakhan.studio/
+670,BUMP,Istanbul,,Turkey,www.bumpistanbul.com,https://www.bumpistanbul.com/
+671,Chocolate Tribe,Johannesburg; Cape Town,,South Africa; South Africa,chocolatetribe.co.za,https://chocolatetribe.co.za/about/
+672,Lucan Studio,Cape Town,,South Africa,www.lucan.tv,https://www.lucan.tv/
+673,Then Again,Cape Town,,South Africa,www.thenagain.co,https://www.thenagain.co/
+674,Flint Motion,Johannesburg,,South Africa,www.flintmotion.com,https://www.flintmotion.com/
+675,House Down Studios,Johannesburg,,South Africa,housedownstudios.co.za,https://housedownstudios.co.za/about
+676,Meshratio Animation Studios,Lagos,,Nigeria,meshratio.com,https://meshratio.com/
+677,Bankrah Studios,Accra,,Ghana,bankrahstudios.com,https://bankrahstudios.com/about
+678,Gachoki Studios,Nairobi,,Kenya,gachoki.com,https://gachoki.com/animation/
+679,Matrix Animation Studio,Cairo,,Egypt,www.egymatrix.com,https://www.egymatrix.com/About-Us
+680,BUG Studio,Cairo,,Egypt,bugstudio.fun,https://bugstudio.fun/
+681,Dumiah Studio,Cairo,,Egypt,dumiah.com,https://dumiah.com/
+682,iConStudio,Cairo,,Egypt,icon-studios.com,https://icon-studios.com/about/
+683,Lucid Creative Studio,Bali; Jakarta,,Indonesia; Indonesia,lucidstudio.id,https://lucidstudio.id/
+684,Leka Motion,Bandung,,Indonesia,lekamotion.com,https://lekamotion.com/
+685,Furyco Studio,Bandung,,Indonesia,furyco.com,https://furyco.com/info-1
+686,PiX Creative Mindworks,Jakarta,,Indonesia,pixcreativemindworks.com,https://pixcreativemindworks.com/about-pix-creative-mindworks/
+687,Motion Hatched Studio,Jakarta,,Indonesia,motionhatched.studio,https://motionhatched.studio/
+688,Lumine Studio,Jakarta,,Indonesia,www.luminestudio.com,https://www.luminestudio.com/about/
+689,Patopo,Bandung,,Indonesia,www.patopo.com,https://www.patopo.com/
+690,Proudhive Creative,Makati,,Philippines,proudhivecreative.com,https://proudhivecreative.com/
+691,Kinetiko Studios,Manila,,Philippines,www.kinetikostudios.com,https://www.kinetikostudios.com/about
+692,Rendering Kreations,,,Philippines,renderingkreations.com,https://renderingkreations.com/about
+693,meowsmouse animation,Manila,,Philippines,www.meowsmouse.com,https://www.meowsmouse.com/
+694,Bitmap Studio,Bangkok,,Thailand,www.bitmapstudio.com,https://www.bitmapstudio.com/about
+695,GOKU Media,Ho Chi Minh City,,Vietnam,www.goku.media,https://www.goku.media/
+696,PSTUDIO,Ho Chi Minh City,,Vietnam,www.pstudio.vn,https://www.pstudio.vn/about
+697,ZeroNT Studio,Ho Chi Minh City,,Vietnam,www.zerontstudio.com,https://www.zerontstudio.com/
+698,Jam Animation Studio,Ho Chi Minh City,,Vietnam,jamstudio.vn,https://jamstudio.vn/
+699,Genesis Motion Design,Singapore,,Singapore,genesismotiondesign.com,https://genesismotiondesign.com/sg/
+700,CRITICA,Singapore,,Singapore,www.criticatv.com,https://www.criticatv.com/
+701,Ellie Motion,Singapore,,Singapore,elliemotion.com,https://elliemotion.com/about-us
+702,Artzee Animation,Singapore,,Singapore,www.artzee.sg,https://www.artzee.sg/
+703,WOWFX Studios,Singapore,,Singapore,www.wowfxstudios.com,https://www.wowfxstudios.com/
+704,ENZTV,Kuala Lumpur; Singapore,,Malaysia; Singapore,enztv.com,https://enztv.com/
+705,EKA Design Room,Hong Kong,,Hong Kong,www.ekadesignroom.com,https://www.ekadesignroom.com/about
+706,A-bean Studio,Hong Kong,,Hong Kong,www.a-bean.com,https://www.a-bean.com/about-us
+707,AN+ Studio,Hong Kong,,Hong Kong,www.anplusstudio.com,https://www.anplusstudio.com/
+708,Paperbox Creations,Hong Kong,,Hong Kong,paperboxcreations.com,https://paperboxcreations.com/about-us
+709,minimind studio,Hong Kong,,Hong Kong,www.minimindstudio.com,https://www.minimindstudio.com/
+710,Morning Giants Studio,Hong Kong,,Hong Kong,www.morninggiantsstudio.com,https://www.morninggiantsstudio.com/
+711,Wild East Studio,Wellington,,New Zealand,www.wildeaststudio.com,https://www.wildeaststudio.com/about
+712,MoveUp Studio,Auckland,,New Zealand,moveupstudio.co.nz,https://moveupstudio.co.nz/about-us
+713,Moves,Auckland,,New Zealand,moves.nz,https://moves.nz/about
+714,The Rig,Auckland,,New Zealand,therig.co.nz,https://therig.co.nz/
+715,Pixmo Studio,Lahore,,Pakistan,www.pixmostudio.com,https://www.pixmostudio.com/
+716,Motiq Studio,Karachi,,Pakistan,motiqstudio.com,https://motiqstudio.com/
+717,Bizarre Studio,Karachi,,Pakistan,bizarrestudio.net,https://bizarrestudio.net/
+718,ROOT,Dhaka,,Bangladesh,www.visitroot.com,https://www.visitroot.com/about
+719,XYZ Animation Studios,Dhaka,,Bangladesh,xyzanimationstudios.com,https://xyzanimationstudios.com/
+720,i1 Studio,Dublin,,Ireland,www.i1-studio.com,https://www.i1-studio.com/about-us
+721,Emberlight,Dublin,,Ireland,www.emberlight.ie,https://www.emberlight.ie/
+722,Glue VFX,Dublin,,Ireland,www.glue.ie,https://www.glue.ie/
+723,Boulder Media,Dublin,,Ireland,bouldermedia.tv,https://bouldermedia.tv/
+724,CoMotion Studio,Dún Laoghaire,,Ireland,www.comotionstudio.com,https://www.comotionstudio.com/
