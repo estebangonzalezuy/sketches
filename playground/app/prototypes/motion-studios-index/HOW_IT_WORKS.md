@@ -2,7 +2,7 @@
 
 ## What It Does
 
-1075 motion design and animation studios to browse three ways: a compact table, columns (country, city, studio) and a
+1092 motion design and animation studios to browse three ways: a compact table, columns (country, city, studio) and a
 map. The three share the same search, place and saved studios, so switching keeps your place.
 
 ## Architecture
