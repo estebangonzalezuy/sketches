@@ -1,0 +1,63 @@
+/*
+ * One face and one accent (#E4FC24 with #0C0C0C ink, a fixed brand pair), so the hex values
+ * live here and nowhere else. The accent is only ever a field behind ink, never text:
+ * it has no contrast on a light page.
+ */
+@font-face {
+  font-family: "MSI Archivo Narrow";
+  src: url("/shared/fonts/mb/archivo-narrow-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.msi {
+  --msi-accent: #e4fc24;
+  --msi-ink: #0c0c0c;
+  /* The prototype bar is 3rem plus its border; the page never scrolls, its panes do. */
+  height: calc(100dvh - 3rem - 1px - env(safe-area-inset-top));
+  font-family: "MSI Archivo Narrow", "Arial Narrow", sans-serif;
+}
+
+.msi-item {
+  min-height: 2rem;
+  transition: background-color 120ms;
+}
+
+@media (pointer: coarse) {
+  .msi-item {
+    min-height: calc(2.75rem + 1px);
+  }
+}
+
+@media (hover: hover) {
+  .msi-item:hover {
+    background-color: var(--muted);
+  }
+}
+
+.msi-item:active {
+  background-color: var(--muted);
+}
+
+.msi-item[data-current],
+.msi-pin[data-current] {
+  background-color: var(--msi-accent);
+  color: var(--msi-ink);
+}
+
+.msi-item[data-current] .msi-meta {
+  color: inherit;
+}
+
+.msi :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.msi-pin {
+  transition: background-color 120ms, color 120ms;
+}
+
+.msi-map {
+  touch-action: none;
+}
