@@ -2,7 +2,7 @@
 export type Office = { city: string; country: string };
 
 export type Studio = {
-  /** Its number in the School of Motion book. */
+  /** 1 to 500: its number in the School of Motion book. Above that: added from the web. */
   id: number;
   slug: string;
   name: string;
@@ -11,6 +11,8 @@ export type Studio = {
   countries: string[];
   website: string | null;
   domain: string | null;
+  /** Page that backs an added studio; null when it comes from the book. */
+  source: string | null;
 };
 
 export type Filters = { q: string; country: string; city: string };

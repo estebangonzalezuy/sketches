@@ -89,6 +89,7 @@ export function parseStudios(csv: string): Studio[] {
         cities: unique(offices.map((o) => o.city)),
         countries: unique(offices.map((o) => o.country)),
         ...parseWebsite(row.website),
+        source: row.source || null,
       };
     });
 }

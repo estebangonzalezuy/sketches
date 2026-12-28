@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowUpRightIcon, StarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { SOURCE } from "./data";
 import { SidePane } from "./side-pane";
 import type { Mark, Studio } from "./types";
 import { setMark } from "./use-marks";
@@ -51,6 +52,16 @@ export function StudioPanel({ studio, mark, onClose }: { studio: Studio; mark?: 
           <Fact label="City">{studio.cities.join(", ")}</Fact>
           <Fact label="Country">{studio.countries.join(", ")}</Fact>
           <Fact label="Website">{studio.domain}</Fact>
+          <Fact label="Source">
+            <a
+              href={studio.source ?? SOURCE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center underline underline-offset-4 pointer-coarse:min-h-11"
+            >
+              {studio.source ? new URL(studio.source).hostname.replace(/^www\./, "") : `${SOURCE.title}, ${SOURCE.by}`}
+            </a>
+          </Fact>
         </dl>
       </div>
     </SidePane>

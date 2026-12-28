@@ -35,6 +35,12 @@ describe("data", () => {
   });
 });
 
+describe("sources", () => {
+  it("backs every added studio with a page, and only those", () => {
+    for (const s of studios) expect(Boolean(s.source?.startsWith("https://"))).toBe(s.id > 500);
+  });
+});
+
 describe("filters", () => {
   it("filters by country and ignores accents in search", () => {
     const spain = filterStudios(studios, { ...EMPTY, country: "Spain" });

@@ -2,7 +2,7 @@
 
 ## What It Does
 
-500 motion design studios to browse three ways: a compact table, columns (country, city, studio) and a
+555 motion design and animation studios to browse three ways: a compact table, columns (country, city, studio) and a
 map. The three share the same search, place and saved studios, so switching keeps your place.
 
 ## Architecture
@@ -31,11 +31,13 @@ page.tsx (server) ─▶ studios-index.tsx (client) ◀── data.ts
 2. Run `npx tsx app/prototypes/motion-studios-index/build-data.ts` from `playground/`.
 3. `npm test` fails if the JSON and the CSV don't match.
 
-Source: School of Motion's free book *500 Studios* (names, places and websites only; its descriptions are
-their text and are not here). **This repo is public: only add data that may be shared.**
+Sources: numbers 1 to 500 come from School of Motion's free book *500 Studios* (names, places and websites
+only; its descriptions are their text and are not here). Numbers above 500 were found by web search to cover
+more countries, and `source` holds the page that backs each one. Those facts come from search results; the pages
+were not opened. A website is filled only when a source states it, and stays blank when sources disagree. **This repo is public: only add data that may be shared.**
 
 The importer cleans form and never adds facts: it adds `https://` to bare domains and merges spellings of
-one place (`PLACE_ALIASES`). Fields the book leaves blank stay blank. DAQ Studio has no website here because the
+one place (`PLACE_ALIASES`). Fields the sources leave blank stay blank. DAQ Studio has no website here because the
 book prints another studio's address for it.
 
 `data/places.json` holds `"Country|City": [lng, lat]` from GeoNames (CC BY 4.0, credited in About); a few
