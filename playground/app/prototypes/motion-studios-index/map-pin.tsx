@@ -12,6 +12,9 @@ const labelStyle = (side: Side, r: number): CSSProperties =>
     above: { left: 22, bottom: 20 + r, transform: "translateX(-50%)" },
   })[side];
 
+/** Orange, yellow or light blue: where the studios pile up. */
+const tone = (count: number) => (count >= 40 ? "many" : count >= 10 ? "some" : "few");
+
 export function MapPin({ pin, current, onPick }: { pin: Pin; current: boolean; onPick: (pin: Pin) => void }) {
   const size = pinRadius(pin.count) * 2;
   const studios = `${pin.count} ${pin.count === 1 ? "studio" : "studios"}`;
@@ -27,7 +30,8 @@ export function MapPin({ pin, current, onPick }: { pin: Pin; current: boolean; o
     >
       <span
         data-current={current ? "" : undefined}
-        className="msi-pin flex shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-bold text-background tabular-nums"
+        data-tone={tone(pin.count)}
+        className="msi-pin flex shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums"
         style={{ width: size, height: size }}
       >
         {size >= 20 && pin.count}

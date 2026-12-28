@@ -18,9 +18,14 @@ export function ColumnList({ label, items, current, active, onPick }: Props) {
     <ul
       data-column
       aria-label={label}
-      className={`min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain border-border md:block md:border-r ${active ? "block" : "hidden"}`}
+      className={`msi-line min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain md:block md:border-r ${active ? "block" : "hidden"}`}
     >
-      {items.map((item) => (
+      {items.length > 0 && (
+        <li aria-hidden className="msi-names msi-line sticky top-0 z-10 flex h-9 items-center border-b pl-12 text-sm font-bold">
+          {label}
+        </li>
+      )}
+      {items.map((item, i) => (
         <li key={item.value}>
           <button
             type="button"
@@ -28,14 +33,17 @@ export function ColumnList({ label, items, current, active, onPick }: Props) {
             data-current={item.value === current ? "" : undefined}
             aria-current={item.value === current || undefined}
             onClick={() => onPick(item.value)}
-            className="msi-item flex w-full items-center gap-2 px-4 py-1 text-left"
+            className="msi-item msi-line flex w-full scroll-mt-9 items-stretch border-b text-left"
           >
-            <span className="min-w-0 flex-1 truncate font-bold">{item.label}</span>
+            <span aria-hidden className="msi-num w-10 shrink-0">
+              {i + 1}
+            </span>
+            <span className="min-w-0 flex-1 self-center truncate px-2 font-bold">{item.label}</span>
             {item.count !== undefined && (
-              <>
-                <span className="msi-meta text-sm text-muted-foreground tabular-nums">{item.count}</span>
+              <span className="msi-line flex w-16 shrink-0 items-center justify-end gap-1 border-l pr-1 tabular-nums">
+                {item.count}
                 <ChevronRightIcon className="msi-meta size-4 shrink-0 text-muted-foreground" />
-              </>
+              </span>
             )}
           </button>
         </li>

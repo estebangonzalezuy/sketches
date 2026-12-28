@@ -44,7 +44,7 @@ export function MapView({ pool, state, go }: Props) {
 
   return (
     <div className="relative min-w-0 flex-1 overflow-hidden">
-      <div ref={boxRef} className="msi-map absolute inset-0 cursor-grab overflow-hidden active:cursor-grabbing">
+      <div ref={boxRef} className="msi-map msi-grid absolute inset-0 cursor-grab overflow-hidden active:cursor-grabbing">
         {view && <MapLand {...view} />}
         {view &&
           pins
@@ -59,10 +59,10 @@ export function MapView({ pool, state, go }: Props) {
             ))}
       </div>
       <div className="absolute top-3 right-3 flex flex-col gap-1" data-capture-hide>
-        <Button variant="outline" size="icon" className="dark:bg-background" aria-label="Zoom in" onClick={() => zoomBy(2.5)}>
+        <Button variant="outline" size="icon" className="msi-zoom" aria-label="Zoom in" onClick={() => zoomBy(2.5)}>
           <PlusIcon />
         </Button>
-        <Button variant="outline" size="icon" className="dark:bg-background" aria-label="Zoom out" onClick={() => zoomBy(0.4)}>
+        <Button variant="outline" size="icon" className="msi-zoom" aria-label="Zoom out" onClick={() => zoomBy(0.4)}>
           <MinusIcon />
         </Button>
       </div>

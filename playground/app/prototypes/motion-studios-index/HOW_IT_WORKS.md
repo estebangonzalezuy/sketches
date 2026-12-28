@@ -3,7 +3,8 @@
 ## What It Does
 
 1092 motion design and animation studios to browse three ways: a compact table, columns (country, city, studio) and a
-map. The three share the same search, place and saved studios, so switching keeps your place.
+map. It looks like a spreadsheet: lettered columns, numbered rows, ruled cells, and the views as sheet tabs along the
+bottom. The three share the same search, place and saved studios, so switching keeps your place.
 
 ## Architecture
 
@@ -49,7 +50,9 @@ that have none because GeoNames lacks them.
 - **State**: the URL query holds everything but saved studios and notes, so any view can be shared.
   Filters replace the history entry; switching view pushes one. The page is prerendered unfiltered and
   applies the query after hydration.
-- **Table**: sort by studio, city or country; filter by country and city, with counts.
+- **Table**: sort by studio, city or country from the header row; filter by country and city, with counts, from the
+  icon in each header (its own row on phones). The website column shows from `lg`. The header sticks inside the
+  scroller, so it stays aligned with the rows.
 - **Columns**: `cities.ts` lists each country's cities. Phones show one column at a time.
 - **Map**: cities closer than a tap target merge into one pin with the total; tapping it zooms until it
   splits. A single city opens its list. Pins count offices, so a studio in three cities counts in each.
@@ -57,7 +60,9 @@ that have none because GeoNames lacks them.
 - **Saved and notes**: `playground:motion-studios-index:marks`, in this browser only.
 - **Keyboard**: ↑ ↓ choose the next item, ← → change column, Esc closes the panel or clears the search.
 - **Responsive**: the page never scrolls, its panes do. The side pane covers the lower half below `lg`.
-- **Color**: theme tokens, plus one accent field with dark ink for the current item (`index.css`).
+- **Color**: theme tokens plus four fixed colors in `index.css`: light blue headers, yellow for the current row and
+  active filters, green for the open tab, the current row number and the current pin. Pins are orange from 40
+  studios, yellow from 10, light blue below.
 - **Motion**: only the map's zoom, which is instant with `prefers-reduced-motion`.
 
 There is no API, no runtime request to other sites, and no AI.
@@ -72,16 +77,17 @@ comes from `public/shared/fonts/mb/`.
 ```
 StudiosIndex
 ├── Toolbar
-├── TableView ─ TableRow ×n
+├── TableView ─ TableHead, TableRow ×n
 ├── ColumnsView ─ ColumnList ×3
 ├── MapView ─ MapLand, MapPin ×n
 ├── AboutView
-└── StudioPanel | CityPanel ─ SidePane
+├── StudioPanel | CityPanel ─ SidePane
+└── SheetBar
 ```
 
 ## Error Handling
 
-- No results: "No studios match." in the table and Clear in the toolbar.
+- No results: "No studios match." in the table and Clear in the sheet bar.
 - Unknown values in the URL are ignored (view, sort, studio) or give no results (country, city).
 - Missing fields read "Unknown". If the land outline fails to load, the pins still work.
 - Blocked storage only means saved studios and notes aren't remembered.
@@ -98,6 +104,6 @@ motion-studios-index/
 ├── land.ts, item-keys.ts             map outline, arrow keys
 ├── studios.test.ts
 ├── use-url-state.ts, use-marks.ts, use-map-zoom.ts
-└── studios-index, toolbar, table-view, table-row, columns-view, column-list, map-view, map-land,
+└── studios-index, toolbar, sheet-bar, table-view, table-head, table-row, columns-view, column-list, map-view, map-land,
     map-pin, side-pane, studio-panel, city-panel, about-view (.tsx)
 ```

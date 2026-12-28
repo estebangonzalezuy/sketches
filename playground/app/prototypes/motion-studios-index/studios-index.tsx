@@ -8,6 +8,7 @@ import { ColumnsView } from "./columns-view";
 import { studios } from "./data";
 import { filterStudios } from "./filters";
 import { MapView } from "./map-view";
+import { SheetBar } from "./sheet-bar";
 import { StudioPanel } from "./studio-panel";
 import { TableView } from "./table-view";
 import { Toolbar } from "./toolbar";
@@ -33,7 +34,7 @@ export function StudiosIndex() {
 
   return (
     <main className="msi flex flex-col overflow-hidden">
-      <Toolbar state={state} go={go} shown={results.length} total={studios.length} />
+      {view !== "about" && <Toolbar state={state} go={go} />}
       {view === "about" ? (
         <AboutView />
       ) : (
@@ -56,6 +57,7 @@ export function StudiosIndex() {
           )}
         </div>
       )}
+      <SheetBar state={state} go={go} shown={results.length} total={studios.length} />
     </main>
   );
 }

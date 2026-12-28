@@ -1,81 +1,41 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
-import { ArrowDownIcon } from "lucide-react";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import { studios } from "./data";
 import { facetOptions, sortStudios } from "./filters";
 import { onItemKeys } from "./item-keys";
-import { TABLE_GRID, TableRow } from "./table-row";
-import type { FacetKey, Marks, SortKey, Studio, UrlState } from "./types";
+import { TableHead } from "./table-head";
+import { TableRow } from "./table-row";
+import type { Marks, Studio, UrlState } from "./types";
 import type { Go } from "./use-url-state";
-
-const FACETS: { key: FacetKey; label: string; all: string }[] = [
-  { key: "country", label: "Country", all: "All countries" },
-  { key: "city", label: "City", all: "All cities" },
-];
-const HEADS: { key: SortKey; label: string }[] = [
-  { key: "name", label: "Studio" },
-  { key: "city", label: "City" },
-  { key: "country", label: "Country" },
-];
 
 type Props = { results: Studio[]; state: UrlState; go: Go; marks: Marks };
 
 export function TableView({ results, state, go, marks }: Props) {
   const rows = useMemo(() => sortStudios(results, state.sort), [results, state.sort]);
   const open = useCallback((slug: string) => go({ studio: slug }), [go]);
-  const { q, country, city } = state;
+  const { q, country, city, saved, sort } = state;
   const options = useMemo(
-    () => FACETS.map((f) => facetOptions(studios, { q, country, city }, f.key)),
+    () => ({
+      country: facetOptions(studios, { q, country, city }, "country"),
+      city: facetOptions(studios, { q, country, city }, "city"),
+    }),
     [q, country, city],
   );
+  // New filters start the list from the top.
+  const boxRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (boxRef.current) boxRef.current.scrollTop = 0;
+  }, [q, country, city, saved, sort]);
   return (
-    <div className="flex min-w-0 flex-1 flex-col">
-      <div className="grid shrink-0 grid-cols-2 gap-2 px-4 py-2 sm:flex">
-        {FACETS.map((f, i) => (
-          <NativeSelect
-            key={f.key}
-            aria-label={f.label}
-            value={state[f.key]}
-            // A city from the previous country would leave the table empty.
-            onChange={(e) => go(f.key === "country" ? { country: e.target.value, city: "" } : { city: e.target.value })}
-            className="w-full sm:w-52"
-          >
-            <NativeSelectOption value="">{f.all}</NativeSelectOption>
-            {options[i].map((o) => (
-              <NativeSelectOption key={o.value} value={o.value}>{`${o.value} (${o.count})`}</NativeSelectOption>
-            ))}
-          </NativeSelect>
-        ))}
-      </div>
-      <div className="flex shrink-0 border-b border-border pr-11 pl-4 text-sm">
-        <div role="group" aria-label="Sort by" className={`flex flex-1 gap-5 ${TABLE_GRID}`}>
-          {HEADS.map((h) => (
-            <button
-              key={h.key}
-              type="button"
-              aria-pressed={state.sort === h.key}
-              onClick={() => go({ sort: h.key })}
-              className="flex min-h-8 min-w-11 items-center gap-1 text-muted-foreground aria-pressed:text-foreground pointer-coarse:min-h-11"
-            >
-              {h.label}
-              {state.sort === h.key && <ArrowDownIcon className="size-3" />}
-            </button>
-          ))}
-        </div>
-      </div>
-      <ul
-        // Remounting on new filters starts the list from the top.
-        key={`${q}|${country}|${city}|${state.saved}|${state.sort}`}
-        data-column
-        onKeyDown={onItemKeys}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
-      >
-        {rows.map((s) => (
+    <div ref={boxRef} className="min-w-0 flex-1 overflow-y-auto overscroll-contain">
+      <TableHead state={state} go={go} options={options} />
+      <ul data-column onKeyDown={onItemKeys}>
+        {rows.map((s, i) => (
           <TableRow
             key={s.slug}
             studio={s}
+            row={i + 1}
             current={s.slug === state.studio}
             saved={Boolean(marks[s.slug]?.saved)}
             onOpen={open}
