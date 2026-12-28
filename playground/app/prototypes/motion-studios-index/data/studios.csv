@@ -321,7 +321,7 @@ number,name,city,region,country,website,source
 320,playard studios,Miami Beach,FL,United States,playardstudios.com,
 321,Playground,Paris,,France,playgroundparis.com,
 322,Plenty,Buenos Aires,,Argentina,plenty.tv,
-323,PlusOne Amsterdam,Columbus,OH,United States,plusoneamsterdam.com,
+323,PlusOne Amsterdam,Amsterdam,,Netherlands,plusoneamsterdam.com,
 324,Polyester Studio,Toronto,Ontario,Canada,polyesterstudio.com,
 325,Polynoid,Berlin,,Germany,polynoid.tv,
 326,PopClutch,Burbank,CA,United States,popclutch.openroad.la,
@@ -507,7 +507,7 @@ number,name,city,region,country,website,source
 506,Hierro Animación,Bogotá,,Colombia,,https://cinando.com/en/Company/hierroanimacion_99409/Detail
 507,Dinamita Animación,Bogotá,,Colombia,,https://cinando.com/en/Company/dinamita_animacion_sas_288076/Detail
 508,Red Animation,Lima,,Peru,,https://animationmagazine.net/2022/06/blue-skies-ahead-for-red-animation
-509,Maneki Studio,Lima,,Peru,,https://www.linkedin.com/company/manekistudio
+509,Maneki Studio,Lima,,Peru,manekistudio.com,https://www.linkedin.com/company/manekistudio
 510,Matte CG,,,Ecuador,,https://3dvf.com/thematique/matte-cg/
 511,Birdo Studio,São Paulo,,Brazil,www.birdo.com.br,https://www.birdo.com.br/about
 512,Split Studio,São Paulo,,Brazil,splitstudio.tv,https://cghero.com/studios/splitstudio
@@ -549,7 +549,7 @@ number,name,city,region,country,website,source
 548,Eallin,Prague,,Czech Republic,eallin.com,https://eallin.com/about/
 549,Divize,Prague,,Czech Republic,,https://www.cartoon-media.eu/forum/divize
 550,Piranha Bar,Dublin,,Ireland,piranhabar.ie,https://village.ai/company/piranha-bar
-551,KEDD Animation Studio,,,Hungary,,https://ceeanimation.eu/studios-and-producers/kedd-animation-studio/
+551,KEDD Animation Studio,,,Hungary,www.keddstudio.com,https://ceeanimation.eu/studios-and-producers/kedd-animation-studio/
 552,Invida,,,Slovenia,www.invida.tv,https://culture.si/en/INVIDA_Internet_Video_Agency
 553,Kichl Studio,Zagreb,,Croatia,www.kichl.studio,https://www.kichl.studio/about
 554,Narrativium Design,Zagreb,,Croatia,,https://ceeanimation.eu/studios-and-producers/narrativium-design/
@@ -723,3 +723,354 @@ number,name,city,region,country,website,source
 722,Glue VFX,Dublin,,Ireland,www.glue.ie,https://www.glue.ie/
 723,Boulder Media,Dublin,,Ireland,bouldermedia.tv,https://bouldermedia.tv/
 724,CoMotion Studio,Dún Laoghaire,,Ireland,www.comotionstudio.com,https://www.comotionstudio.com/
+725,Sistema Creativo,Mexico City,,Mexico,sistemacreativo.art,https://sistemacreativo.art/servicios/motion-graphics/
+726,CASIOPEA,Mexico City,,Mexico,casiopea.mx,https://casiopea.mx/
+727,Moviendo Monos,Mexico City; Querétaro; Buenos Aires,,Mexico; Mexico; Argentina,moviendomonos.com,https://moviendomonos.com/
+728,Smoke Dreams,Mexico City,,Mexico,smokedreams.mx,https://smokedreams.mx/index.html
+729,MAXIA,Mexico City,,Mexico,www.maxiastudio.com,https://www.maxiastudio.com/
+730,Solidsense,Mexico City,,Mexico,www.solidsense.com.mx,https://www.solidsense.com.mx/home/
+731,Dōjō Creative Studio,Mexico City,,Mexico,dojo.mx,https://dojo.mx/copia-de-contact
+732,Lomas Post,Mexico City,,Mexico,lomaspost.com,https://lomaspost.com/services/animation
+733,El Taller del Chucho,Guadalajara,,Mexico,www.tallerdelchucho.com,https://www.tallerdelchucho.com/en
+734,Estudio Haini,Guadalajara,,Mexico,www.haini.com.mx,https://www.haini.com.mx/
+735,PLAGA,Antigua Guatemala,,Guatemala,plaga.tv,https://plaga.tv/
+736,Aglaya Studio,Guatemala City,,Guatemala,aglaya.io,https://aglaya.io/
+737,abstracto,Guatemala City,,Guatemala,abstracto.gt,https://abstracto.gt/
+738,Emotion Studio GT,Guatemala City,,Guatemala,www.emotionstudiogt.com,https://www.emotionstudiogt.com/services/animacion/
+739,Duopixel,,,Guatemala,duopixelgt.com,https://duopixelgt.com/studio/
+740,Warex 3D Animation Studio,Guatemala City,,Guatemala,warex3d.com,https://warex3d.com/
+741,Filo Animation Studios,Panama City,,Panama,filoanimation.com,https://filoanimation.com/about-us
+742,Kedsac,Panama City,,Panama,kedsac.com,https://kedsac.com/servicios/motion-graphics-panama
+743,Occident Animation Studio,,,Panama,occidentanimation.com,https://occidentanimation.com/
+744,Raycast Dominicana,Santo Domingo,,Dominican Republic,home.raycastdr.com,https://home.raycastdr.com/nosotros/
+745,Severo Studio,Santo Domingo,,Dominican Republic,,https://livio.com/directorio/negocios-y-economia/animacion-digital/severo-studio-62859
+746,Polidélico Studios,San Juan,,Puerto Rico,www.polidelico.com,https://www.polidelico.com/
+747,Alfa 2 Puerto Rico,San Juan,,Puerto Rico,www.alfa20.com,https://www.alfa20.com/
+748,Gladius Studios,San Juan,,Puerto Rico,,https://innovationsoftheworld.com/gladius-studios-transforming-ideas-into-a-world-of-entertainment-and-innovation/
+749,Moon Studio,Tegucigalpa,,Honduras,moonstudiohn.com,https://moonstudiohn.com/
+750,HanimalVFX,,,Honduras,www.hanimalvfx.com,https://www.hanimalvfx.com/
+751,Level 7 Studios,Tegucigalpa,,Honduras,,https://www.facebook.com/level7studios/
+752,Kinetika Films,,,El Salvador,www.kinetikafilms.com,https://www.kinetikafilms.com/
+753,Liquid Light Digital,Kingston,,Jamaica,www.liquidlightdigital.com,https://www.liquidlightdigital.com/about
+754,Wave Animation Studio,Kingston,,Jamaica,waveanimation.studio,https://waveanimation.studio/
+755,Creavia,,,Jamaica,weproduceanimation.com,https://weproduceanimation.com/
+756,Full Circle Animation Studio,,,Trinidad and Tobago,www.fullcircleanimation.com,https://www.fullcircleanimation.com/our-work/
+757,GemGfx Animation Studios,,,Trinidad and Tobago,ww.gemgfx.com,https://ww.gemgfx.com/
+758,Estudios de Animación ICAIC,Havana,,Cuba,www.animadosicaic.cu,https://www.animadosicaic.cu/
+759,Hola Estudio,Bogotá,,Colombia,estudiohola.com,https://estudiohola.com/
+760,Quan Studios,Bogotá; Madrid,,Colombia; Spain,www.quanstudios.com,https://www.quanstudios.com/en/
+761,Circuito Video Marketing,Bogotá,,Colombia,circuito.com.co,https://circuito.com.co/animacion-2d-y-3d-en-bogota/
+762,Weik Studio,Bogotá,,Colombia,www.weikstudio.com,https://www.weikstudio.com/blog/agencia-de-motion-graphics-en-bogota/
+763,Doinmedia,Bogotá,,Colombia,www.doinmedia.com,https://www.doinmedia.com/en/3d-animation/
+764,Macuare Estudio,,,Venezuela,macuare.com.ve,https://macuare.com.ve/nosotros/
+765,Disfuncional Estudio Creativo,Caracas,,Venezuela,disfuncionalestudio.com,https://disfuncionalestudio.com/audiovisual-production-animatio-and-postproduction/
+766,Zanei Animation Studio,Lima,,Peru,http://www.zaneistudio.com,http://www.zaneistudio.com/animacion-3d.html
+767,Animedia,,,Peru,www.animedia.pe,https://www.animedia.pe/
+768,Loopit Animation,Lima,,Peru,,https://vimeo.com/loopitanimation
+769,Zeppelin,Lima,,Peru,,https://www.facebook.com/zeppelinlima/
+770,Casso Comunicaciones,Lima,,Peru,cassocomunicaciones.com,https://cassocomunicaciones.com/portafolio-3d/
+771,Armada Estudio,La Paz,,Bolivia,www.armadaestudio.com,https://www.armadaestudio.com/
+772,Color Monster,La Paz,,Bolivia,,https://boliviahub.com/empresa/color-monster-estudio-de-post-animacion-y-diseno-srl-xva
+773,Bulbo Motion Graphics,,,Paraguay,,https://idt.com.py/staff/
+774,Creatica Estudio,,,Paraguay,creaticaestudio.com,https://creaticaestudio.com/
+775,Zet Studios,Encarnación,,Paraguay,,https://www.lanacion.com.py/espectaculo_edicion_impresa/2020/01/14/desde-encarnacion-zet-studios-impulsa-la-animacion-nacional/
+776,Aleta Media,Buenos Aires,,Argentina,aletamedia.com,https://aletamedia.com/
+777,Story Studio,Madrid; Buenos Aires,,Spain; Argentina,heystorystudio.com,https://heystorystudio.com/en/
+778,MILOMBO,Buenos Aires,,Argentina,milombo.com,https://milombo.com/
+779,Zeta Positivo,Garín,,Argentina,zetapositivo.com.ar,https://zetapositivo.com.ar/
+780,MOTICA,Buenos Aires,,Argentina,motica.tv,https://motica.tv/
+781,MASA Animation Studio,La Plata,,Argentina,,https://www.facebook.com/masaanimationstudio/
+782,Experimenta Estudio,Rosario,,Argentina,www.experimentaestudio.com,https://www.experimentaestudio.com/?p=26715
+783,Robotto Studio,Rosario,,Argentina,www.robottostudio.com,https://www.robottostudio.com/
+784,Muirak Studio,São Paulo; Belém,,Brazil; Brazil,muirak.com,https://muirak.com/index.html
+785,SP ZOOM Multimedia,São Paulo,,Brazil,www.spzoom.com,https://www.spzoom.com/
+786,Casa Locomotiva,São Paulo,,Brazil,www.estudiocasalocomotiva.com.br,https://www.estudiocasalocomotiva.com.br/en/animacao
+787,GGfx,São Paulo,,Brazil,ggfx.com.br,https://ggfx.com.br/en/
+788,True Motion,São Paulo,,Brazil,www.truemotion.com.br,https://www.truemotion.com.br/en
+789,Kalegario Motion Design,Rio de Janeiro,,Brazil,www.kalegario.com,https://www.kalegario.com/
+790,Immagini,Belo Horizonte,,Brazil,immbrasil.com,https://immbrasil.com/en/
+791,Animaking,Florianópolis,,Brazil,,https://pt.wikipedia.org/wiki/Animaking
+792,DOT,Florianópolis,,Brazil,thedot.com.br,https://thedot.com.br/en/motion
+793,Eltoro Studio,Montreal,,Canada,www.eltorostudio.com,https://www.eltorostudio.com/en/
+794,Studio van Hell,Montreal,,Canada,www.vanhell.studio,https://www.vanhell.studio/
+795,Faav,Montreal,,Canada,www.faavstudio.com,https://www.faavstudio.com/
+796,Wonderlust,Halifax,,Canada,www.wonderlustmedia.ca,https://www.wonderlustmedia.ca/
+797,Creative Fields,Calgary,,Canada,creativefields.ca,https://creativefields.ca/
+798,Cloud in the Sky Studios,Ottawa; Toronto; Vancouver; Halifax,,Canada; Canada; Canada; Canada,cloudintheskystudios.com,https://cloudintheskystudios.com/animation/
+799,HiFi 3D,New York,,United States,www.hifi3d.com,https://www.hifi3d.com/
+800,Hieronymus,New York,,United States,www.hieronymus.co,https://www.hieronymus.co/
+801,Kero Animation,New York,,United States,www.keroanimation.com,https://www.keroanimation.com/
+802,Dream Factory Animation,New York,,United States,www.dreamfactoryanimation.com,https://www.dreamfactoryanimation.com/
+803,Miceli Studios,New York,,United States,micelistudios.com,https://micelistudios.com/
+804,Perfect Form,Austin,,United States,www.perfectformdesign.com,https://www.perfectformdesign.com/
+805,Postmodern Co.,Denver,,United States,postmodernco.com,https://postmodernco.com/expertise/motiondesign/
+806,Richter Studios,Chicago,,United States,www.richterstudios.com,https://www.richterstudios.com/animation/
+807,Calabash Animation,Chicago,,United States,calabashanimation.com,https://calabashanimation.com/
+808,Molehill,Chicago,,United States,www.molehillstudios.com,https://www.molehillstudios.com/about
+809,Humdinger Studio,Minneapolis,,United States,hum-studio-e1e4d3.webflow.io,https://hum-studio-e1e4d3.webflow.io/
+810,Awesome Inc,Atlanta,,United States,awesomeinc.com,https://awesomeinc.com/
+811,In Capital Studios,New York; Miami,,United States; United States,incapitalstudios.com,https://incapitalstudios.com/
+812,iBelieveInSwordfish,San Francisco,,United States,www.ibelieveinswordfish.com,https://www.ibelieveinswordfish.com/
+813,Little Fluffy Clouds,San Francisco,,United States,www.littlefluffyclouds.com,https://www.littlefluffyclouds.com/
+814,Madeby,Salt Lake City,,United States,www.madeby.tv,https://www.madeby.tv/
+815,Chroma,London,,United Kingdom,www.chroma.london,https://www.chroma.london/
+816,Apola Express,London,,United Kingdom,apolaexpress.co.uk,https://apolaexpress.co.uk/motion-design-studio-london.html
+817,Pebble Studios,London,,United Kingdom,pebblestudios.co.uk,https://pebblestudios.co.uk/
+818,Silver Machine Studios,London,,United Kingdom,silvermachine.studio,https://silvermachine.studio/about-motion-graphics-animation-studio-london
+819,Landing Pad Studios,London,,United Kingdom,landingpadstudios.com,https://landingpadstudios.com/
+820,VERSUS STUDIO,London,,United Kingdom,versus.studio,https://versus.studio/
+821,Throughyou,London,,United Kingdom,www.throughyou.co.uk,https://www.throughyou.co.uk/about
+822,MightyGiant,Manchester,,United Kingdom,www.mightygiant.co.uk,https://www.mightygiant.co.uk/
+823,MUVE,Manchester,,United Kingdom,madetomuve.com,https://madetomuve.com/
+824,Purple Parasol Animation,Manchester,,United Kingdom,www.purpleparasolanimation.co.uk,https://www.purpleparasolanimation.co.uk/
+825,ThunderHawk,Manchester,,United Kingdom,www.thunderhawk.wtf,https://www.thunderhawk.wtf/motion-design-studio-manchester
+826,Action Animation,Manchester,,United Kingdom,actionanimation.co.uk,https://actionanimation.co.uk/
+827,Heehaw,Edinburgh,,United Kingdom,www.heehaw.co.uk,https://www.heehaw.co.uk/
+828,Touzie Tyke,Glasgow,,United Kingdom,touzietyke.com,https://touzietyke.com/
+829,Clubhouse,Glasgow,,United Kingdom,www.clubhouseanimations.com,https://www.clubhouseanimations.com/about
+830,Hug Graphics,Glasgow,,United Kingdom,www.wearehug.com,https://www.wearehug.com/
+831,Sundstedt Animation,Beith,,United Kingdom,sundstedt.co.uk,https://sundstedt.co.uk/blog/motion-design-glasgow/
+832,Mazette Studio,Paris,,France,www.mazettestudio.fr,https://www.mazettestudio.fr/studio-agence-motion-design-paris/
+833,La Sainte Paire,Paris,,France,lasaintepaire.com,https://lasaintepaire.com/studio-motion-design-paris/
+834,Un Oeil Sur Tout,Paris,,France,www.unoeilsurtout.com,https://www.unoeilsurtout.com/
+835,Yalp,Paris; Rennes,,France; France,yalp-video.fr,https://yalp-video.fr/motion-design-paris
+836,Kissagram Motion,Paris,,France,kissagram-motion.fr,https://kissagram-motion.fr/
+837,Blue Dot,Paris,,France,bluedotstudio.tv,https://bluedotstudio.tv/about/
+838,L'Affreux Bonhomme,Paris,,France,www.laffreuxbonhomme.com,https://www.laffreuxbonhomme.com/studio-motion-design/
+839,KabochArts,Lyon; Paris,,France; France,www.kabocharts.com,https://www.kabocharts.com/prestation/agence-motion-design-lyon/
+840,Pioucube,Champagne-au-Mont-d'Or,,France,pioucube.com,https://pioucube.com/studio-video-motion-design-mixed-media-lyon/
+841,Doze,Nantes,,France,doze.studio,https://doze.studio/en
+842,Mstream,Nantes,,France,mstream.fr,https://mstream.fr/motion-design/
+843,Ugoki,Nantes,,France,www.ugoki.fr,https://www.ugoki.fr/
+844,Studio Raclette,Saint-André-lez-Lille,,France,www.studioraclette.com,https://www.studioraclette.com/
+845,Pipangai Production,,,Réunion,,"https://www.afca.asso.fr/professionnels/structures/6101,Pipangai-Production"
+846,Gao Shan Pictures,,,Réunion,www.gaoshanpictures.com,https://www.gaoshanpictures.com/studios
+847,Studio-Alphonse,,,Réunion,www.studioalphonse.com,https://www.studioalphonse.com/
+848,MOIN MOTION,Hamburg,,Germany,www.moin-motion.com,https://www.moin-motion.com/en/about
+849,THIS IS Y,Hamburg,,Germany,thisisy.de,https://thisisy.de/studio
+850,giraffentoast,Hamburg; Berlin,,Germany; Germany,www.giraffentoast.de,https://www.giraffentoast.de/de/overview/film/
+851,KIM&HIM,Hamburg,,Germany,kimandhim.de,https://kimandhim.de
+852,Studio Edgar,Berlin,,Germany,edgar.studio,https://edgar.studio/
+853,MDB 3D & Motion Design,Berlin,,Germany,motion-design.berlin,https://motion-design.berlin/
+854,AnimationXYZ,Munich,,Germany,animationxyz.de,https://animationxyz.de/
+855,VUCX,Cologne,,Germany,www.vucx.de,https://www.vucx.de/en/service/motion-design-agency
+856,FM Motiondesign,Cologne,,Germany,www.fm-motiondesign.de,https://www.fm-motiondesign.de/
+857,Styleframe,Frankfurt am Main,,Germany,styleframe.de,https://styleframe.de/
+858,Polarfux,Vienna,,Austria,www.polarfux.com,https://www.polarfux.com/motion-design-studio/
+859,studio citron,Vienna,,Austria,www.studiocitron.at,https://www.studiocitron.at/
+860,bounty.studio,Vienna,,Austria,www.bounty.studio,https://www.bounty.studio/
+861,OBLIQUE Films,Vienna; Salzburg; Graz,,Austria; Austria; Austria,www.oblique-films.com,https://www.oblique-films.com/
+862,Unter freiem Himmel,Graz,,Austria,www.unterfreiemhimmel.net,https://www.unterfreiemhimmel.net/
+863,identity lab,Vienna,,Austria,www.identitylab.at,https://www.identitylab.at/en/design/motion-design-animation/
+864,Studio Petsche,Vienna,,Austria,www.katharinapetsche.com,https://www.katharinapetsche.com/en/
+865,Kaiserlicht,Vienna,,Austria,kaiserlicht.at,https://kaiserlicht.at/
+866,mowa.studio,Vienna,,Austria,mowa.studio,https://mowa.studio/leistungen/animation-motion-design
+867,PLOY,Zurich,,Switzerland,ploystudio.ch,https://ploystudio.ch/
+868,Studio Numo,Zurich,,Switzerland,studionumo.ch,https://studionumo.ch/
+869,Guave Motion,Zurich,,Switzerland,www.guavemotion.ch,https://www.guavemotion.ch/animation-studio-zuerich
+870,Kiwi Studio,Lausanne,,Switzerland,www.kiwistudio.ch,https://www.kiwistudio.ch/
+871,New Tells Studio,,,Switzerland,new-tells.studio,https://new-tells.studio/motion-design-strategique/
+872,Studio Daniel Peter,Bern,,Switzerland,,https://justadesignlist.com/discipline/motion
+873,Chunk Studio,Milan,,Italy,www.chunkstudio.com,https://www.chunkstudio.com/
+874,Fantasmagorie Studio,Rome,,Italy,fantasmagoriestudio.net,https://fantasmagoriestudio.net/chi-siamo/
+875,IBRIDO Studio,Turin,,Italy,www.ibridostudio.com,https://www.ibridostudio.com/about
+876,Bloomik,Bologna,,Italy,www.bloomik.com,https://www.bloomik.com/
+877,Baco Studio,Bologna,,Italy,www.bacostudio.it,https://www.bacostudio.it/
+878,Piani Visivi,Bologna,,Italy,pianivisivi.com,https://pianivisivi.com/
+879,Revolux Studios,Borgoricco,,Italy,www.revoluxstudiosrecords.com,https://www.revoluxstudiosrecords.com/en/animation
+880,RoboMG,Rotterdam,,Netherlands,www.robomg.com,https://www.robomg.com/
+881,Paul Kempe Studio,Rotterdam,,Netherlands,paulkempe.studio,https://paulkempe.studio/
+882,Shosho,Amsterdam; Oosterbeek; Rotterdam,,Netherlands; Netherlands; Netherlands,shosho.nl,https://shosho.nl/en/studio
+883,Roller Coaster,Bussum,,Netherlands,roller-coaster.nl,https://roller-coaster.nl/wordpress/
+884,Sabouge,Antwerp,,Belgium,www.sabouge.be,https://www.sabouge.be/
+885,haste,Antwerp,,Belgium,www.haste.be,https://www.haste.be/
+886,Stormbrein,Antwerp,,Belgium,www.stormbrein.be,https://www.stormbrein.be/info
+887,Raaaak,Ghent,,Belgium,www.raaaak.be,https://www.raaaak.be/en
+888,Frameboy,Ghent,,Belgium,www.frameboy.com,https://www.frameboy.com/
+889,Volstok,Ghent,,Belgium,www.volstok.com,https://www.volstok.com/
+890,Blacksalmon,,,Malta,blacksalmon.tv,https://blacksalmon.tv/about-us
+891,8points,,,Luxembourg,8points.lu,https://8points.lu/
+892,Mélusine Studio,,,Luxembourg,,https://web.facebook.com/melusinestudio/
+893,Nov25 Studio,Barcelona,,Spain,nov25studio.com,https://nov25studio.com/es/motion-graphics-studio-barcelona/
+894,PAVS,Barcelona,,Spain,wearepavs.com,https://wearepavs.com/
+895,Clim Studio,Barcelona,,Spain,studioclim.com,https://studioclim.com/
+896,Diburama,Alella,,Spain,videodiburama.com,https://videodiburama.com/motion-graphics-barcelona/
+897,Kreatip Studio,Barcelona,,Spain,www.kreatipstudio.com,https://www.kreatipstudio.com/motion-graphics-en-barcelona/
+898,MODIK,Madrid,,Spain,modik.es,https://modik.es/en/
+899,Motiongra,Madrid,,Spain,www.animacionmotiongraphics.com,https://www.animacionmotiongraphics.com/?lang=en
+900,Margarito Estudio,Madrid; Málaga,,Spain; Spain,www.margarito.es,https://www.margarito.es/
+901,Algarabía Animación,,,Spain,www.algarabiaanimacion.com,https://www.algarabiaanimacion.com/
+902,Filmic Animation,Stockholm,,Sweden,filmic.se,https://filmic.se/sv/
+903,Oh No Gravity,Gothenburg; Stockholm,,Sweden; Sweden,www.ohnogravity.se,https://www.ohnogravity.se/om-oss
+904,Pixl Family,Stockholm,,Sweden,http://www.pixlfamily.com,http://www.pixlfamily.com/
+905,Soja,Stockholm,,Sweden,soja.se,https://soja.se/
+906,Kaktus Film,Stockholm,,Sweden,www.kaktusfilm.com,https://www.kaktusfilm.com/
+907,Knæpp,Oslo,,Norway,www.knaepp.no,https://www.knaepp.no/
+908,Ayce,Oslo,,Norway,ayce.no,https://ayce.no/
+909,Somnium Animation Studios,Oslo,,Norway,www.somniumanimationstudios.com,https://www.somniumanimationstudios.com/
+910,Helping Hand,Oslo,,Norway,www.helpinghand.as,https://www.helpinghand.as/kontakt
+911,Nara Animation,Oslo,,Norway,www.naraanimation.com,https://www.naraanimation.com/motion-graphic-oslo
+912,Qvisten Animation,Oslo,,Norway,,https://snl.no/Qvisten_Animation
+913,Klink Studio,Oslo,,Norway,www.klinkstudio.no,https://www.klinkstudio.no/tjenester/3d-animasjon
+914,Gimpville,Oslo; Seoul,,Norway; South Korea,www.gimpville.no,https://www.gimpville.no/
+915,Bendpanic,Tampere,,Finland,bendpanic.com,https://bendpanic.com/animation
+916,Pyjama Films,Turku,,Finland,pyjama.fi,https://pyjama.fi/
+917,Karu Films,Tampere,,Finland,www.karufilms.com,https://www.karufilms.com/en/
+918,Vanite,Helsinki,,Finland,vanite.fi,https://vanite.fi/
+919,WhiteWater,Turku,,Finland,www.whitewater.fi,https://www.whitewater.fi/
+920,Studio Outo,Oulu; Helsinki,,Finland; Finland,outo.fi,https://outo.fi/
+921,Rabbit Visuals,Turku,,Finland,www.rabbit.fi,https://www.rabbit.fi/animaatio/
+922,elomate,Warsaw,,Poland,www.elomate.pl,https://www.elomate.pl/services/agencja-motion-design
+923,Dwa Siedem Studio,Warsaw,,Poland,dwasiedem.studio,https://dwasiedem.studio/en/
+924,Tiny Moon Animation,Warsaw,,Poland,www.tinymoonanimation.com,https://www.tinymoonanimation.com/en/about-us
+925,Ninja Studio,Cracow,,Poland,ninjastudio.pl,https://ninjastudio.pl/
+926,Mood Control Studio,Cracow,,Poland,moodcontrol.studio,https://moodcontrol.studio/animacja-krakow/
+927,Pantoda Studio,Wrocław,,Poland,pantoda.com,https://pantoda.com/video-marketing/produkcja-animacji-reklamowych-warszawa
+928,Motionhouse,Brno,,Czech Republic,www.motionhouse.cz,https://www.motionhouse.cz/
+929,Aova Studio,Brno,,Czech Republic,aova.studio,https://aova.studio/
+930,STEEZY Studio,Brno,,Czech Republic,www.steezy.studio,https://www.steezy.studio/projects/motion-design
+931,RGB Stúdió,Budapest,,Hungary,rgbstudio.hu,https://rgbstudio.hu/rgb_animation_studio/
+932,Motionblur Studios,Budapest,,Hungary,www.motionblurstudios.hu,https://www.motionblurstudios.hu/home
+933,Voila Pictures,Budapest,,Hungary,voilapictures.com,https://voilapictures.com/animacio/
+934,Derengő Animation,Budapest,,Hungary,derengo.com,https://derengo.com/
+935,FINAL. Productions,Budapest,,Hungary,final-productions.com,https://final-productions.com/services/motion
+936,Animento,Sofia,,Bulgaria,,https://www.facebook.com/animentostudio/
+937,Studio Zmei,Sofia,,Bulgaria,,https://abap.bg/studio-zmei/
+938,A Bros Production,Sofia,,Bulgaria,abrospro.com,https://abrospro.com/
+939,Zootrop Studio,Skopje,,North Macedonia,zootrop.com.mk,https://zootrop.com.mk/
+940,V House,Skopje,,North Macedonia,vhouseanimation.com,https://vhouseanimation.com/
+941,Lynx Animation Studios,Skopje,,North Macedonia,www.lynxanimation.com,https://www.lynxanimation.com/
+942,FX3X,Skopje,,North Macedonia,,https://balkaninsight.com/2011/08/15/macedonian-artists-have-special-effect-on-hollywood/
+943,Prime Time Production,Sarajevo,,Bosnia and Herzegovina,primetime.co.ba,https://primetime.co.ba/about-us/
+944,Košnica,Podgorica,,Montenegro,,https://www.facebook.com/studiokosnica/
+945,Flammorum Animation Studio,,,Kosovo,,https://www.kosova.film/en/public/companies/flammorum-animation-studio
+946,Mates Studio,Pristina; London,,Kosovo; United Kingdom,mates.al,https://mates.al/services/
+947,Artbeka,Pristina,,Kosovo,artanbeka.com,https://artanbeka.com/
+948,Coordinate Studio,Yerevan,,Armenia,coordinatestudio.com,https://coordinatestudio.com/
+949,Bizon Production,Yerevan,,Armenia,,https://www.facebook.com/Bizonproduction/
+950,OnOff Studio,Yerevan,,Armenia,onoff.am,https://onoff.am/about/
+951,Tale Wind Studio,Yerevan,,Armenia,talewind.am,https://talewind.am/
+952,Animate Wave,Baku,,Azerbaijan,www.animatewave.com,https://www.animatewave.com/studio
+953,DesignX,Baku,,Azerbaijan,designx.az,https://designx.az/motion-design/
+954,Outline Animation Studios,Ankara; Istanbul,,Turkey; Turkey,www.outlineanimationstudios.com,https://www.outlineanimationstudios.com/hakkimizda
+955,Motionmatik,Istanbul,,Turkey,www.motionmatik.com,https://www.motionmatik.com/tr
+956,Anibu,Istanbul,,Turkey,anibu.istanbul,https://anibu.istanbul/en/
+957,Animanya,Ankara,,Turkey,animanya.com,https://animanya.com/
+958,Arthings,Izmir,,Turkey,www.arthings.com.tr,https://www.arthings.com.tr/en/about
+959,anima istanbul,Istanbul,,Turkey,animaistanbul.com,https://animaistanbul.com/
+960,MOYO Productions,Tel Aviv,,Israel,www.moyopro.com,https://www.moyopro.com/index.php/our-story/
+961,Plonter,Tel Aviv,,Israel,,https://vimeo.com/plonter
+962,Digital Realism Studios,Amman,,Jordan,digitalrealismstudios.com,https://digitalrealismstudios.com/about-us/
+963,BLOOMz Creative Studio,Amman,,Jordan,bloom-jo.com,https://bloom-jo.com/motion-graphics-jordan
+964,VOID Studioz,Amman; Doha,,Jordan; Qatar,voidstudioz.co,https://voidstudioz.co/
+965,ORYX Animation Studio,Amman,,Jordan,theoryxproduction.com,https://theoryxproduction.com/
+966,Freezil,Doha,,Qatar,freezil.com,https://freezil.com/services/animation
+967,Vinno Media,Muscat,,Oman,vinnomedia.com,https://vinnomedia.com/
+968,ROASHANA Studios,,,Iran,http://www.roashana.com,http://www.roashana.com/
+969,Singleframe Animation,Tehran,,Iran,http://www.singleframe-animation.com,http://www.singleframe-animation.com/about-us/
+970,Real Sun Studio,,,Iran,http://realsunstudio.com,http://realsunstudio.com/
+971,HOPTOONS,,,Iran,www.hoptoons.com,https://www.hoptoons.com/about
+972,Dungeon Studio,Tehran,,Iran,,https://rocketreach.co/dungeon-studio-profile_b7052aa0c50f5464
+973,Innovex Group,Erbil,,Iraq,www.innovexgroup.co,https://www.innovexgroup.co/
+974,Barov Studio,Erbil,,Iraq,barov.co,https://barov.co/en/
+975,LUMORION+,Erbil,,Iraq,www.lumorion.plus,https://www.lumorion.plus/
+976,VidiProd,Casablanca,,Morocco,vidiprod.com,https://vidiprod.com/agence-motion-design-casablanca-maroc-3/
+977,Oblivius,Rabat,,Morocco,oblivius.ma,https://oblivius.ma/
+978,Disruptia,Casablanca; Paris,,Morocco; France,disruptia.io,https://disruptia.io/motion-design/
+979,Amanar Studio,Algiers,,Algeria,www.studioamanar.com,https://www.studioamanar.com/
+980,Real Dream Digital,,,Algeria,http://www.rdd.dz,http://www.rdd.dz/
+981,Pixadim Studio,Algiers,,Algeria,,https://www.facebook.com/pixadimstudio/
+982,INTIK Prod,Algiers,,Algeria,intik-prod.com,https://intik-prod.com/services/motion-design-3d/
+983,Motion Toon Studio,Abidjan,,Ivory Coast,motiontoonstudio.com,https://motiontoonstudio.com/en
+984,Arobase Studio,Abidjan,,Ivory Coast,arobasestudio.com,https://arobasestudio.com/
+985,Studio KÄ,Abidjan,,Ivory Coast,www.lestudioka.com,https://www.lestudioka.com/about-1
+986,KAMINARI Studio,Douala,,Cameroon,kaminaristudio.com,https://kaminaristudio.com/about/
+987,Studio Monde,Douala,,Cameroon,www.studiomondeprod.com,https://www.studiomondeprod.com/
+988,Motion Fountain,,,Cameroon,motionfountain.net,https://motionfountain.net/
+989,ACERFI Studio,Yaoundé,,Cameroon,studio.acerfi.net,https://studio.acerfi.net/services-motion-design
+990,Africartoons Studio,Ouagadougou,,Burkina Faso,www.africartoonstudio.com,https://www.africartoonstudio.com/
+991,Aruka Studio,Lomé,,Togo,,https://made-in-togo.com/post/aruka-le-studio-togolais-des-arts-visuels-941
+992,Plenexx,Abomey-Calavi,,Benin,plenexx.com,https://plenexx.com/agence-motion-design-benin
+993,Aestetika Studio,,,Mauritius,aestetika.studio,https://aestetika.studio/
+994,AVARTS,,,Mauritius,avarts.tv,https://avarts.tv/animation/
+995,Lunanim,,,Mauritius,,https://vimeo.com/lunanim
+996,RKT Studio,Antananarivo,,Madagascar,rktstudio.com,https://rktstudio.com/studio
+997,Saiba Studios,Kigali,,Rwanda,saibastudios.com,https://saibastudios.com/
+998,Majhala Animation Studios,Dar es Salaam,,Tanzania,,https://www.facebook.com/majhalaanimationstudios/
+999,Bako Animation Studio,Harare,,Zimbabwe,http://bakozw.weebly.com/about.html,http://bakozw.weebly.com/about.html
+1000,Ruvara Animation Studios,Harare,,Zimbabwe,,https://www.thinklocal.co.zw/listing-item/ruvara-animation-studios/
+1001,Motion Art Films,Gaborone,,Botswana,motionartfilms.co.bw,https://motionartfilms.co.bw/
+1002,Tshwantsha Animation Studios,Gaborone,,Botswana,,https://www.facebook.com/tshwantshaanimationstudiosbw/
+1003,Cornhouse Animation Studios,Gaborone,,Botswana,,https://www.localbotswana.com/company/13684/Cornhouse_Animation_Studio
+1004,Awed Youth Animation,Lusaka,,Zambia,awedyouth.com,https://awedyouth.com/
+1005,Utobia,,,Zambia,,https://www.facebook.com/utobiaco/
+1006,Kamba Animation Studios,Luanda,,Angola,kambaanimation.com,https://kambaanimation.com/en
+1007,Panavideo,Lisbon; Maputo,,Portugal; Mozambique,www.panavideomz.com,https://www.panavideomz.com/en/
+1008,Utricle Studios,Lagos,,Nigeria,utriclestudios.com,https://utriclestudios.com/
+1009,Basement Animation,Lagos,,Nigeria,www.basementanimation.com,https://www.basementanimation.com/
+1010,Motionbox Studios,Abuja,,Nigeria,www.motionboxstudios.org,https://www.motionboxstudios.org/
+1011,Orovibe,Abuja,,Nigeria,www.orovibe.net,https://www.orovibe.net/
+1012,Kabrownie Digital,Nairobi,,Kenya,http://kabrownie.digital,http://kabrownie.digital/
+1013,Nairoreel Productions,Nairobi,,Kenya,nairoreelproductions.com,https://nairoreelproductions.com/
+1014,SirNare Animation Studios,Nairobi,,Kenya,,https://rocketreach.co/sirnare-limited-profile_b7d6e8f8c0ec6d74
+1015,Blankspace Animation Studio,Nairobi,,Kenya,,https://www.signalhire.com/companies/blankspace-animation-studio
+1016,Anomic Studios,Mumbai,,India,anomicstudios.com,https://anomicstudios.com/about-us/
+1017,Animation Company,Mumbai,,India,animationcompany.in,https://animationcompany.in/
+1018,Mood Board Company,Mumbai,,India,moodboardcompany.in,https://moodboardcompany.in/
+1019,OneVue Studio,Mumbai,,India,onevuestudios.com,https://onevuestudios.com/
+1020,User Umbrella,Bangalore,,India,userumbrella.com,https://userumbrella.com/creative-animation-studio/
+1021,We Inc.,Tokyo,,Japan,wewewe.jp,https://wewewe.jp/
+1022,Beach,Tokyo,,Japan,beach-inc.com,https://beach-inc.com/
+1023,GAPFILL,Tokyo,,Japan,http://gapfill.jp,http://gapfill.jp/
+1024,Unplug,,,Japan,unplug-studio.jp,https://unplug-studio.jp/
+1025,Image Works,Osaka,,Japan,www.imgworks.co.jp,https://www.imgworks.co.jp/?cat=14
+1026,JIKAN Design,Osaka,,Japan,,https://career.vook.vc/jobs/272
+1027,VEIG,Seoul,,South Korea,veig.com,https://veig.com/
+1028,debox studio,Seoul,,South Korea,www.debox.kr,https://www.debox.kr/about/
+1029,MAINCONCEPT,Seoul,,South Korea,www.mainconcep-t.com,https://www.mainconcep-t.com/
+1030,mogg studio,Seoul,,South Korea,moggstudio.com,https://moggstudio.com/Information
+1031,mog studio,Seongnam,,South Korea,mogstudio.co.kr,https://mogstudio.co.kr/
+1032,Muse Company,,,South Korea,musecompany.co.kr,https://musecompany.co.kr/
+1033,designBrrr,,,South Korea,www.designbrrr.com,https://www.designbrrr.com/about
+1034,dotmot,,,South Korea,www.dotmot.kr,https://www.dotmot.kr/about
+1035,LEIMO Studio,,,South Korea,leimo.co.kr,https://leimo.co.kr/
+1036,CoojayStudio,Chengdu,,China,coojay.cn,https://coojay.cn/
+1037,Timeline Visual,Taipei,,Taiwan,www.timelinevisual.com,https://www.timelinevisual.com/team.html
+1038,Simple Info,Taipei,,Taiwan,simpleinfo.cc,https://simpleinfo.cc/services/animation
+1039,3DAY,Taipei,,Taiwan,3day.tw,https://3day.tw/animation-film/
+1040,Form Factory,Taipei,,Taiwan,www.formfactory.studio,https://www.formfactory.studio/
+1041,Sus Scrofa Studio,Taipei,,Taiwan,susscrofastudio.wixsite.com/susscrofastudio2018,https://susscrofastudio.wixsite.com/susscrofastudio2018
+1042,M Studios,Bangkok; Denver,,Thailand; United States,www.mstudios.digital,https://www.mstudios.digital/
+1043,RiFF Studio,Bangkok,,Thailand,riff-studio.com,https://riff-studio.com/studio
+1044,TOMOGRAM STUDIO,Bangkok,,Thailand,http://www.tomogramstudio.com,http://www.tomogramstudio.com/
+1045,The Monk Studios,Bangkok; Chiang Mai,,Thailand; Thailand,,https://theorg.com/org/the-monk-studios
+1046,Memo Creative,Ho Chi Minh City,,Vietnam,,https://vimeo.com/memocreative
+1047,Drafto Studio,Penang; Kuala Lumpur,,Malaysia; Malaysia,drafto.com.my,https://drafto.com.my/
+1048,Pixel Studios,Petaling Jaya,,Malaysia,pixel-post.com,https://pixel-post.com/
+1049,Fly Studio,Petaling Jaya,,Malaysia,,https://www.designdirectory.com/flystudio
+1050,Moving Apes Studio,,,Malaysia,,https://www.facebook.com/movingapesstudio
+1051,ARKY Studio,Phnom Penh,,Cambodia,arky.studio,https://arky.studio/
+1052,essence.,Phnom Penh,,Cambodia,essc.design,https://essc.design/
+1053,ROUNH Studio,Phnom Penh,,Cambodia,,https://www.facebook.com/rounhstudio/
+1054,The Studio,Vientiane,,Laos,www.thestudio.asia,https://www.thestudio.asia/project-animation
+1055,BlackRainbow,Astana,,Kazakhstan,blackrainbow.me,https://blackrainbow.me/
+1056,Motion Design Almaty,Almaty,,Kazakhstan,motiondesignalmaty.kz,https://motiondesignalmaty.kz/en/main-page
+1057,ARA Animation Studios,Almaty,,Kazakhstan,arastudios.kz,https://arastudios.kz/
+1058,Tasqyn Studio,Almaty,,Kazakhstan,tasqyn.kz,https://tasqyn.kz/
+1059,ONDO,Ulaanbaatar,,Mongolia,,https://www.facebook.com/OndoAnimation/
+1060,OX Animation Studio,Ulaanbaatar,,Mongolia,,https://www.facebook.com/ox999/
+1061,Woodlime,Tashkent,,Uzbekistan,woodlimegroup.uz,https://woodlimegroup.uz/moushen-dizajn/
+1062,IKAT pro,Tashkent,,Uzbekistan,ikatpro.uz,https://ikatpro.uz/uslugi/graficheskij-dizajn-i-animacziya/
+1063,Motionlab,Sydney,,Australia,www.motionlab.com.au,https://www.motionlab.com.au/
+1064,Studio Steps,Melbourne,,Australia,studiosteps.co,https://studiosteps.co/animation-team/
+1065,Chunk,Melbourne,,Australia,www.chunkmotion.design,https://www.chunkmotion.design/
+1066,Punchy Studio,Melbourne,,Australia,www.punchystudio.com.au,https://www.punchystudio.com.au/blog/best-animation-studios-sydney/
+1067,The Illustrators,Sydney; Melbourne; Brisbane,,Australia; Australia; Australia,www.theillustrators.com.au,https://www.theillustrators.com.au/animation-studio
+1068,RUCKUS STUDIO,Brisbane,,Australia,ruckus.studio,https://ruckus.studio/
+1069,What's This? Studio,Perth,,Australia,whatsthis.studio,https://whatsthis.studio/
+1070,Studio Orange,Perth,,Australia,studioorange.tv,https://studioorange.tv/services/animation/
+1071,Red Bird Creative,Perth,,Australia,redbirdcreative.com.au,https://redbirdcreative.com.au/
+1072,MaxFoo Studios,Perth,,Australia,www.maxfoostudios.com.au,https://www.maxfoostudios.com.au/
+1073,Aquixel Studios,Perth,,Australia,aquixelstudios.com.au,https://aquixelstudios.com.au/
+1074,Sweetpeen Studio,Nicosia,,Cyprus,sweetpeen.com,https://sweetpeen.com/motion-graphics/
+1075,Digireal Studios,Limassol,,Cyprus,digirealstudios.com,https://digirealstudios.com/about-drs/

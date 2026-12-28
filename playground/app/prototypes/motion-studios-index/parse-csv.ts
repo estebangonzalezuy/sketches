@@ -34,6 +34,7 @@ const PLACE_ALIASES: Record<string, string> = {
   "Taipei City": "Taipei",
   Köln: "Cologne",
   Warszawa: "Warsaw",
+  "Zürich": "Zurich",
 };
 
 const cells = (cell: string) => cell.split(";").map((v) => v.trim()).map((v) => PLACE_ALIASES[v] ?? v);
