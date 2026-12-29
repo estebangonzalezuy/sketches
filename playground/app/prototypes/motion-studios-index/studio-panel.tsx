@@ -34,7 +34,7 @@ export function StudioPanel({ studio, mark, onClose }: { studio: Studio; mark?: 
   return (
     <SidePane title={studio.name} label={studio.name} onClose={onClose}>
       <div className="px-4 pb-4">
-        <div className="flex flex-wrap gap-2 pt-1 pb-4">
+        <div className="flex flex-wrap gap-2 py-4">
           <Button variant={saved ? "default" : "outline"} aria-pressed={saved} onClick={() => setMark(studio.slug, { saved: !saved })}>
             <StarIcon className={saved ? "fill-current" : ""} />
             {saved ? "Saved" : "Save"}

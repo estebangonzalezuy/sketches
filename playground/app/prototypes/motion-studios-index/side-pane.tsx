@@ -10,9 +10,9 @@ export function SidePane({ title, label, onClose, children }: { title: ReactNode
     <aside
       aria-label={label}
       onKeyDown={(e) => e.key === "Escape" && onClose()}
-      className="absolute inset-x-0 bottom-0 z-20 flex max-h-[55%] flex-col border-t border-foreground bg-background lg:static lg:max-h-none lg:w-96 lg:shrink-0 lg:border-t-0 lg:border-l lg:border-border"
+      className="absolute inset-x-0 bottom-0 z-20 flex max-h-[55%] flex-col msi-line border-t bg-background lg:static lg:max-h-none lg:w-96 lg:shrink-0 lg:border-t-0 lg:border-l"
     >
-      <div className="flex shrink-0 items-start justify-between gap-2 py-2 pr-2 pl-4">
+      <div className="msi-names msi-line flex shrink-0 items-start justify-between gap-2 border-b py-2 pr-2 pl-4">
         <h2 className="min-w-0 pt-1 text-3xl leading-none font-bold break-words">{title}</h2>
         <Button variant="ghost" size="icon" aria-label="Close" onClick={onClose}>
           <XIcon />

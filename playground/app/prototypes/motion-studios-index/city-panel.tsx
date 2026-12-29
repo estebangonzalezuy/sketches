@@ -9,11 +9,14 @@ type Props = { city: string; studios: Studio[]; onOpen: (slug: string) => void; 
 export function CityPanel({ city, studios, onOpen, onClose }: Props) {
   return (
     <SidePane title={city} label={city} onClose={onClose}>
-      <ul className="border-t border-border">
-        {studios.map((s) => (
+      <ul>
+        {studios.map((s, i) => (
           <li key={s.slug}>
-            <button type="button" onClick={() => onOpen(s.slug)} className="msi-item flex w-full items-center px-4 py-1 text-left font-bold">
-              {s.name}
+            <button type="button" onClick={() => onOpen(s.slug)} className="msi-item msi-line flex w-full items-stretch border-b text-left font-bold">
+              <span aria-hidden className="msi-num w-10 shrink-0">
+                {i + 1}
+              </span>
+              <span className="min-w-0 flex-1 self-center truncate px-2">{s.name}</span>
             </button>
           </li>
         ))}

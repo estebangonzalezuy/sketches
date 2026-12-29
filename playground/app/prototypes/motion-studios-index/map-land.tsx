@@ -38,5 +38,5 @@ export function MapLand({ x, y, k, width, height }: Props) {
     ctx.fill(land);
   }, [land, x, y, k, width, height, resolvedTheme]);
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 size-full text-muted" />;
+  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 size-full msi-land" />;
 }
